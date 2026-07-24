@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFALE — quiz de rapidité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #17112e;
+    --bg2: #211a41;
+    --panel: #2a2153;
+    --ink: #f6f3ff;
+    --muted: #a99fd6;
+    --buzzer: #ff3d67;
+    --gold: #ffc93c;
+    --mint: #3ee6c4;
+    --line: #3b3170;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #2e2463 0%, var(--bg) 60%);
+    color: var(--ink);
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; padding: 16px;
+  }
+  h1, .display { font-family: 'Bungee', cursive; font-weight: 400; }
+  .screen { display: none; width: 100%; max-width: 720px; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; }
+  button {
+    font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1rem;
+    border: none; border-radius: 12px; padding: 14px 22px; cursor: pointer;
+    background: var(--buzzer); color: #fff; transition: transform .08s, filter .15s;
+  }
+  button:hover { filter: brightness(1.1); }
+  button:active { transform: scale(.97); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  button.ghost { background: transparent; border: 2px solid var(--line); color: var(--muted); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  input[type=text] {
+    font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 600;
+    background: var(--bg2); color: var(--ink);
+    border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; width: 100%;
+  }
+  input[type=text]::placeholder { color: var(--muted); }
+
+  /* ---------- ACCUEIL ---------- */
+  #home { justify-content: center; align-items: center; text-align: center; gap: 24px; }
+  .logo {
+    font-family: 'Bungee', cursive; font-size: clamp(3rem, 12vw, 5.5rem); line-height: 1;
+    color: var(--ink);
+    text-shadow: 4px 4px 0 var(--buzzer), 8px 8px 0 rgba(255,61,103,.25);
+    letter-spacing: .02em;
+  }
+  .tagline { color: var(--muted); font-size: 1.05rem; max-width: 420px; }
+  .home-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+  .join-row { display: flex; gap: 10px; }
+  .join-row input { text-transform: uppercase; letter-spacing: .2em; text-align: center; }
+  .err { color: var(--buzzer); font-weight: 600; min-height: 1.2em; font-size: .9rem; }
+  .unit { font-family: 'Outfit', sans-serif; font-weight: 400; font-size: .8em; opacity: .7; margin-left: 2px; }
+  .welcome-back { color: var(--mint); font-weight: 600; font-size: .95rem; text-align: center; }
+  .welcome-back b { color: var(--ink); }
+  .welcome-back .forget { display: inline-block; margin-left: 6px; color: var(--muted); font-size: .8rem; text-decoration: underline; cursor: pointer; }
+
+  /* ---------- LOBBY ---------- */
+  #lobby { gap: 18px; padding-top: 12px; }
+  .room-code-box { text-align: center; }
+  .room-code-label { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .15em; }
+  .room-code { font-family: 'Bungee', cursive; font-size: 3rem; color: var(--gold); letter-spacing: .25em; cursor: pointer; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .panel h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 12px; }
+  .players-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+  .chip.host { border-color: var(--gold); }
+  .chip.host::before { content: "👑 "; }
+  .themes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .theme-btn {
+    background: var(--bg2); border: 2px solid var(--line); color: var(--muted);
+    border-radius: 12px; padding: 12px 10px; font-weight: 600; font-size: .9rem; text-align: left;
+  }
+  .theme-btn.on { border-color: var(--mint); color: var(--ink); background: rgba(62,230,196,.08); }
+  .theme-btn .count { display: block; font-size: .75rem; color: var(--muted); font-weight: 400; }
+  .opts-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .opt { flex: 1; min-width: 140px; }
+  .opt label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+  .target-row { display: flex; gap: 6px; }
+  .target-row input { min-width: 0; }
+  .reveal-ranking { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; max-height: 34vh; overflow-y: auto; width: min(90%, 360px); }
+  .reveal-ranking .rr { display: flex; justify-content: space-between; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: .9rem; font-weight: 600; }
+  .reveal-ranking .rr .pts { color: var(--gold); font-family: 'Bungee', cursive; }
+  .seg { display: flex; background: var(--bg2); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .seg button { flex: 1; background: transparent; color: var(--muted); border-radius: 0; padding: 10px 4px; font-size: .85rem; }
+  .seg button.on { background: var(--buzzer); color: #fff; }
+  #startBtn { font-size: 1.2rem; padding: 18px; background: var(--mint); color: #0d2b24; }
+  .wait-msg { text-align: center; color: var(--muted); }
+
+  /* ---------- JEU ---------- */
+  #game { gap: 14px; padding-top: 8px; }
+  .game-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .theme-tag { background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .mini-code { color: var(--muted); font-size: .8rem; letter-spacing: .15em; }
+  .game-grid { display: flex; flex-direction: column; gap: 12px; }
+  .game-center { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .score-side { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .score-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 1rem; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+  .score-item.found { border-color: var(--mint); background: rgba(62,230,196,.1); }
+  .score-item.me { border-color: var(--gold); }
+  .score-item .rank { color: var(--muted); font-size: .85rem; width: 1.6em; }
+  .score-item .sname { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .score-item .pts { color: var(--gold); font-family: 'Bungee', cursive; font-size: 1rem; }
+
+  /* Panneau droit : joueurs + leur dernière proposition */
+  .side-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
+  .side-panel h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .rp-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; min-height: 0; }
+  .rp-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .rp-item.found { border-color: var(--mint); background: rgba(62,230,196,.08); }
+  .rp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .rp-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rp-time { color: var(--gold); font-family: 'Bungee', cursive; font-size: .75rem; flex-shrink: 0; }
+  .rp-guess { font-size: .85rem; color: var(--muted); font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 1.2em; }
+  .rp-guess.ok { color: var(--mint); font-style: normal; font-weight: 600; }
+
+  /* Chat, sous le champ de réponse */
+  .chat-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .chat-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-size: .88rem; min-height: 90px; max-height: 26vh; }
+  .chat-msg b { color: var(--gold); }
+  .chat-row { display: flex; gap: 6px; }
+  .chat-row input { flex: 1; padding: 9px 12px; font-size: .9rem; }
+  .chat-row button.small { padding: 8px 12px; }
+  .chat-note { font-size: .72rem; color: var(--muted); }
+  @media (min-width: 980px) {
+    #game { max-width: 1240px; }
+    .game-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr) 280px; align-items: start; }
+    .score-side { flex-direction: column; flex-wrap: nowrap; position: sticky; top: 12px; max-height: 80vh; overflow-y: auto; }
+    .side-panel { position: sticky; top: 12px; max-height: 80vh; }
+  }
+
+  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 20px; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; min-height: 340px; justify-content: center; position: relative; overflow: hidden; }
+  .visual { font-size: clamp(4rem, 18vw, 7rem); line-height: 1; }
+  .count-num { font-family: 'Bungee', cursive; color: var(--gold); display: inline-block; animation: countPop 1s ease-out infinite; }
+  .count-num.go { color: var(--mint); animation: countPop .5s ease-out 1; }
+  @keyframes countPop { 0% { transform: scale(1.5); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+  .prompt { font-size: clamp(1.2rem, 4vw, 1.6rem); font-weight: 800; max-width: 560px; }
+  .hint-line { font-family: monospace; font-size: 1.4rem; letter-spacing: .3em; color: var(--gold); min-height: 1.6em; }
+
+  /* SIGNATURE : la jauge de points qui fond */
+  .gauge-wrap { width: 100%; }
+  .gauge-head { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .1em; }
+  .gauge-value { font-family: 'Bungee', cursive; color: var(--gold); font-size: 1.1rem; }
+  .gauge { height: 14px; background: var(--bg2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .gauge-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--buzzer), var(--gold)); transition: width .2s linear; }
+
+  .answer-row { display: flex; gap: 10px; }
+  .answer-row input { flex: 1; }
+  .answer-row input.shake { animation: shake .3s; border-color: var(--buzzer); }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .answer-row input.locked { border-color: var(--mint); background: rgba(62,230,196,.1); }
+
+  .reveal-banner {
+    position: absolute; inset: 0; background: rgba(23,17,46,.94); backdrop-filter: blur(4px);
+    display: none; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; border-radius: 20px;
+    animation: pop .3s; padding: 16px 12px; overflow-y: auto;
+  }
+  .reveal-banner.show { display: flex; }
+  @keyframes pop { from { opacity: 0; transform: scale(.95);} to { opacity: 1; transform: scale(1);} }
+  .reveal-label { color: var(--muted); text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; flex-shrink: 0; }
+  .reveal-answer { font-family: 'Bungee', cursive; font-size: clamp(1.3rem, 4.5vw, 2.2rem); color: var(--mint); text-align: center; padding: 0 8px; word-break: break-word; line-height: 1.15; flex-shrink: 0; }
+  .reveal-detail { color: var(--muted); font-size: .85rem; max-width: 440px; text-align: center; flex-shrink: 0; }
+
+  /* ---------- PODIUM ---------- */
+  #podium { justify-content: center; align-items: center; gap: 24px; text-align: center; }
+  .podium-title { font-size: clamp(2rem, 8vw, 3rem); color: var(--gold); text-shadow: 3px 3px 0 rgba(255,61,103,.4); }
+  .podium-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+  .podium-row { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; font-weight: 600; }
+  .podium-row:first-child { border-color: var(--gold); background: rgba(255,201,60,.1); font-size: 1.15rem; }
+  .podium-row .rank { color: var(--muted); margin-right: 12px; }
+  .podium-row .score { color: var(--gold); font-family: 'Bungee', cursive; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== ACCUEIL ========== -->
+<section id="home" class="screen active">
+  <div class="logo">RAFALE</div>
+  <p class="tagline">Le premier qui trouve prend 10 points, le dernier repart avec 1. À toi de dégainer.</p>
+  <div class="home-card">
+    <div class="welcome-back" id="welcomeBack" style="display:none"></div>
+    <input type="text" id="nameInput" maxlength="16" placeholder="Ton pseudo">
+    <button id="createBtn">Créer un salon</button>
+    <div class="join-row">
+      <input type="text" id="codeInput" maxlength="4" placeholder="CODE">
+      <button id="joinBtn" class="ghost" style="border-color:var(--buzzer);color:var(--buzzer)">Rejoindre</button>
+    </div>
+    <div class="err" id="homeErr"></div>
+  </div>
+</section>
+
+<!-- ========== LOBBY ========== -->
+<section id="lobby" class="screen">
+  <div class="room-code-box">
+    <div class="room-code-label">Code du salon — clique pour copier</div>
+    <div class="room-code" id="roomCode" title="Copier">····</div>
+  </div>
+  <div class="panel">
+    <h3>Joueurs</h3>
+    <div class="players-grid" id="lobbyPlayers"></div>
+  </div>
+  <div class="panel" id="settingsPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0">Thèmes</h3>
+      <button class="ghost" id="toggleAllThemes" style="padding:7px 14px;font-size:.85rem">Tout activer</button>
+    </div>
+    <div class="themes-grid" id="themesGrid"></div>
+    <div style="height:16px"></div>
+    <h3>Réglages</h3>
+    <div class="opts-row">
+      <div class="opt">
+        <label>Temps par question</label>
+        <div class="seg" id="segDuration">
+          <button data-v="10">10s</button><button data-v="15" class="on">15s</button><button data-v="20">20s</button><button data-v="30">30s</button>
+        </div>
+      </div>
+      <div class="opt">
+        <label>Score à atteindre</label>
+        <div class="target-row">
+          <button id="targetMinus" class="ghost" style="padding:10px 14px">−50</button>
+          <input type="text" id="targetInput" inputmode="numeric" value="100" style="text-align:center;padding:10px 4px">
+          <button id="targetPlus" class="ghost" style="padding:10px 14px">+50</button>
+        </div>
+      </div>
+      <div class="opt">
+        <label>Indices à mi-temps</label>
+        <div class="seg" id="segHints">
+          <button data-v="1" class="on">Oui</button><button data-v="0">Non</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button id="startBtn">Lancer la partie</button>
+  <p class="wait-msg" id="waitMsg" style="display:none">En attente que l'hôte lance la partie…</p>
+</section>
+
+<!-- ========== JEU ========== -->
+<section id="game" class="screen">
+  <div class="game-top">
+    <span class="theme-tag" id="themeTag">—</span>
+    <span class="mini-code" id="miniCode"></span>
+  </div>
+  <div class="game-grid">
+    <aside class="score-side" id="scoreSide"></aside>
+    <div class="game-center">
+      <div class="stage">
+    <div class="visual" id="visual"></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="hint-line" id="hintLine"></div>
+    <div class="gauge-wrap">
+      <div class="gauge-head"><span>En jeu pour le prochain</span><span class="gauge-value" id="gaugeValue">100</span></div>
+      <div class="gauge"><div class="gauge-fill" id="gaugeFill"></div></div>
+    </div>
+    <div class="reveal-banner" id="revealBanner">
+      <div class="reveal-label">La réponse était</div>
+      <div class="reveal-answer" id="revealAnswer"></div>
+      <div class="reveal-detail" id="revealDetail"></div>
+      <div class="reveal-ranking" id="revealRanking"></div>
+    </div>
+  </div>
+      <div class="answer-row">
+        <input type="text" id="answerInput" placeholder="Ta réponse… (Entrée pour valider)" autocomplete="off">
+        <button id="sendBtn">➤</button>
+      </div>
+      <div class="chat-panel">
+        <div class="chat-list" id="chatList"></div>
+        <div class="chat-row">
+          <input type="text" id="chatInput" maxlength="120" placeholder="Message…" autocomplete="off">
+          <button id="chatSend" class="small">➤</button>
+        </div>
+        <p class="chat-note">Pendant une question, seuls ceux qui ont trouvé voient les messages.</p>
+      </div>
+    </div>
+    <aside class="side-panel">
+      <h3>Joueurs</h3>
+      <div class="rp-list" id="rpList"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ========== PODIUM ========== -->
+<section id="podium" class="screen">
+  <div class="podium-title display">🏆 PODIUM</div>
+  <div class="podium-list" id="podiumList"></div>
+  <div style="display:flex;gap:12px">
+    <button id="replayBtn">Rejouer</button>
+    <button id="homeBtn" class="ghost">Quitter</button>
+  </div>
+  <p class="wait-msg" id="podiumWait" style="display:none">L'hôte peut relancer une partie.</p>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+const $ = (id) => document.getElementById(id);
+let state = { isHost: false, myId: null, settings: null, roundEndsAt: 0, duration: 15, gaugeTimer: null, found: false };
+
+socket.on('connect', () => { state.myId = socket.id; });
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+/* ---------- ACCUEIL ---------- */
+/* Mémoire du pseudo : on le garde dans le navigateur (localStorage) pour que le
+   joueur soit reconnu même s'il ferme l'onglet et revient plus tard, le lendemain
+   ou dans la journée. Aucune donnée n'est envoyée au serveur pour ça. */
+const PSEUDO_KEY = 'rafale_pseudo';
+
+function savePseudo(name) {
+  try { localStorage.setItem(PSEUDO_KEY, name); } catch (e) {}
+}
+
+function loadPseudo() {
+  let saved = '';
+  try { saved = localStorage.getItem(PSEUDO_KEY) || ''; } catch (e) {}
+  saved = saved.trim().slice(0, 16);
+  if (!saved) return;
+  $('nameInput').value = saved;
+  const wb = $('welcomeBack');
+  wb.style.display = '';
+  wb.innerHTML = `👋 Content de te revoir, <b></b> !<span class="forget">Ce n'est pas moi</span>`;
+  wb.querySelector('b').textContent = saved;
+  wb.querySelector('.forget').onclick = () => {
+    try { localStorage.removeItem(PSEUDO_KEY); } catch (e) {}
+    $('nameInput').value = '';
+    wb.style.display = 'none';
+    wb.innerHTML = '';
+    $('nameInput').focus();
+  };
+}
+loadPseudo();
+
+$('createBtn').onclick = () => {
+  const name = $('nameInput').value.trim();
+  if (!name) return $('homeErr').textContent = 'Choisis un pseudo d\'abord !';
+  savePseudo(name);
+  socket.emit('createRoom', { name }, (res) => { if (res.ok) show('lobby'); });
+};
+$('joinBtn').onclick = () => {
+  const name = $('nameInput').value.trim();
+  const code = $('codeInput').value.trim();
+  if (!name) return $('homeErr').textContent = 'Choisis un pseudo d\'abord !';
+  if (code.length !== 4) return $('homeErr').textContent = 'Le code fait 4 caractères.';
+  savePseudo(name);
+  socket.emit('joinRoom', { code, name }, (res) => {
+    if (!res.ok) $('homeErr').textContent = res.error;
+    else show('lobby');
+  });
+};
+$('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
+
+/* ---------- THÈMES ---------- */
+let allThemes = [];
+socket.on('themes', (themes) => { allThemes = themes; });
+
+function renderThemes() {
+  const grid = $('themesGrid');
+  grid.innerHTML = '';
+  for (const t of allThemes) {
+    const on = state.settings.themes.includes(t.id);
+    const b = document.createElement('button');
+    b.className = 'theme-btn' + (on ? ' on' : '');
+    b.innerHTML = `${t.emoji} ${t.name}<span class="count">${t.count} questions</span>`;
+    b.disabled = !state.isHost;
+    b.onclick = () => {
+      const set = new Set(state.settings.themes);
+      set.has(t.id) ? set.delete(t.id) : set.add(t.id);
+      socket.emit('updateSettings', { themes: [...set] });
+    };
+    grid.appendChild(b);
+  }
+  const allOn = allThemes.length > 0 && state.settings.themes.length === allThemes.length;
+  const tog = $('toggleAllThemes');
+  tog.textContent = allOn ? 'Tout désactiver' : 'Tout activer';
+  tog.disabled = !state.isHost;
+  tog.onclick = () => {
+    socket.emit('updateSettings', { themes: allOn ? [] : allThemes.map((t) => t.id) });
+  };
+}
+
+function bindSeg(segId, key, cast) {
+  $(segId).querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      if (!state.isHost) return;
+      socket.emit('updateSettings', { [key]: cast(b.dataset.v) });
+    };
+  });
+}
+bindSeg('segDuration', 'duration', Number);
+bindSeg('segHints', 'hints', v => v === '1');
+
+function sendTarget(v) {
+  const t = Math.max(10, Math.min(100000, parseInt(v, 10) || 100));
+  socket.emit('updateSettings', { target: t });
+}
+$('targetMinus').onclick = () => { if (state.isHost) sendTarget((parseInt($('targetInput').value, 10) || 100) - 50); };
+$('targetPlus').onclick = () => { if (state.isHost) sendTarget((parseInt($('targetInput').value, 10) || 100) + 50); };
+$('targetInput').addEventListener('change', () => { if (state.isHost) sendTarget($('targetInput').value); });
+
+function syncSeg(segId, value) {
+  $(segId).querySelectorAll('button').forEach(b => {
+    const v = segId === 'segHints' ? (b.dataset.v === '1') : Number(b.dataset.v);
+    b.classList.toggle('on', v === value);
+    b.disabled = !state.isHost;
+  });
+}
+
+/* ---------- LOBBY ---------- */
+socket.on('lobby', (data) => {
+  state.isHost = data.hostId === socket.id;
+  state.settings = data.settings;
+  $('roomCode').textContent = data.code;
+  $('miniCode').textContent = 'Salon ' + data.code;
+  const wrap = $('lobbyPlayers');
+  wrap.innerHTML = '';
+  for (const p of data.players) {
+    const c = document.createElement('span');
+    c.className = 'chip' + (p.id === data.hostId ? ' host' : '');
+    c.textContent = p.name;
+    wrap.appendChild(c);
+  }
+  renderThemes();
+  syncSeg('segDuration', data.settings.duration);
+  syncSeg('segHints', data.settings.hints);
+  $('targetInput').value = data.settings.target;
+  $('targetInput').disabled = !state.isHost;
+  $('targetMinus').disabled = !state.isHost;
+  $('targetPlus').disabled = !state.isHost;
+  $('startBtn').style.display = state.isHost ? '' : 'none';
+  $('startBtn').disabled = !data.settings.themes.length;
+  $('startBtn').textContent = data.settings.themes.length ? 'Lancer la partie' : 'Sélectionne au moins un thème';
+  $('waitMsg').style.display = state.isHost ? 'none' : '';
+  if (data.state === 'lobby') show('lobby');
+});
+
+$('roomCode').onclick = () => {
+  navigator.clipboard?.writeText($('roomCode').textContent);
+  $('roomCode').textContent = 'COPIÉ';
+  setTimeout(() => { $('roomCode').textContent = $('miniCode').textContent.replace('Salon ', ''); }, 800);
+};
+
+$('startBtn').onclick = () => socket.emit('startGame');
+socket.on('gameStart', () => { show('game'); });
+
+socket.on('countdown', ({ seconds }) => {
+  show('game');
+  clearInterval(state.gaugeTimer);
+  clearInterval(state.countdownTimer);
+  $('revealBanner').classList.remove('show');
+  $('themeTag').textContent = '🚦 Préparez-vous…';
+  $('prompt').textContent = '';
+  $('hintLine').textContent = '';
+  $('gaugeFill').style.width = '100%';
+  $('gaugeValue').textContent = '—';
+  const inp = $('answerInput');
+  inp.value = ''; inp.disabled = true; inp.classList.remove('locked');
+  const vis = $('visual');
+  vis.style.display = '';
+  let n = seconds;
+  vis.innerHTML = `<span class="count-num">${n}</span>`;
+  state.countdownTimer = setInterval(() => {
+    n--;
+    if (n > 0) {
+      vis.innerHTML = `<span class="count-num">${n}</span>`;
+    } else {
+      vis.innerHTML = `<span class="count-num go">GO !</span>`;
+      clearInterval(state.countdownTimer);
+    }
+  }, 1000);
+});
+
+/* ---------- ROUND ---------- */
+/* Les emojis drapeaux ne s'affichent pas sous Windows → on les convertit en images */
+function flagUrl(s) {
+  const cps = [...String(s).trim()].map(c => c.codePointAt(0));
+  if (cps.length === 2 && cps.every(c => c >= 0x1F1E6 && c <= 0x1F1FF)) {
+    const cc = cps.map(c => String.fromCharCode(c - 0x1F1E6 + 97)).join('');
+    return `https://flagcdn.com/w320/${cc}.png`;
+  }
+  return null;
+}
+
+socket.on('round', (r) => {
+  show('game');
+  state.found = false;
+  state.roundEndsAt = r.endsAt;
+  state.duration = r.duration;
+  state.scoring = r.scoring || { n: 1, next: null };
+  $('revealBanner').classList.remove('show');
+  $('themeTag').textContent = `${r.themeEmoji || ''} ${r.theme}`;
+  const vis = $('visual');
+  const flag = r.visual ? flagUrl(r.visual) : null;
+  if (flag) {
+    vis.innerHTML = `<img src="${flag}" alt="" style="max-height:190px;max-width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.35)">`;
+    vis.style.display = '';
+  } else if (r.visual && (/^https?:\/\//.test(r.visual) || r.visual.startsWith('/img/'))) {
+    vis.innerHTML = `<img src="${r.visual}" alt="" style="max-height:230px;max-width:100%;border-radius:12px;border:1px solid var(--line)">`;
+    vis.style.display = '';
+  } else {
+    vis.textContent = r.visual || '';
+    vis.style.display = r.visual ? '' : 'none';
+  }
+  $('prompt').textContent = r.prompt;
+  $('hintLine').textContent = '';
+  const inp = $('answerInput');
+  inp.value = ''; inp.classList.remove('locked'); inp.disabled = false; inp.focus();
+  state.guesses = [];  // nouvelle question → on repart d'un panneau vierge
+  renderScores(r.players);
+  startGauge();
+});
+
+function startGauge() {
+  clearInterval(state.gaugeTimer);
+  state.gaugeTimer = setInterval(() => {
+    const total = state.duration * 1000;
+    const remaining = Math.max(0, state.roundEndsAt - Date.now());
+    const frac = remaining / total;
+    $('gaugeFill').style.width = (frac * 100) + '%';
+    const sc = state.scoring || { n: 1, next: null };
+    let pts;
+    if (sc.next !== null && sc.next !== undefined) {
+      pts = sc.next; // barème par rang : valeur fixe jusqu'à la prochaine bonne réponse
+    } else {
+      const maxPts = sc.n === 2 ? 5 : 10; // duo (2e) : 5→1 | solo : 10→1
+      pts = Math.max(1, Math.round(maxPts * frac));
+    }
+    $('gaugeValue').textContent = pts + ' pt' + (pts > 1 ? 's' : '');
+    if (remaining <= 0) clearInterval(state.gaugeTimer);
+  }, 150);
+}
+
+socket.on('hint', ({ hint }) => { $('hintLine').textContent = hint; });
+
+function renderScores(players) {
+  state.players = players;
+  const side = $('scoreSide');
+  side.innerHTML = '';
+  players.forEach((p, i) => {
+    const c = document.createElement('div');
+    c.className = 'score-item' + (p.found ? ' found' : '') + (p.id === socket.id ? ' me' : '');
+    const medal = ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
+    c.innerHTML = `<span class="rank">${medal}</span><span class="sname">${p.found ? '✅ ' : ''}${esc(p.name)}</span><span class="pts">${p.score}</span>`;
+    side.appendChild(c);
+  });
+  renderSidePlayers();
+}
+
+/* ---------- RÉPONSES ---------- */
+// Point 6 : on n'autorise que lettres/chiffres/accents/espaces/tirets/apostrophes
+function cleanAnswer(s) { return String(s).replace(/[^\p{L}\p{N} '\-]/gu, ''); }
+
+function sendAnswer() {
+  const inp = $('answerInput');
+  const v = cleanAnswer(inp.value).trim();
+  if (!v || state.found) return;
+  socket.emit('answer', v);
+  inp.value = '';
+  inp.focus();
+}
+$('sendBtn').onclick = sendAnswer;
+$('answerInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendAnswer(); });
+// filtre en direct : les caractères spéciaux ne s'affichent même pas
+$('answerInput').addEventListener('input', (e) => {
+  const clean = cleanAnswer(e.target.value);
+  if (clean !== e.target.value) e.target.value = clean;
+});
+
+socket.on('wrong', () => {
+  const inp = $('answerInput');
+  inp.classList.remove('shake');
+  void inp.offsetWidth;
+  inp.classList.add('shake');
+});
+
+socket.on('found', (f) => {
+  if (f.scoring) state.scoring = f.scoring;
+  if (f.id === socket.id) {
+    state.found = true;
+    const inp = $('answerInput');
+    inp.classList.add('locked');
+    inp.disabled = true;
+    inp.value = `+${f.pts} pt${f.pts>1?'s':''} !`;
+  }
+  renderScores(f.players);
+});
+
+/* Panneau droit : chaque joueur de la room, avec sous son nom sa dernière
+   réponse fausse (visible par tous). Quand il trouve : le texte est masqué
+   (••• jusqu'au reveal) mais son temps s'affiche tout de suite. */
+function renderSidePlayers() {
+  const list = $('rpList');
+  list.innerHTML = '';
+  const guesses = state.guesses || [];
+  for (const p of state.players || []) {
+    const mine = guesses.filter((g) => g.id === p.id);
+    const correct = mine.find((g) => g.correct);
+    const lastWrong = [...mine].reverse().find((g) => !g.correct);
+    const d = document.createElement('div');
+    d.className = 'rp-item' + (correct ? ' found' : '');
+    const time = correct && correct.time != null ? `⚡ ${fmtTime(correct.time)}` : '';
+    let guess = '';
+    let ok = false;
+    if (correct) {
+      ok = true;
+      guess = correct.text === null ? '•••' : esc(correct.text);
+    } else if (lastWrong) {
+      guess = esc(lastWrong.text);
+    }
+    d.innerHTML = `<div class="rp-head"><span class="rp-name">${esc(p.name)}</span><span class="rp-time">${time}</span></div>` +
+      `<div class="rp-guess${ok ? ' ok' : ''}">${guess}</div>`;
+    list.appendChild(d);
+  }
+}
+
+socket.on('guesses', ({ guesses }) => { state.guesses = guesses; renderSidePlayers(); });
+
+/* ---------- CHAT & ONGLETS ---------- */
+function sendChat() {
+  const v = $('chatInput').value.trim();
+  if (!v) return;
+  socket.emit('chat', v);
+  $('chatInput').value = '';
+}
+$('chatSend').onclick = sendChat;
+$('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+
+socket.on('chat', (m) => {
+  const d = document.createElement('div');
+  d.className = 'chat-msg';
+  d.innerHTML = `<b>${esc(m.name)}</b> ${esc(m.text)}`;
+  const list = $('chatList');
+  list.appendChild(d);
+  list.scrollTop = list.scrollHeight;
+  while (list.children.length > 60) list.firstChild.remove();
+});
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+/* Temps de réponse : on détache l'unité « s » des chiffres (police + taille + opacité
+   différentes) pour qu'elle ne se confonde pas avec le dernier chiffre, surtout en
+   police Bungee dans le tableau des réponses. */
+function fmtTime(t) { return `${t.toFixed(3)}<span class="unit">s</span>`; }
+
+/* ---------- REVEAL & FIN ---------- */
+socket.on('reveal', (r) => {
+  clearInterval(state.gaugeTimer);
+  $('revealAnswer').textContent = r.answer;
+  $('revealDetail').textContent = r.detail || '';
+  const rk = $('revealRanking');
+  rk.innerHTML = '';
+  r.players.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'rr';
+    // Point 5 : temps à 3 décimales pour ceux qui ont trouvé
+    const t = p.time != null ? ` <span style="color:var(--muted);font-family:Outfit;font-weight:400">${fmtTime(p.time)}</span>` : '';
+    d.innerHTML = `<span>${i + 1}. ${esc(p.name)}${t}</span><span class="pts">${p.score} pts</span>`;
+    rk.appendChild(d);
+  });
+  $('revealBanner').classList.add('show');
+  $('answerInput').disabled = true;
+  if (r.guesses) state.guesses = r.guesses; // au reveal, toutes les réponses en clair
+  renderScores(r.players);
+});
+
+socket.on('gameOver', ({ players }) => {
+  const list = $('podiumList');
+  list.innerHTML = '';
+  const medals = ['🥇', '🥈', '🥉'];
+  players.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'podium-row';
+    row.innerHTML = `<span><span class="rank">${medals[i] || (i + 1) + '.'}</span>${esc(p.name)}</span><span class="score">${p.score}</span>`;
+    list.appendChild(row);
+  });
+  $('replayBtn').style.display = state.isHost ? '' : 'none';
+  $('podiumWait').style.display = state.isHost ? 'none' : '';
+  show('podium');
+});
+
+$('replayBtn').onclick = () => socket.emit('backToLobby');
+$('homeBtn').onclick = () => location.reload();
+</script>
+</body>
+</html>

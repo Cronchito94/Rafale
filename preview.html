@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFALE — Aperçu des questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#17112e; --bg2:#211a41; --panel:#2a2153; --ink:#f6f3ff; --muted:#a99fd6;
+    --buzzer:#ff3d67; --gold:#ffc93c; --mint:#3ee6c4; --line:#3b3170;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit',sans-serif; background:radial-gradient(1200px 700px at 50% -10%, #2e2463 0%, var(--bg) 60%); color:var(--ink); min-height:100vh; padding:20px; }
+  .wrap { max-width:900px; margin:0 auto; }
+  h1 { font-family:'Bungee',cursive; font-weight:400; font-size:1.8rem; margin-bottom:4px; }
+  h1 .accent { color:var(--buzzer); }
+  .sub { color:var(--muted); margin-bottom:20px; font-size:.95rem; }
+  .sub a { color:var(--mint); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
+  .panel h2 { font-size:.85rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:12px; }
+  input, select { font-family:'Outfit',sans-serif; font-size:1rem; width:100%; background:var(--bg2); color:var(--ink); border:2px solid var(--line); border-radius:10px; padding:11px 13px; }
+  input:focus, select:focus { outline:none; border-color:var(--gold); }
+  button { font-family:'Outfit',sans-serif; font-weight:800; font-size:.95rem; border:none; border-radius:10px; padding:11px 18px; cursor:pointer; background:var(--buzzer); color:#fff; }
+  button:hover { filter:brightness(1.1); }
+  button.ghost { background:transparent; border:2px solid var(--line); color:var(--muted); }
+  button.mint { background:var(--mint); color:#0d2b24; }
+  .hint { font-size:.8rem; color:var(--muted); margin-top:6px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .row select { flex:2; min-width:200px; }
+  .row .nav { display:flex; gap:6px; }
+
+  /* --- reproduction fidèle de la scène de jeu --- */
+  .theme-tag { display:inline-block; background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:10px; }
+  .stage { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:28px 20px; text-align:center; display:flex; flex-direction:column; gap:16px; align-items:center; min-height:220px; justify-content:center; }
+  .visual { font-size:clamp(4rem,18vw,7rem); line-height:1; }
+  .visual img { max-height:230px; max-width:100%; border-radius:12px; border:1px solid var(--line); }
+  .prompt { font-size:clamp(1.2rem,4vw,1.6rem); font-weight:800; max-width:560px; }
+  .hint-line { font-family:monospace; font-size:1.4rem; letter-spacing:.3em; color:var(--gold); min-height:1.6em; }
+  .gauge-wrap { width:100%; }
+  .gauge-head { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.1em; }
+  .gauge-value { font-family:'Bungee',cursive; color:var(--gold); font-size:1.1rem; }
+  .gauge { height:14px; background:var(--bg2); border-radius:999px; overflow:hidden; border:1px solid var(--line); }
+  .gauge-fill { height:100%; width:72%; border-radius:999px; background:linear-gradient(90deg,var(--buzzer),var(--gold)); }
+  .answer-box { margin-top:14px; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .answer-box .lbl { font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  .answer-box .ans { font-family:'Bungee',cursive; color:var(--mint); font-size:1.3rem; margin-top:4px; }
+  .answer-box .alts { color:var(--muted); font-size:.85rem; margin-top:6px; }
+  .answer-box .det { color:var(--muted); font-size:.85rem; font-style:italic; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="lockWrap" style="max-width:400px;margin-top:12vh">
+  <h1>RAFALE <span class="accent">·</span> Aperçu</h1>
+  <p class="sub">Zone protégée — <a href="/">← Retour au jeu</a></p>
+  <div class="panel">
+    <h2>Mot de passe</h2>
+    <input type="password" id="lockPass" placeholder="Mot de passe admin">
+    <div style="height:12px"></div>
+    <button class="mint" id="lockBtn" style="width:100%">Entrer</button>
+    <p class="hint" id="lockErr" style="color:var(--buzzer)"></p>
+  </div>
+</div>
+
+<div class="wrap" id="mainWrap" style="display:none">
+  <h1>RAFALE <span class="accent">·</span> Aperçu</h1>
+  <p class="sub">Visualise les questions telles qu'elles apparaîtront en jeu. <a href="/admin">← Retour à l'éditeur</a> · <a href="/">Jeu</a></p>
+
+  <div class="panel">
+    <h2>Choisir une question</h2>
+    <div class="row">
+      <select id="themeSelect"></select>
+      <select id="questionSelect" style="flex:3;min-width:240px"></select>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="nav">
+        <button class="ghost" id="prevBtn">← Précédente</button>
+        <button class="ghost" id="nextBtn">Suivante →</button>
+        <button id="randBtn">🎲 Aléatoire</button>
+      </div>
+    </div>
+    <p class="hint">Astuce : les dernières questions ajoutées sont en bas de la liste.</p>
+  </div>
+
+  <span class="theme-tag" id="themeTag">—</span>
+  <div class="stage">
+    <div class="visual" id="visual"></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="hint-line" id="hintLine"></div>
+    <div class="gauge-wrap">
+      <div class="gauge-head"><span>En jeu pour le prochain</span><span class="gauge-value">10 pts</span></div>
+      <div class="gauge"><div class="gauge-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="answer-box">
+    <div class="lbl">Réponse attendue</div>
+    <div class="ans" id="ansMain">—</div>
+    <div class="alts" id="ansAlts"></div>
+    <div class="det" id="ansDetail"></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let themes = [];
+let idx = 0;
+
+/* ---- auth (même mécanisme que /admin) ---- */
+function adminKey() { return sessionStorage.getItem('rafaleAdminKey') || ''; }
+function api(url, opts = {}) {
+  opts.headers = Object.assign({}, opts.headers, { 'x-admin-key': adminKey() });
+  return fetch(url, opts).then((res) => {
+    if (res.status === 401) { showLock(); throw new Error('auth'); }
+    return res;
+  });
+}
+function showLock() {
+  sessionStorage.removeItem('rafaleAdminKey');
+  $('lockWrap').style.display = '';
+  $('mainWrap').style.display = 'none';
+  $('lockPass').focus();
+}
+async function tryLogin(pass) {
+  const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pass }) });
+  if (res.ok) {
+    sessionStorage.setItem('rafaleAdminKey', pass);
+    $('lockWrap').style.display = 'none';
+    $('mainWrap').style.display = '';
+    load();
+  } else {
+    $('lockErr').textContent = 'Mot de passe incorrect.';
+  }
+}
+$('lockBtn').onclick = () => tryLogin($('lockPass').value);
+$('lockPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin($('lockPass').value); });
+if (adminKey()) tryLogin(adminKey());
+
+/* ---- rendu identique au jeu ---- */
+function flagUrl(s) {
+  const cps = [...String(s).trim()].map((c) => c.codePointAt(0));
+  if (cps.length === 2 && cps.every((c) => c >= 0x1F1E6 && c <= 0x1F1FF)) {
+    const cc = cps.map((c) => String.fromCharCode(c - 0x1F1E6 + 97)).join('');
+    return `https://flagcdn.com/w320/${cc}.png`;
+  }
+  return null;
+}
+
+async function load() {
+  const res = await api('/api/themes');
+  themes = await res.json();
+  const sel = $('themeSelect');
+  sel.innerHTML = '';
+  for (const t of themes) {
+    const o = document.createElement('option');
+    o.value = t.id;
+    o.textContent = `${t.emoji} ${t.name} (${t.count})`;
+    sel.appendChild(o);
+  }
+  fillQuestions();
+}
+
+function currentThemeObj() { return themes.find((t) => t.id === $('themeSelect').value); }
+
+function fillQuestions() {
+  const t = currentThemeObj();
+  const sel = $('questionSelect');
+  sel.innerHTML = '';
+  t.questions.forEach((q, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${i + 1}. ${q.q.slice(0, 60)}${q.visual ? ' 🖼️' : ''}`;
+    sel.appendChild(o);
+  });
+  idx = 0;
+  sel.value = 0;
+  render();
+}
+
+function render() {
+  const t = currentThemeObj();
+  const q = t.questions[idx];
+  if (!q) return;
+  $('themeTag').textContent = `${t.emoji} ${t.name} — question ${idx + 1}/${t.questions.length}`;
+  const vis = $('visual');
+  const flag = q.visual ? flagUrl(q.visual) : null;
+  if (flag) { vis.innerHTML = `<img src="${flag}" alt="">`; vis.style.display = ''; }
+  else if (q.visual && (/^https?:\/\//.test(q.visual) || q.visual.startsWith('/img/'))) {
+    vis.innerHTML = `<img src="${q.visual}" alt="" onerror="this.outerHTML='<div style=color:var(--buzzer);font-size:1rem;font-family:Outfit>⚠️ Image introuvable :<br>${q.visual}</div>'">`;
+    vis.style.display = '';
+  } else { vis.textContent = q.visual || ''; vis.style.display = q.visual ? '' : 'none'; }
+  $('prompt').textContent = q.q;
+  const ans = q.a;
+  $('hintLine').textContent = ans[0] + ans.slice(1).replace(/[^ \-']/g, '·');
+  $('ansMain').textContent = q.a;
+  $('ansAlts').textContent = q.accept ? 'Aussi acceptées : ' + q.accept.join(', ') : '';
+  $('ansDetail').textContent = q.detail ? '💡 ' + q.detail : '';
+}
+
+$('themeSelect').onchange = fillQuestions;
+$('questionSelect').onchange = () => { idx = +$('questionSelect').value; render(); };
+$('prevBtn').onclick = () => { const n = currentThemeObj().questions.length; idx = (idx - 1 + n) % n; $('questionSelect').value = idx; render(); };
+$('nextBtn').onclick = () => { const n = currentThemeObj().questions.length; idx = (idx + 1) % n; $('questionSelect').value = idx; render(); };
+$('randBtn').onclick = () => { idx = Math.floor(Math.random() * currentThemeObj().questions.length); $('questionSelect').value = idx; render(); };
+</script>
+</body>
+</html>
