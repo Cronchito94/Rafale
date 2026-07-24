@@ -1,0 +1,126 @@
+# RAFALE ⚡ — quiz de rapidité multijoueur
+
+Quiz temps réel façon PopSauce, auto-hébergé sur HomeSRV (Docker). Le premier qui
+trouve marque le plus de points ; barème dégressif par rang. Fautes de frappe et
+accents tolérés.
+
+> Note : le code interne s'appelle encore parfois « RIPOSTE » (nom `package.json`,
+> commentaire d'en-tête de `server.js`). C'est le même projet que RAFALE.
+
+## Stack
+
+- **Backend** : Node.js + Express + Socket.IO (un seul fichier, `server.js`).
+- **Frontend** : HTML/CSS/JS vanilla, une seule page (`public/index.html`), pas de
+  build, pas de framework. Socket.IO servi par `/socket.io/socket.io.js`.
+- **Données** : les thèmes sont des fichiers JSON dans `questions/`. Pas de base de
+  données. L'état des parties (rooms) vit **en mémoire** et disparaît au restart.
+- **Déploiement** : Docker Compose. Image buildée localement depuis le `Dockerfile`
+  (pas de registre distant → pas de `docker push/pull`).
+
+## Lancer / déployer
+
+```bash
+# Prod (HomeSRV) : rebuild image + redémarrage
+docker compose up -d --build
+
+# Après simple édition d'un thème JSON (volume monté) : pas besoin de rebuild
+docker compose restart rafale
+
+# Dev local sans Docker
+npm install && npm start   # → http://localhost:8091
+```
+
+- Port : conteneur `8091`, exposé sur l'hôte en `80` (voir `docker-compose.yml`).
+- Vérifier après déploiement : `docker compose ps` + `docker compose logs --tail 20`
+  (chaque thème chargé s'affiche au démarrage), puis un GET sur `/` doit renvoyer 200.
+
+## Structure
+
+| Chemin | Rôle |
+|---|---|
+| `server.js` | Serveur complet : Socket.IO (jeu temps réel) **et** API REST `/api/*` (admin). |
+| `public/index.html` | Toute l'appli joueur (accueil, lobby, jeu, podium) : HTML + CSS + JS inline. |
+| `public/admin.html` | Éditeur de questions (`/admin`, protégé par mot de passe). |
+| `public/preview.html` | Prévisualisation (`/preview`). |
+| `public/img/` | Images locales des questions (volume Docker, persistant). |
+| `questions/*.json` | Un fichier = un thème. Volume Docker, éditable à chaud. |
+| `fetch-images.js` | Script d'import d'images (monté en direct dans le conteneur). |
+| `gen-drapeaux.js` | Générateur du thème Drapeaux. |
+
+## Modèle de données d'un thème
+
+```json
+{
+  "id": "mon-theme",          // [a-z0-9-], doit matcher le nom de fichier
+  "name": "Mon Thème",
+  "emoji": "🔥",
+  "weight": 2,                // optionnel, défaut 1 — voir « Difficulté & tirage »
+  "questions": [
+    { "q": "Question ?", "a": "Réponse",
+      "accept": ["variante"], "visual": "🇫🇷", "detail": "anecdote au reveal" }
+  ]
+}
+```
+
+`accept`, `visual`, `detail` sont optionnels. `visual` = emoji/texte court, une URL
+`https://…`, ou un chemin `/img/…`. Les emojis drapeaux sont convertis en images via
+flagcdn.com côté client (ils ne s'affichent pas sous Windows).
+
+## Difficulté & tirage (important)
+
+- **Pas de champ « difficulty », pas de sélecteur dans le lobby.** La difficulté est
+  portée UNIQUEMENT par le thème où vit la question, plus l'étalement naturel interne.
+- **Grand Public** (`grand-public.json`, `weight: 2`) = questions faciles/moyennes de
+  culture générale, « tout le monde a la réponse », ça joue à la vitesse (~250 q).
+- **Thèmes spécifiques** = moyen/difficile, il faut connaître le sujet. Une question
+  trop facile pour un thème spé se **descend** vers Grand Public.
+- **Drapeaux** (194) est laissé tel quel (mélange naturel facile/moyen/difficile).
+- **Tirage pondéré** (`buildDeck`) : round-robin qui émet `weight` questions par thème
+  et par tour (défaut 1). Un `weight` plus élevé = thème plus présent dans la partie —
+  c'est le seul mécanisme qui rend Grand Public « un peu plus présent » (le volume seul
+  ne suffit pas, le round-robin donnant sinon 1 question/thème quelle que soit sa taille).
+- **Discipline des `accept[]`** (matching = normalisation accents/espaces + Levenshtein,
+  tolérance 0 si réponse <5 car., 1 si 5–7, 2 si ≥8) : nom de famille seul en `a`,
+  variantes FR/EN, formes avec/sans article, nombres en chiffres + toutes lettres,
+  réponses courtes toujours couvertes. Éviter les réponses ambiguës.
+
+## Images (`fetch-images.js`)
+
+Récupère l'image principale de personnages via l'API MediaWiki de wikis Fandom et
+**ajoute** les questions dans les JSON (idempotent ; le manifeste `M` liste les entrées).
+Lancer : `docker compose exec -T -e NODE_TLS_REJECT_UNAUTHORIZED=0 rafale node fetch-images.js`.
+Le `NODE_TLS_REJECT_UNAUTHORIZED=0` est nécessaire sur ce réseau (proxy qui inspecte le
+TLS → sinon `SELF_SIGNED_CERT_IN_CHAIN`). Les images LoL sont des URL Riot en dur (hors
+script). Les images sont des liens externes « live » (peuvent casser si un wiki change).
+
+## Communication temps réel (Socket.IO)
+
+- Une **room** = `{ code (4 car.), hostId, state, players: Map, settings, deck, … }`.
+  États : `lobby → countdown → question → reveal → … → over`.
+- La room est supprimée quand plus aucun joueur connecté n'y reste. **Il n'y a pas de
+  persistance des joueurs côté serveur** : un joueur = un socket, identifié par
+  `socket.id` (change à chaque reconnexion). Le pseudo, lui, est mémorisé côté client
+  dans `localStorage` (clé `rafale_pseudo`) pour préremplir l'accueil.
+- Events client→serveur : `createRoom`, `joinRoom`, `updateSettings` (hôte),
+  `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
+- Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `round`,
+  `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
+
+## API admin (`/api/*`)
+
+Protégée par `ADMIN_PASSWORD` (env, défaut `rafale`). `POST /api/login` puis header
+`x-admin-key` sur les autres routes. CRUD des thèmes/questions + `POST /api/upload`
+(images, max 6 Mo). Toute écriture réécrit le fichier JSON du thème sur disque.
+
+## Barème des points (`computePoints` dans server.js)
+
+- **≥ 3 joueurs** : 1er = 10 pts, dernier = 1 pt (dégressif linéaire par rang).
+- **2 joueurs** : 1er = 10 pts, 2e = 1–5 pts selon rapidité.
+- **Solo** : 1–10 pts selon rapidité.
+
+## Conventions
+
+- Commentaires et UI en **français**. Garder ce ton.
+- Pas d'étape de build : éditer directement `server.js` / les fichiers de `public/`.
+- Après modif de `server.js`, `package.json` ou du HTML → rebuild
+  (`docker compose up -d --build`). Après modif d'un JSON de thème → `restart` suffit.

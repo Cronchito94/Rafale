@@ -1,0 +1,16 @@
+services:
+  rafale:
+    build: .
+    container_name: rafale
+    restart: unless-stopped
+    ports:
+      - "80:8091"
+    environment:
+      # ⚠️ change ce mot de passe : il protège /admin et /preview
+      - ADMIN_PASSWORD=rafale
+    volumes:
+      # questions et images persistent hors du conteneur ET restent modifiables via /admin
+      - ./questions:/app/questions
+      - ./public/img:/app/public/img
+      # script d'import monté en direct : plus besoin de rebuild pour le mettre à jour
+      - ./fetch-images.js:/app/fetch-images.js:ro
