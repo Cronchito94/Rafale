@@ -1,0 +1,1223 @@
+{
+  "id": "drapeaux",
+  "name": "Drapeaux",
+  "emoji": "🌍",
+  "questions": [
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇫",
+      "a": "Afghanistan"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇿🇦",
+      "a": "Afrique du Sud"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇱",
+      "a": "Albanie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇩🇿",
+      "a": "Algérie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇩🇪",
+      "a": "Allemagne"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇩",
+      "a": "Andorre"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇴",
+      "a": "Angola"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇬",
+      "a": "Antigua-et-Barbuda",
+      "accept": [
+        "Antigua et Barbuda"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇦",
+      "a": "Arabie saoudite",
+      "accept": [
+        "Arabie Saoudite"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇷",
+      "a": "Argentine"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇲",
+      "a": "Arménie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇺",
+      "a": "Australie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇹",
+      "a": "Autriche"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇿",
+      "a": "Azerbaïdjan",
+      "accept": [
+        "Azerbaidjan"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇸",
+      "a": "Bahamas"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇭",
+      "a": "Bahreïn",
+      "accept": [
+        "Bahrein"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇩",
+      "a": "Bangladesh"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇧",
+      "a": "Barbade"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇪",
+      "a": "Belgique"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇿",
+      "a": "Belize"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇯",
+      "a": "Bénin",
+      "accept": [
+        "Benin"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇹",
+      "a": "Bhoutan"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇾",
+      "a": "Biélorussie",
+      "accept": [
+        "Bielorussie",
+        "Belarus"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇴",
+      "a": "Bolivie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇦",
+      "a": "Bosnie-Herzégovine",
+      "accept": [
+        "Bosnie",
+        "Bosnie Herzegovine"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇼",
+      "a": "Botswana"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇷",
+      "a": "Brésil",
+      "accept": [
+        "Bresil"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇳",
+      "a": "Brunei"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇬",
+      "a": "Bulgarie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇫",
+      "a": "Burkina Faso"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇧🇮",
+      "a": "Burundi"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇭",
+      "a": "Cambodge"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇲",
+      "a": "Cameroun"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇦",
+      "a": "Canada"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇻",
+      "a": "Cap-Vert",
+      "accept": [
+        "Cap Vert"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇫",
+      "a": "Centrafrique",
+      "accept": [
+        "République centrafricaine",
+        "Republique centrafricaine"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇱",
+      "a": "Chili"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇳",
+      "a": "Chine"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇾",
+      "a": "Chypre"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇴",
+      "a": "Colombie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇲",
+      "a": "Comores"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇬",
+      "a": "Congo",
+      "accept": [
+        "République du Congo",
+        "Congo-Brazzaville"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇩",
+      "a": "République démocratique du Congo",
+      "accept": [
+        "RDC",
+        "Congo-Kinshasa",
+        "Republique democratique du Congo"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇷",
+      "a": "Corée du Sud",
+      "accept": [
+        "Coree du Sud",
+        "Coree"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇵",
+      "a": "Corée du Nord",
+      "accept": [
+        "Coree du Nord"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇷",
+      "a": "Costa Rica"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇮",
+      "a": "Côte d'Ivoire",
+      "accept": [
+        "Cote d Ivoire",
+        "Cote dIvoire"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇭🇷",
+      "a": "Croatie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇺",
+      "a": "Cuba"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇩🇰",
+      "a": "Danemark"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇩🇯",
+      "a": "Djibouti"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇩🇲",
+      "a": "Dominique"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇪🇬",
+      "a": "Égypte",
+      "accept": [
+        "Egypte"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇦🇪",
+      "a": "Émirats arabes unis",
+      "accept": [
+        "Emirats arabes unis",
+        "Emirats",
+        "EAU"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇪🇨",
+      "a": "Équateur",
+      "accept": [
+        "Equateur"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇪🇷",
+      "a": "Érythrée",
+      "accept": [
+        "Erythree"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇪🇸",
+      "a": "Espagne"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇪🇪",
+      "a": "Estonie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇿",
+      "a": "Eswatini",
+      "accept": [
+        "Swaziland"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇺🇸",
+      "a": "États-Unis",
+      "accept": [
+        "Etats-Unis",
+        "USA",
+        "Etats Unis",
+        "Amerique"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇪🇹",
+      "a": "Éthiopie",
+      "accept": [
+        "Ethiopie"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇫🇯",
+      "a": "Fidji"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇫🇮",
+      "a": "Finlande"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇫🇷",
+      "a": "France"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇦",
+      "a": "Gabon"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇲",
+      "a": "Gambie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇪",
+      "a": "Géorgie",
+      "accept": [
+        "Georgie"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇭",
+      "a": "Ghana"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇷",
+      "a": "Grèce",
+      "accept": [
+        "Grece"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇩",
+      "a": "Grenade"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇹",
+      "a": "Guatemala"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇳",
+      "a": "Guinée",
+      "accept": [
+        "Guinee"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇼",
+      "a": "Guinée-Bissau",
+      "accept": [
+        "Guinee-Bissau",
+        "Guinee Bissau"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇶",
+      "a": "Guinée équatoriale",
+      "accept": [
+        "Guinee equatoriale"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇾",
+      "a": "Guyana",
+      "accept": [
+        "Guyane"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇭🇹",
+      "a": "Haïti",
+      "accept": [
+        "Haiti"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇭🇳",
+      "a": "Honduras"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇭🇺",
+      "a": "Hongrie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇳",
+      "a": "Inde"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇩",
+      "a": "Indonésie",
+      "accept": [
+        "Indonesie"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇶",
+      "a": "Irak",
+      "accept": [
+        "Iraq"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇷",
+      "a": "Iran"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇪",
+      "a": "Irlande"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇸",
+      "a": "Islande"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇱",
+      "a": "Israël",
+      "accept": [
+        "Israel"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇮🇹",
+      "a": "Italie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇯🇲",
+      "a": "Jamaïque",
+      "accept": [
+        "Jamaique"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇯🇵",
+      "a": "Japon"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇯🇴",
+      "a": "Jordanie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇿",
+      "a": "Kazakhstan"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇪",
+      "a": "Kenya"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇬",
+      "a": "Kirghizistan",
+      "accept": [
+        "Kirghizstan"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇮",
+      "a": "Kiribati"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇼",
+      "a": "Koweït",
+      "accept": [
+        "Koweit"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇦",
+      "a": "Laos"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇸",
+      "a": "Lesotho"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇻",
+      "a": "Lettonie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇧",
+      "a": "Liban"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇷",
+      "a": "Liberia",
+      "accept": [
+        "Libéria"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇾",
+      "a": "Libye"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇮",
+      "a": "Liechtenstein"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇹",
+      "a": "Lituanie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇺",
+      "a": "Luxembourg"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇰",
+      "a": "Macédoine du Nord",
+      "accept": [
+        "Macedoine du Nord",
+        "Macedoine"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇬",
+      "a": "Madagascar"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇾",
+      "a": "Malaisie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇼",
+      "a": "Malawi"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇻",
+      "a": "Maldives"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇱",
+      "a": "Mali"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇹",
+      "a": "Malte"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇦",
+      "a": "Maroc"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇭",
+      "a": "Îles Marshall",
+      "accept": [
+        "Iles Marshall",
+        "Marshall"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇺",
+      "a": "Maurice",
+      "accept": [
+        "Île Maurice",
+        "Ile Maurice"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇷",
+      "a": "Mauritanie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇽",
+      "a": "Mexique"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇫🇲",
+      "a": "Micronésie",
+      "accept": [
+        "Micronesie"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇩",
+      "a": "Moldavie",
+      "accept": [
+        "Moldova"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇨",
+      "a": "Monaco"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇳",
+      "a": "Mongolie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇪",
+      "a": "Monténégro",
+      "accept": [
+        "Montenegro"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇿",
+      "a": "Mozambique"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇲🇲",
+      "a": "Birmanie",
+      "accept": [
+        "Myanmar"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇦",
+      "a": "Namibie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇷",
+      "a": "Nauru"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇵",
+      "a": "Népal",
+      "accept": [
+        "Nepal"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇮",
+      "a": "Nicaragua"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇪",
+      "a": "Niger"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇬",
+      "a": "Nigeria",
+      "accept": [
+        "Nigéria"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇴",
+      "a": "Norvège",
+      "accept": [
+        "Norvege"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇿",
+      "a": "Nouvelle-Zélande",
+      "accept": [
+        "Nouvelle-Zelande",
+        "Nouvelle Zelande"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇴🇲",
+      "a": "Oman"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇺🇬",
+      "a": "Ouganda"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇺🇿",
+      "a": "Ouzbékistan",
+      "accept": [
+        "Ouzbekistan"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇰",
+      "a": "Pakistan"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇼",
+      "a": "Palaos",
+      "accept": [
+        "Palau"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇸",
+      "a": "Palestine"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇦",
+      "a": "Panama"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇬",
+      "a": "Papouasie-Nouvelle-Guinée",
+      "accept": [
+        "Papouasie",
+        "Papouasie Nouvelle Guinee"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇾",
+      "a": "Paraguay"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇳🇱",
+      "a": "Pays-Bas",
+      "accept": [
+        "Pays Bas",
+        "Hollande"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇪",
+      "a": "Pérou",
+      "accept": [
+        "Perou"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇭",
+      "a": "Philippines"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇱",
+      "a": "Pologne"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇵🇹",
+      "a": "Portugal"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇶🇦",
+      "a": "Qatar"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇷🇴",
+      "a": "Roumanie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇬🇧",
+      "a": "Royaume-Uni",
+      "accept": [
+        "Royaume Uni",
+        "Angleterre",
+        "UK",
+        "Grande-Bretagne",
+        "Grande Bretagne"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇷🇺",
+      "a": "Russie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇷🇼",
+      "a": "Rwanda"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇰🇳",
+      "a": "Saint-Christophe-et-Niévès",
+      "accept": [
+        "Saint-Kitts-et-Nevis",
+        "Saint Kitts et Nevis"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇲",
+      "a": "Saint-Marin",
+      "accept": [
+        "Saint Marin"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇻🇨",
+      "a": "Saint-Vincent-et-les-Grenadines",
+      "accept": [
+        "Saint-Vincent",
+        "Saint Vincent"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇨",
+      "a": "Sainte-Lucie",
+      "accept": [
+        "Sainte Lucie"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇧",
+      "a": "Îles Salomon",
+      "accept": [
+        "Iles Salomon",
+        "Salomon"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇻",
+      "a": "Salvador",
+      "accept": [
+        "El Salvador"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇼🇸",
+      "a": "Samoa"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇹",
+      "a": "Sao Tomé-et-Principe",
+      "accept": [
+        "Sao Tome et Principe",
+        "Sao Tome"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇳",
+      "a": "Sénégal",
+      "accept": [
+        "Senegal"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇷🇸",
+      "a": "Serbie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇨",
+      "a": "Seychelles"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇱",
+      "a": "Sierra Leone"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇬",
+      "a": "Singapour"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇰",
+      "a": "Slovaquie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇮",
+      "a": "Slovénie",
+      "accept": [
+        "Slovenie"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇴",
+      "a": "Somalie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇩",
+      "a": "Soudan"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇸",
+      "a": "Soudan du Sud"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇱🇰",
+      "a": "Sri Lanka"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇪",
+      "a": "Suède",
+      "accept": [
+        "Suede"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇭",
+      "a": "Suisse"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇷",
+      "a": "Suriname"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇸🇾",
+      "a": "Syrie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇯",
+      "a": "Tadjikistan"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇿",
+      "a": "Tanzanie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇩",
+      "a": "Tchad"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇨🇿",
+      "a": "Tchéquie",
+      "accept": [
+        "Republique tcheque",
+        "Tchequie",
+        "Republique Tcheque"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇭",
+      "a": "Thaïlande",
+      "accept": [
+        "Thailande"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇱",
+      "a": "Timor oriental",
+      "accept": [
+        "Timor-Leste"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇬",
+      "a": "Togo"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇴",
+      "a": "Tonga"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇹",
+      "a": "Trinité-et-Tobago",
+      "accept": [
+        "Trinite-et-Tobago",
+        "Trinidad",
+        "Trinite et Tobago"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇳",
+      "a": "Tunisie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇲",
+      "a": "Turkménistan",
+      "accept": [
+        "Turkmenistan"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇷",
+      "a": "Turquie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇹🇻",
+      "a": "Tuvalu"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇺🇦",
+      "a": "Ukraine"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇺🇾",
+      "a": "Uruguay"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇻🇺",
+      "a": "Vanuatu"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇻🇦",
+      "a": "Vatican",
+      "accept": [
+        "Saint-Siège"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇻🇪",
+      "a": "Venezuela"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇻🇳",
+      "a": "Viêt Nam",
+      "accept": [
+        "Vietnam",
+        "Viet Nam"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇾🇪",
+      "a": "Yémen",
+      "accept": [
+        "Yemen"
+      ]
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇿🇲",
+      "a": "Zambie"
+    },
+    {
+      "q": "Quel est ce pays ?",
+      "visual": "🇿🇼",
+      "a": "Zimbabwe"
+    }
+  ]
+}

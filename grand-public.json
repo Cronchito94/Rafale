@@ -1,0 +1,1862 @@
+{
+  "id": "grand-public",
+  "name": "Grand Public",
+  "emoji": "🌐",
+  "weight": 2,
+  "questions": [
+    {
+      "q": "Combien de semaines compte une année ?",
+      "a": "52",
+      "accept": [
+        "cinquante-deux"
+      ]
+    },
+    {
+      "q": "Combien de mois compte une année ?",
+      "a": "12",
+      "accept": [
+        "douze"
+      ]
+    },
+    {
+      "q": "Combien de jours dans une année (non bissextile) ?",
+      "a": "365",
+      "accept": [
+        "trois cent soixante-cinq"
+      ]
+    },
+    {
+      "q": "Combien de côtés a un triangle ?",
+      "a": "3",
+      "accept": [
+        "trois"
+      ]
+    },
+    {
+      "q": "Combien de doigts a-t-on sur une main ?",
+      "a": "5",
+      "accept": [
+        "cinq"
+      ]
+    },
+    {
+      "q": "Combien de pattes a une araignée ?",
+      "a": "8",
+      "accept": [
+        "huit"
+      ]
+    },
+    {
+      "q": "Combien font 7 × 8 ?",
+      "a": "56",
+      "accept": [
+        "cinquante-six"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale de la France ?",
+      "a": "Paris"
+    },
+    {
+      "q": "Dans quel pays se trouve la tour Eiffel ?",
+      "a": "France",
+      "accept": [
+        "la France"
+      ]
+    },
+    {
+      "q": "Quelle est la monnaie de la France ?",
+      "a": "euro",
+      "accept": [
+        "l'euro",
+        "leuro"
+      ]
+    },
+    {
+      "q": "Quelle planète habitons-nous ?",
+      "a": "Terre",
+      "accept": [
+        "la Terre"
+      ]
+    },
+    {
+      "q": "De quelle couleur est le sang ?",
+      "a": "rouge"
+    },
+    {
+      "q": "De quelle couleur est la neige ?",
+      "a": "blanc",
+      "accept": [
+        "blanche"
+      ]
+    },
+    {
+      "q": "Quel est le contraire de « chaud » ?",
+      "a": "froid"
+    },
+    {
+      "q": "Quel animal fait « miaou » ?",
+      "a": "chat",
+      "accept": [
+        "le chat"
+      ]
+    },
+    {
+      "q": "Quel fruit jaune et allongé les singes adorent-ils ?",
+      "a": "banane",
+      "accept": [
+        "la banane"
+      ]
+    },
+    {
+      "q": "Combien de roues a une voiture ?",
+      "a": "4",
+      "accept": [
+        "quatre"
+      ]
+    },
+    {
+      "q": "Sur quel astre l'Homme a-t-il marché en 1969 ?",
+      "a": "Lune",
+      "accept": [
+        "la Lune"
+      ]
+    },
+    {
+      "q": "Quel est le roi des animaux ?",
+      "a": "lion",
+      "accept": [
+        "le lion"
+      ]
+    },
+    {
+      "q": "Combien de continents y a-t-il sur Terre ?",
+      "a": "6",
+      "accept": [
+        "six"
+      ],
+      "detail": "Convention francophone : Europe, Asie, Afrique, Amérique, Océanie, Antarctique."
+    },
+    {
+      "q": "Quel roi de France était surnommé le Roi-Soleil ?",
+      "a": "Louis XIV",
+      "accept": [
+        "Louis 14",
+        "Louis quatorze"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale de l'Italie ?",
+      "a": "Rome"
+    },
+    {
+      "q": "Quelle est la capitale de l'Espagne ?",
+      "a": "Madrid"
+    },
+    {
+      "q": "Quelle est la capitale de l'Allemagne ?",
+      "a": "Berlin"
+    },
+    {
+      "q": "Quelle est la capitale du Portugal ?",
+      "a": "Lisbonne"
+    },
+    {
+      "q": "Quelle est la capitale du Japon ?",
+      "a": "Tokyo"
+    },
+    {
+      "q": "Quelle est la capitale des États-Unis ?",
+      "a": "Washington",
+      "accept": [
+        "Washington DC"
+      ]
+    },
+    {
+      "q": "Qui a peint la Joconde ?",
+      "a": "Léonard de Vinci",
+      "accept": [
+        "de Vinci",
+        "Vinci",
+        "Léonard de Vinci"
+      ]
+    },
+    {
+      "q": "Qui a écrit « Les Misérables » ?",
+      "a": "Victor Hugo",
+      "accept": [
+        "Hugo"
+      ]
+    },
+    {
+      "q": "En quelle année a débuté la Révolution française ?",
+      "a": "1789"
+    },
+    {
+      "q": "Qui a découvert l'Amérique en 1492 ?",
+      "a": "Christophe Colomb",
+      "accept": [
+        "Colomb"
+      ]
+    },
+    {
+      "q": "Quel est le plus grand océan du monde ?",
+      "a": "Pacifique",
+      "accept": [
+        "océan Pacifique",
+        "le Pacifique"
+      ]
+    },
+    {
+      "q": "Quelle est la planète la plus proche du Soleil ?",
+      "a": "Mercure"
+    },
+    {
+      "q": "Quel est le plus long fleuve de France ?",
+      "a": "Loire",
+      "accept": [
+        "la Loire"
+      ]
+    },
+    {
+      "q": "Quelle est la plus haute montagne du monde ?",
+      "a": "Everest",
+      "accept": [
+        "l'Everest",
+        "mont Everest"
+      ]
+    },
+    {
+      "q": "Quel est le plus grand pays du monde par sa superficie ?",
+      "a": "Russie",
+      "accept": [
+        "la Russie"
+      ]
+    },
+    {
+      "q": "Quel est le plus petit État du monde ?",
+      "a": "Vatican",
+      "accept": [
+        "le Vatican"
+      ]
+    },
+    {
+      "q": "Quel est le plus grand animal du monde ?",
+      "a": "baleine bleue",
+      "accept": [
+        "baleine",
+        "la baleine bleue"
+      ]
+    },
+    {
+      "q": "Combien de joueurs compte une équipe de football sur le terrain ?",
+      "a": "11",
+      "accept": [
+        "onze"
+      ]
+    },
+    {
+      "q": "Combien de cordes a une guitare classique ?",
+      "a": "6",
+      "accept": [
+        "six"
+      ]
+    },
+    {
+      "q": "Quel gaz est indispensable à notre respiration ?",
+      "a": "oxygène",
+      "accept": [
+        "l'oxygène",
+        "dioxygène",
+        "O2"
+      ]
+    },
+    {
+      "q": "Quel est le symbole chimique de l'eau ?",
+      "a": "H2O"
+    },
+    {
+      "q": "Dans quelle ville se dresse la statue de la Liberté ?",
+      "a": "New York",
+      "accept": [
+        "New-York"
+      ]
+    },
+    {
+      "q": "Quelle langue parle-t-on principalement au Brésil ?",
+      "a": "portugais",
+      "accept": [
+        "le portugais"
+      ]
+    },
+    {
+      "q": "Quel métal précieux jaune porte le symbole « Au » ?",
+      "a": "or",
+      "accept": [
+        "l'or"
+      ]
+    },
+    {
+      "q": "Combien de côtés a un hexagone ?",
+      "a": "6",
+      "accept": [
+        "six"
+      ]
+    },
+    {
+      "q": "Quelle mer borde la Côte d'Azur ?",
+      "a": "Méditerranée",
+      "accept": [
+        "la Méditerranée",
+        "mer Méditerranée"
+      ]
+    },
+    {
+      "q": "Qui a sculpté le « David » exposé à Florence ?",
+      "a": "Michel-Ange",
+      "accept": [
+        "Michelange"
+      ]
+    },
+    {
+      "q": "Quel est l'organe qui pompe le sang dans le corps ?",
+      "a": "cœur",
+      "accept": [
+        "le cœur",
+        "coeur"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale du Royaume-Uni ?",
+      "a": "Londres"
+    },
+    {
+      "q": "Quel pays a remporté la Coupe du monde de football 2018 ?",
+      "a": "France",
+      "accept": [
+        "la France"
+      ]
+    },
+    {
+      "q": "Quel pays a remporté la Coupe du monde de football 2022 ?",
+      "a": "Argentine",
+      "accept": [
+        "l'Argentine"
+      ]
+    },
+    {
+      "q": "De quel pays était le footballeur Pelé ?",
+      "a": "Brésil",
+      "accept": [
+        "le Brésil"
+      ]
+    },
+    {
+      "q": "Quel est le grand club de football de la ville de Marseille ?",
+      "a": "OM",
+      "accept": [
+        "Olympique de Marseille",
+        "Marseille"
+      ]
+    },
+    {
+      "q": "Quel sport pratique-t-on à Roland-Garros ?",
+      "a": "tennis",
+      "accept": [
+        "le tennis"
+      ]
+    },
+    {
+      "q": "De quelle couleur est le maillot du leader du Tour de France ?",
+      "a": "jaune",
+      "accept": [
+        "le jaune"
+      ]
+    },
+    {
+      "q": "Quel sprinteur jamaïcain détient le record du monde du 100 mètres ?",
+      "a": "Usain Bolt",
+      "accept": [
+        "Bolt"
+      ]
+    },
+    {
+      "q": "Quelle ville a accueilli les Jeux olympiques d'été de 2024 ?",
+      "a": "Paris"
+    },
+    {
+      "q": "Quel footballeur portugais est surnommé CR7 ?",
+      "a": "Cristiano Ronaldo",
+      "accept": [
+        "Ronaldo",
+        "Cristiano"
+      ]
+    },
+    {
+      "q": "De quel pays est le footballeur Lionel Messi ?",
+      "a": "Argentine",
+      "accept": [
+        "l'Argentine"
+      ]
+    },
+    {
+      "q": "Combien de minutes dure un match de football (temps réglementaire) ?",
+      "a": "90",
+      "accept": [
+        "quatre-vingt-dix",
+        "90 minutes"
+      ]
+    },
+    {
+      "q": "Combien de joueurs compte une équipe de rugby à XV ?",
+      "a": "15",
+      "accept": [
+        "quinze"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale de la Belgique ?",
+      "a": "Bruxelles"
+    },
+    {
+      "q": "Quelle est la capitale de la Grèce ?",
+      "a": "Athènes",
+      "accept": [
+        "Athenes"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale de la Russie ?",
+      "a": "Moscou"
+    },
+    {
+      "q": "Quelle est la capitale du Canada ?",
+      "a": "Ottawa"
+    },
+    {
+      "q": "Quelle est la capitale de la Chine ?",
+      "a": "Pékin",
+      "accept": [
+        "Beijing",
+        "Pekin"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale de l'Égypte ?",
+      "a": "Le Caire",
+      "accept": [
+        "Caire"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale du Maroc ?",
+      "a": "Rabat"
+    },
+    {
+      "q": "Quelle est la capitale de la Suisse ?",
+      "a": "Berne"
+    },
+    {
+      "q": "Quelle est la capitale des Pays-Bas ?",
+      "a": "Amsterdam"
+    },
+    {
+      "q": "Quelle est la capitale de l'Australie ?",
+      "a": "Canberra"
+    },
+    {
+      "q": "Quel est le plus long fleuve d'Afrique ?",
+      "a": "Nil",
+      "accept": [
+        "le Nil"
+      ],
+      "detail": "Le Nil (~6 650 km) est le plus long fleuve d'Afrique."
+    },
+    {
+      "q": "Dans quel pays se trouve la ville de Marrakech ?",
+      "a": "Maroc",
+      "accept": [
+        "le Maroc"
+      ]
+    },
+    {
+      "q": "Quel désert est le plus grand désert chaud du monde ?",
+      "a": "Sahara",
+      "accept": [
+        "le Sahara"
+      ]
+    },
+    {
+      "q": "Quel pays a la forme d'une botte ?",
+      "a": "Italie",
+      "accept": [
+        "l'Italie"
+      ]
+    },
+    {
+      "q": "Quelle chaîne de montagnes sépare la France de l'Espagne ?",
+      "a": "Pyrénées",
+      "accept": [
+        "les Pyrénées",
+        "Pyrenees"
+      ]
+    },
+    {
+      "q": "Quel massif montagneux abrite le mont Blanc ?",
+      "a": "Alpes",
+      "accept": [
+        "les Alpes"
+      ]
+    },
+    {
+      "q": "Quel est le plus grand pays d'Amérique du Sud ?",
+      "a": "Brésil",
+      "accept": [
+        "le Brésil"
+      ]
+    },
+    {
+      "q": "Sur quel continent se trouve le Kenya ?",
+      "a": "Afrique",
+      "accept": [
+        "l'Afrique"
+      ]
+    },
+    {
+      "q": "Quel océan borde la côte ouest de la France ?",
+      "a": "Atlantique",
+      "accept": [
+        "océan Atlantique",
+        "l'Atlantique"
+      ]
+    },
+    {
+      "q": "Quelle île est la plus grande du monde ?",
+      "a": "Groenland",
+      "accept": [
+        "le Groenland"
+      ]
+    },
+    {
+      "q": "Quel pays est traversé par le canal de Panama ?",
+      "a": "Panama",
+      "accept": [
+        "le Panama"
+      ]
+    },
+    {
+      "q": "Quelle mer sépare l'Europe de l'Afrique du Nord ?",
+      "a": "Méditerranée",
+      "accept": [
+        "la Méditerranée",
+        "mer Méditerranée"
+      ]
+    },
+    {
+      "q": "Quel est le pays le plus peuplé du monde ?",
+      "a": "Inde",
+      "accept": [
+        "l'Inde"
+      ],
+      "detail": "L'Inde a dépassé la Chine en 2023."
+    },
+    {
+      "q": "Quelle ville est surnommée la Ville Éternelle ?",
+      "a": "Rome"
+    },
+    {
+      "q": "Dans quel pays se trouve le Machu Picchu ?",
+      "a": "Pérou",
+      "accept": [
+        "le Pérou",
+        "Perou"
+      ]
+    },
+    {
+      "q": "Quelle est la plus grande ville de France par sa population ?",
+      "a": "Paris"
+    },
+    {
+      "q": "Quel fleuve traverse Londres ?",
+      "a": "Tamise",
+      "accept": [
+        "la Tamise"
+      ]
+    },
+    {
+      "q": "Quel fleuve traverse Paris ?",
+      "a": "Seine",
+      "accept": [
+        "la Seine"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale de la Norvège ?",
+      "a": "Oslo"
+    },
+    {
+      "q": "Quel pays est aussi un continent à lui seul ?",
+      "a": "Australie",
+      "accept": [
+        "l'Australie"
+      ]
+    },
+    {
+      "q": "En quelle année a eu lieu la prise de la Bastille ?",
+      "a": "1789"
+    },
+    {
+      "q": "Qui était l'empereur des Français vaincu à Waterloo ?",
+      "a": "Napoléon",
+      "accept": [
+        "Napoléon Bonaparte",
+        "Bonaparte",
+        "Napoleon"
+      ]
+    },
+    {
+      "q": "En quelle année s'est terminée la Seconde Guerre mondiale ?",
+      "a": "1945"
+    },
+    {
+      "q": "En quelle année a débuté la Première Guerre mondiale ?",
+      "a": "1914"
+    },
+    {
+      "q": "Quel mur est tombé en 1989 ?",
+      "a": "mur de Berlin",
+      "accept": [
+        "Berlin",
+        "le mur de Berlin"
+      ]
+    },
+    {
+      "q": "Quelle jeune héroïne française a été brûlée à Rouen en 1431 ?",
+      "a": "Jeanne d'Arc",
+      "accept": [
+        "Jeanne d'Arc",
+        "Jeanne darc"
+      ]
+    },
+    {
+      "q": "Quel général menait l'armée carthaginoise avec des éléphants contre Rome ?",
+      "a": "Hannibal"
+    },
+    {
+      "q": "Quelle reine de France a été guillotinée en 1793 ?",
+      "a": "Marie-Antoinette",
+      "accept": [
+        "Marie Antoinette"
+      ]
+    },
+    {
+      "q": "Quel pharaon possède le célèbre masque funéraire en or ?",
+      "a": "Toutânkhamon",
+      "accept": [
+        "Toutankhamon",
+        "Tutankhamon"
+      ]
+    },
+    {
+      "q": "Quel président américain a aboli l'esclavage ?",
+      "a": "Lincoln",
+      "accept": [
+        "Abraham Lincoln"
+      ]
+    },
+    {
+      "q": "Quelle civilisation a construit les pyramides de Gizeh ?",
+      "a": "Égyptiens",
+      "accept": [
+        "les Égyptiens",
+        "Égypte",
+        "egyptiens"
+      ]
+    },
+    {
+      "q": "Quel empereur romain a été assassiné aux ides de mars ?",
+      "a": "César",
+      "accept": [
+        "Jules César",
+        "Cesar"
+      ]
+    },
+    {
+      "q": "Quelle catastrophe a détruit Pompéi en 79 ?",
+      "a": "Vésuve",
+      "accept": [
+        "le Vésuve",
+        "éruption du Vésuve",
+        "vesuve"
+      ],
+      "detail": "L'éruption du volcan Vésuve a enseveli la ville."
+    },
+    {
+      "q": "Quel roi anglais avait six épouses ?",
+      "a": "Henri VIII",
+      "accept": [
+        "Henri 8",
+        "Henry VIII"
+      ]
+    },
+    {
+      "q": "Quel navigateur portugais a réalisé le premier tour du monde (achevé par son équipage) ?",
+      "a": "Magellan"
+    },
+    {
+      "q": "En quelle année l'Homme a-t-il marché sur la Lune ?",
+      "a": "1969"
+    },
+    {
+      "q": "Quel bateau réputé insubmersible a coulé en 1912 ?",
+      "a": "Titanic",
+      "accept": [
+        "le Titanic"
+      ]
+    },
+    {
+      "q": "Quel roi de France a signé l'édit de Nantes en 1598 ?",
+      "a": "Henri IV",
+      "accept": [
+        "Henri 4",
+        "Henri quatre"
+      ]
+    },
+    {
+      "q": "De quel pays Nelson Mandela a-t-il été président ?",
+      "a": "Afrique du Sud",
+      "accept": [
+        "l'Afrique du Sud"
+      ]
+    },
+    {
+      "q": "Quel empereur français a vendu la Louisiane aux États-Unis ?",
+      "a": "Napoléon",
+      "accept": [
+        "Napoléon Bonaparte",
+        "Bonaparte"
+      ]
+    },
+    {
+      "q": "Quelle est la planète surnommée la planète rouge ?",
+      "a": "Mars"
+    },
+    {
+      "q": "Quelle est la plus grande planète du système solaire ?",
+      "a": "Jupiter"
+    },
+    {
+      "q": "Quel est l'astre au centre du système solaire ?",
+      "a": "Soleil",
+      "accept": [
+        "le Soleil"
+      ]
+    },
+    {
+      "q": "Combien de planètes compte le système solaire ?",
+      "a": "8",
+      "accept": [
+        "huit"
+      ]
+    },
+    {
+      "q": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+      "a": "dioxyde de carbone",
+      "accept": [
+        "CO2",
+        "gaz carbonique",
+        "dioxyde de carbone"
+      ]
+    },
+    {
+      "q": "Quel est l'organe de la vue ?",
+      "a": "œil",
+      "accept": [
+        "l'œil",
+        "oeil",
+        "les yeux",
+        "yeux"
+      ]
+    },
+    {
+      "q": "Quel os protège le cerveau ?",
+      "a": "crâne",
+      "accept": [
+        "le crâne",
+        "boîte crânienne",
+        "crane"
+      ]
+    },
+    {
+      "q": "Combien de dents a un adulte en bonne santé ?",
+      "a": "32",
+      "accept": [
+        "trente-deux"
+      ]
+    },
+    {
+      "q": "Quel animal est le plus rapide du monde en vol piqué ?",
+      "a": "faucon pèlerin",
+      "accept": [
+        "faucon",
+        "le faucon pèlerin",
+        "faucon pelerin"
+      ]
+    },
+    {
+      "q": "Quel est le plus grand mammifère terrestre ?",
+      "a": "éléphant",
+      "accept": [
+        "l'éléphant",
+        "elephant"
+      ]
+    },
+    {
+      "q": "Quel métal est liquide à température ambiante ?",
+      "a": "mercure",
+      "accept": [
+        "le mercure"
+      ]
+    },
+    {
+      "q": "Quelle est la vitesse approximative de la lumière (km/s) ?",
+      "a": "300000",
+      "accept": [
+        "300 000",
+        "trois cent mille"
+      ],
+      "detail": "Environ 299 792 km/s."
+    },
+    {
+      "q": "À quelle température l'eau bout-elle au niveau de la mer (°C) ?",
+      "a": "100",
+      "accept": [
+        "cent"
+      ]
+    },
+    {
+      "q": "À quelle température l'eau gèle-t-elle (°C) ?",
+      "a": "0",
+      "accept": [
+        "zéro",
+        "zero"
+      ]
+    },
+    {
+      "q": "Quel scientifique a formulé la théorie de la relativité ?",
+      "a": "Einstein",
+      "accept": [
+        "Albert Einstein"
+      ]
+    },
+    {
+      "q": "Quelle force nous attire vers le sol ?",
+      "a": "gravité",
+      "accept": [
+        "la gravité",
+        "pesanteur",
+        "la pesanteur"
+      ]
+    },
+    {
+      "q": "Quel est le plus petit os du corps humain ?",
+      "a": "étrier",
+      "accept": [
+        "l'étrier",
+        "etrier"
+      ],
+      "detail": "Situé dans l'oreille moyenne."
+    },
+    {
+      "q": "Quel gaz compose environ 78 % de l'air que nous respirons ?",
+      "a": "azote",
+      "accept": [
+        "l'azote",
+        "diazote"
+      ]
+    },
+    {
+      "q": "Quel organe filtre le sang et produit l'urine ?",
+      "a": "rein",
+      "accept": [
+        "le rein",
+        "les reins",
+        "reins"
+      ]
+    },
+    {
+      "q": "Quelle planète est célèbre pour ses anneaux ?",
+      "a": "Saturne"
+    },
+    {
+      "q": "Quel insecte produit le miel ?",
+      "a": "abeille",
+      "accept": [
+        "l'abeille",
+        "abeilles"
+      ]
+    },
+    {
+      "q": "Combien de pattes a un insecte ?",
+      "a": "6",
+      "accept": [
+        "six"
+      ]
+    },
+    {
+      "q": "Quel est le plus grand organe du corps humain ?",
+      "a": "peau",
+      "accept": [
+        "la peau"
+      ]
+    },
+    {
+      "q": "Quel liquide rouge transporte l'oxygène dans le corps ?",
+      "a": "sang",
+      "accept": [
+        "le sang"
+      ]
+    },
+    {
+      "q": "Quelle est la formule chimique du sel de table ?",
+      "a": "NaCl",
+      "accept": [
+        "chlorure de sodium"
+      ]
+    },
+    {
+      "q": "Quel arbre produit le gland ?",
+      "a": "chêne",
+      "accept": [
+        "le chêne",
+        "chene"
+      ]
+    },
+    {
+      "q": "Quel reptile peut changer de couleur pour se camoufler ?",
+      "a": "caméléon",
+      "accept": [
+        "le caméléon",
+        "cameleon"
+      ]
+    },
+    {
+      "q": "Quel est le plus grand félin du monde ?",
+      "a": "tigre",
+      "accept": [
+        "le tigre"
+      ]
+    },
+    {
+      "q": "Quelle étoile est la plus proche de la Terre ?",
+      "a": "Soleil",
+      "accept": [
+        "le Soleil"
+      ]
+    },
+    {
+      "q": "De quoi les os sont-ils principalement constitués (minéral) ?",
+      "a": "calcium",
+      "accept": [
+        "le calcium"
+      ]
+    },
+    {
+      "q": "Qui a écrit « Roméo et Juliette » ?",
+      "a": "Shakespeare",
+      "accept": [
+        "William Shakespeare"
+      ]
+    },
+    {
+      "q": "Qui a écrit « Le Petit Prince » ?",
+      "a": "Saint-Exupéry",
+      "accept": [
+        "Antoine de Saint-Exupéry",
+        "Saint Exupéry",
+        "Saint-Exupery"
+      ]
+    },
+    {
+      "q": "Qui a peint « La Nuit étoilée » ?",
+      "a": "Van Gogh",
+      "accept": [
+        "Vincent van Gogh"
+      ]
+    },
+    {
+      "q": "Quel peintre espagnol a cofondé le cubisme ?",
+      "a": "Picasso",
+      "accept": [
+        "Pablo Picasso"
+      ]
+    },
+    {
+      "q": "Qui a écrit « Le Comte de Monte-Cristo » ?",
+      "a": "Dumas",
+      "accept": [
+        "Alexandre Dumas"
+      ]
+    },
+    {
+      "q": "Quel auteur a créé le détective Sherlock Holmes ?",
+      "a": "Conan Doyle",
+      "accept": [
+        "Arthur Conan Doyle",
+        "Doyle"
+      ]
+    },
+    {
+      "q": "Qui a écrit la saga « Harry Potter » ?",
+      "a": "Rowling",
+      "accept": [
+        "J.K. Rowling",
+        "JK Rowling"
+      ]
+    },
+    {
+      "q": "Quel poète a écrit « Les Fleurs du mal » ?",
+      "a": "Baudelaire",
+      "accept": [
+        "Charles Baudelaire"
+      ]
+    },
+    {
+      "q": "Quel dramaturge français a écrit « Le Malade imaginaire » ?",
+      "a": "Molière",
+      "accept": [
+        "Moliere"
+      ]
+    },
+    {
+      "q": "Qui a sculpté « Le Penseur » ?",
+      "a": "Rodin",
+      "accept": [
+        "Auguste Rodin"
+      ]
+    },
+    {
+      "q": "Quel écrivain a créé le personnage de Tintin ?",
+      "a": "Hergé",
+      "accept": [
+        "Herge"
+      ]
+    },
+    {
+      "q": "Qui a composé la « Symphonie du Nouveau Monde » ?",
+      "a": "Dvořák",
+      "accept": [
+        "Antonin Dvořák",
+        "Dvorak"
+      ]
+    },
+    {
+      "q": "Quel compositeur allemand, devenu sourd, a écrit la « 9e Symphonie » ?",
+      "a": "Beethoven",
+      "accept": [
+        "Ludwig van Beethoven"
+      ]
+    },
+    {
+      "q": "Quel écrivain français a écrit « Vingt mille lieues sous les mers » ?",
+      "a": "Jules Verne",
+      "accept": [
+        "Verne"
+      ]
+    },
+    {
+      "q": "Dans quel musée parisien est exposée la Joconde ?",
+      "a": "Louvre",
+      "accept": [
+        "le Louvre",
+        "musée du Louvre"
+      ]
+    },
+    {
+      "q": "Qui a écrit « Notre-Dame de Paris » ?",
+      "a": "Victor Hugo",
+      "accept": [
+        "Hugo"
+      ]
+    },
+    {
+      "q": "Quel artiste a peint le plafond de la chapelle Sixtine ?",
+      "a": "Michel-Ange",
+      "accept": [
+        "Michelange"
+      ]
+    },
+    {
+      "q": "Quel courant artistique est associé à Claude Monet ?",
+      "a": "impressionnisme",
+      "accept": [
+        "l'impressionnisme",
+        "impressioniste"
+      ]
+    },
+    {
+      "q": "Quel personnage de Cervantès combat des moulins à vent ?",
+      "a": "Don Quichotte",
+      "accept": [
+        "Quichotte",
+        "Don Quijote"
+      ]
+    },
+    {
+      "q": "Qui a écrit les fables « Le Corbeau et le Renard » ?",
+      "a": "La Fontaine",
+      "accept": [
+        "Jean de La Fontaine"
+      ]
+    },
+    {
+      "q": "Quel personnage de Star Wars est le père de Luke Skywalker ?",
+      "a": "Dark Vador",
+      "accept": [
+        "Vador",
+        "Darth Vader",
+        "Anakin"
+      ]
+    },
+    {
+      "q": "Dans quel film une jeune fille suit une route de briques jaunes ?",
+      "a": "Le Magicien d'Oz",
+      "accept": [
+        "Magicien d'Oz",
+        "Wizard of Oz"
+      ]
+    },
+    {
+      "q": "Quel est le nom du poisson-clown perdu dans un film Pixar ?",
+      "a": "Nemo"
+    },
+    {
+      "q": "Quel réalisateur a créé les films « Jurassic Park » et « E.T. » ?",
+      "a": "Spielberg",
+      "accept": [
+        "Steven Spielberg"
+      ]
+    },
+    {
+      "q": "Quel super-héros est surnommé l'Homme d'acier ?",
+      "a": "Superman"
+    },
+    {
+      "q": "Quel super-héros vit à Gotham City ?",
+      "a": "Batman"
+    },
+    {
+      "q": "Dans « Le Roi Lion », quel est le nom du jeune lion héros ?",
+      "a": "Simba"
+    },
+    {
+      "q": "Quel personnage vert de Shrek est un ogre ?",
+      "a": "Shrek"
+    },
+    {
+      "q": "Quel acteur incarne le personnage-titre dans la saga « Rocky » ?",
+      "a": "Stallone",
+      "accept": [
+        "Sylvester Stallone"
+      ]
+    },
+    {
+      "q": "Dans « Titanic », quel acteur joue Jack ?",
+      "a": "DiCaprio",
+      "accept": [
+        "Leonardo DiCaprio",
+        "Di Caprio"
+      ]
+    },
+    {
+      "q": "Quel personnage doit détruire un anneau dans « Le Seigneur des anneaux » ?",
+      "a": "Frodon",
+      "accept": [
+        "Frodo",
+        "Frodon Sacquet"
+      ]
+    },
+    {
+      "q": "Quelle famille jaune est au cœur d'une célèbre série animée américaine ?",
+      "a": "Simpson",
+      "accept": [
+        "les Simpson",
+        "les Simpsons"
+      ]
+    },
+    {
+      "q": "Quel espion britannique porte le matricule 007 ?",
+      "a": "James Bond",
+      "accept": [
+        "Bond",
+        "007"
+      ]
+    },
+    {
+      "q": "Dans « Retour vers le futur », quel véhicule sert de machine à voyager dans le temps ?",
+      "a": "DeLorean",
+      "accept": [
+        "la DeLorean"
+      ]
+    },
+    {
+      "q": "Quel dessin animé met en scène une souris nommée Mickey ?",
+      "a": "Mickey Mouse",
+      "accept": [
+        "Mickey"
+      ]
+    },
+    {
+      "q": "Quel film d'animation raconte l'histoire de la reine des neiges Elsa ?",
+      "a": "La Reine des neiges",
+      "accept": [
+        "Reine des neiges",
+        "Frozen"
+      ]
+    },
+    {
+      "q": "Quel personnage de fiction habite au 221B Baker Street ?",
+      "a": "Sherlock Holmes",
+      "accept": [
+        "Holmes",
+        "Sherlock"
+      ]
+    },
+    {
+      "q": "Quelle saga met en scène des sorciers à l'école de Poudlard ?",
+      "a": "Harry Potter",
+      "accept": [
+        "Potter"
+      ]
+    },
+    {
+      "q": "Quel personnage à chapeau et fouet cherche des trésors archéologiques ?",
+      "a": "Indiana Jones",
+      "accept": [
+        "Indiana"
+      ]
+    },
+    {
+      "q": "Quel célèbre chat orange de bande dessinée adore les lasagnes ?",
+      "a": "Garfield"
+    },
+    {
+      "q": "Quel groupe britannique comptait John, Paul, George et Ringo ?",
+      "a": "Beatles",
+      "accept": [
+        "les Beatles",
+        "The Beatles"
+      ]
+    },
+    {
+      "q": "Quel instrument à touches noires et blanches joue-t-on assis ?",
+      "a": "piano",
+      "accept": [
+        "le piano"
+      ]
+    },
+    {
+      "q": "Combien de cordes possède un violon ?",
+      "a": "4",
+      "accept": [
+        "quatre"
+      ]
+    },
+    {
+      "q": "Quel chanteur américain est surnommé le King of Pop ?",
+      "a": "Michael Jackson",
+      "accept": [
+        "Jackson"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse française est célèbre pour « La Vie en rose » ?",
+      "a": "Édith Piaf",
+      "accept": [
+        "Piaf",
+        "Edith Piaf"
+      ]
+    },
+    {
+      "q": "Quel instrument possède 88 touches ?",
+      "a": "piano",
+      "accept": [
+        "le piano"
+      ]
+    },
+    {
+      "q": "Quel chanteur britannique était le leader du groupe Queen ?",
+      "a": "Freddie Mercury",
+      "accept": [
+        "Mercury",
+        "Freddie"
+      ]
+    },
+    {
+      "q": "Comment appelle-t-on un groupe de quatre musiciens ?",
+      "a": "quatuor",
+      "accept": [
+        "un quatuor",
+        "quartet"
+      ]
+    },
+    {
+      "q": "Quel instrument à vent est associé au jazz de La Nouvelle-Orléans et à Louis Armstrong ?",
+      "a": "trompette",
+      "accept": [
+        "la trompette"
+      ]
+    },
+    {
+      "q": "Quelle danse latine est associée au Brésil et au carnaval de Rio ?",
+      "a": "samba",
+      "accept": [
+        "la samba"
+      ]
+    },
+    {
+      "q": "Quel style musical est né en Jamaïque avec Bob Marley ?",
+      "a": "reggae",
+      "accept": [
+        "le reggae"
+      ]
+    },
+    {
+      "q": "Combien de notes compte une gamme de do à do (do ré mi...) ?",
+      "a": "7",
+      "accept": [
+        "sept"
+      ],
+      "detail": "Do, ré, mi, fa, sol, la, si."
+    },
+    {
+      "q": "Quel groupe australien a chanté « Highway to Hell » ?",
+      "a": "AC/DC",
+      "accept": [
+        "ACDC"
+      ]
+    },
+    {
+      "q": "Combien de joueurs compte une équipe de basket sur le terrain ?",
+      "a": "5",
+      "accept": [
+        "cinq"
+      ]
+    },
+    {
+      "q": "Tous les combien d'années ont lieu les Jeux olympiques d'été ?",
+      "a": "4",
+      "accept": [
+        "quatre",
+        "4 ans"
+      ]
+    },
+    {
+      "q": "Quel sport se joue à Wimbledon ?",
+      "a": "tennis",
+      "accept": [
+        "le tennis"
+      ]
+    },
+    {
+      "q": "Dans quel sport marque-t-on un « strike » ?",
+      "a": "bowling",
+      "accept": [
+        "le bowling"
+      ]
+    },
+    {
+      "q": "Combien de trous compte un parcours de golf classique ?",
+      "a": "18",
+      "accept": [
+        "dix-huit"
+      ]
+    },
+    {
+      "q": "Quel pays a inventé le football moderne ?",
+      "a": "Angleterre",
+      "accept": [
+        "l'Angleterre"
+      ]
+    },
+    {
+      "q": "Dans quel sport utilise-t-on un volant plutôt qu'une balle ?",
+      "a": "badminton",
+      "accept": [
+        "le badminton"
+      ]
+    },
+    {
+      "q": "Quel nageur américain détient le record de médailles olympiques ?",
+      "a": "Michael Phelps",
+      "accept": [
+        "Phelps"
+      ]
+    },
+    {
+      "q": "Combien de joueurs compose une équipe de volley-ball sur le terrain ?",
+      "a": "6",
+      "accept": [
+        "six"
+      ]
+    },
+    {
+      "q": "Quelle course cycliste française a lieu chaque été ?",
+      "a": "Tour de France",
+      "accept": [
+        "le Tour de France"
+      ]
+    },
+    {
+      "q": "Dans quel sport peut-on réaliser un « slam dunk » ?",
+      "a": "basket",
+      "accept": [
+        "basketball",
+        "le basket",
+        "basket-ball"
+      ]
+    },
+    {
+      "q": "Quel sport de combat japonais oppose des lutteurs très corpulents ?",
+      "a": "sumo",
+      "accept": [
+        "le sumo"
+      ]
+    },
+    {
+      "q": "Combien de points vaut un essai transformé au rugby à XV ?",
+      "a": "7",
+      "accept": [
+        "sept"
+      ]
+    },
+    {
+      "q": "Quel joueur argentin est considéré comme la « Main de Dieu » en 1986 ?",
+      "a": "Maradona",
+      "accept": [
+        "Diego Maradona"
+      ]
+    },
+    {
+      "q": "Dans quel pays sont nés les Jeux olympiques dans l'Antiquité ?",
+      "a": "Grèce",
+      "accept": [
+        "la Grèce",
+        "grece"
+      ]
+    },
+    {
+      "q": "De quel pays le sushi est-il originaire ?",
+      "a": "Japon",
+      "accept": [
+        "le Japon"
+      ]
+    },
+    {
+      "q": "Quel plat italien rond se garnit de tomate et de fromage ?",
+      "a": "pizza",
+      "accept": [
+        "la pizza"
+      ]
+    },
+    {
+      "q": "Quel fromage à trous est emblématique de la Suisse ?",
+      "a": "emmental",
+      "accept": [
+        "l'emmental",
+        "gruyère",
+        "gruyere"
+      ]
+    },
+    {
+      "q": "Quelle boisson chaude provient de grains torréfiés ?",
+      "a": "café",
+      "accept": [
+        "le café",
+        "cafe"
+      ]
+    },
+    {
+      "q": "Quel légume orange les lapins adorent-ils ?",
+      "a": "carotte",
+      "accept": [
+        "la carotte"
+      ]
+    },
+    {
+      "q": "Quel pain long et croustillant est un symbole de la France ?",
+      "a": "baguette",
+      "accept": [
+        "la baguette"
+      ]
+    },
+    {
+      "q": "De quel ingrédient principal est fait le guacamole ?",
+      "a": "avocat",
+      "accept": [
+        "l'avocat"
+      ]
+    },
+    {
+      "q": "Quelle épice rouge et piquante donne son nom à un piment en poudre ?",
+      "a": "paprika",
+      "accept": [
+        "le paprika"
+      ]
+    },
+    {
+      "q": "Quel dessert français est une pâtisserie ronde à la crème, en forme de chou ?",
+      "a": "chou à la crème",
+      "accept": [
+        "chou",
+        "chou a la creme"
+      ]
+    },
+    {
+      "q": "De quel pays la paella est-elle un plat typique ?",
+      "a": "Espagne",
+      "accept": [
+        "l'Espagne"
+      ]
+    },
+    {
+      "q": "Quel fruit sert à faire le vin ?",
+      "a": "raisin",
+      "accept": [
+        "le raisin"
+      ]
+    },
+    {
+      "q": "Quelle plante donne le chocolat ?",
+      "a": "cacao",
+      "accept": [
+        "le cacao",
+        "cacaoyer",
+        "fève de cacao"
+      ]
+    },
+    {
+      "q": "Quel plat français à base de bœuf mijoté au vin rouge vient de Bourgogne ?",
+      "a": "bœuf bourguignon",
+      "accept": [
+        "boeuf bourguignon",
+        "bourguignon"
+      ]
+    },
+    {
+      "q": "Quel condiment jaune accompagne souvent les hot-dogs ?",
+      "a": "moutarde",
+      "accept": [
+        "la moutarde"
+      ]
+    },
+    {
+      "q": "De quel pays viennent les tacos et les tortillas traditionnels ?",
+      "a": "Mexique",
+      "accept": [
+        "le Mexique"
+      ]
+    },
+    {
+      "q": "Quelles sont les trois couleurs du drapeau français ?",
+      "a": "bleu blanc rouge",
+      "accept": [
+        "bleu, blanc, rouge",
+        "bleublancrouge"
+      ]
+    },
+    {
+      "q": "Quelle est la devise de la République française ?",
+      "a": "Liberté, Égalité, Fraternité",
+      "accept": [
+        "liberté égalité fraternité",
+        "liberte egalite fraternite"
+      ]
+    },
+    {
+      "q": "Quel monument parisien a été construit pour l'Exposition universelle de 1889 ?",
+      "a": "tour Eiffel",
+      "accept": [
+        "la tour Eiffel",
+        "Eiffel"
+      ]
+    },
+    {
+      "q": "Quel jour de la semaine suit le lundi ?",
+      "a": "mardi",
+      "accept": [
+        "le mardi"
+      ]
+    },
+    {
+      "q": "Combien y a-t-il d'heures dans une journée ?",
+      "a": "24",
+      "accept": [
+        "vingt-quatre"
+      ]
+    },
+    {
+      "q": "Combien de secondes y a-t-il dans une minute ?",
+      "a": "60",
+      "accept": [
+        "soixante"
+      ]
+    },
+    {
+      "q": "Quel est le numéro d'appel des pompiers en France ?",
+      "a": "18",
+      "accept": [
+        "dix-huit"
+      ]
+    },
+    {
+      "q": "Quel numéro d'urgence unique fonctionne partout en Europe ?",
+      "a": "112",
+      "accept": [
+        "cent douze"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la fête nationale française du 14 juillet ?",
+      "a": "Fête nationale",
+      "accept": [
+        "14 juillet",
+        "prise de la Bastille"
+      ]
+    },
+    {
+      "q": "Quel océan de sable recouvre une grande partie de l'Algérie et de la Libye ?",
+      "a": "Sahara",
+      "accept": [
+        "le Sahara"
+      ]
+    },
+    {
+      "q": "Quel est l'hymne national de la France ?",
+      "a": "La Marseillaise",
+      "accept": [
+        "Marseillaise"
+      ]
+    },
+    {
+      "q": "Combien de régions métropolitaines compte la France depuis 2016 ?",
+      "a": "13",
+      "accept": [
+        "treize"
+      ]
+    },
+    {
+      "q": "Quel maillot récompense le meilleur grimpeur du Tour de France ?",
+      "a": "à pois",
+      "accept": [
+        "pois",
+        "à pois rouges",
+        "maillot à pois"
+      ]
+    },
+    {
+      "q": "Quel fromage bleu français est affiné dans les caves de Roquefort ?",
+      "a": "roquefort",
+      "accept": [
+        "le roquefort"
+      ]
+    },
+    {
+      "q": "Quelle ville française est surnommée la capitale de la gastronomie ?",
+      "a": "Lyon"
+    },
+    {
+      "q": "Combien de cases compte un échiquier ?",
+      "a": "64",
+      "accept": [
+        "soixante-quatre"
+      ]
+    },
+    {
+      "q": "Combien de cartes compte un jeu classique (sans les jokers) ?",
+      "a": "52",
+      "accept": [
+        "cinquante-deux"
+      ]
+    },
+    {
+      "q": "Combien de faces a un dé classique ?",
+      "a": "6",
+      "accept": [
+        "six"
+      ]
+    },
+    {
+      "q": "Quelle couleur obtient-on en mélangeant du bleu et du jaune ?",
+      "a": "vert",
+      "accept": [
+        "le vert"
+      ]
+    },
+    {
+      "q": "Quelle couleur obtient-on en mélangeant du rouge et du bleu ?",
+      "a": "violet",
+      "accept": [
+        "le violet"
+      ]
+    },
+    {
+      "q": "Combien de couleurs y a-t-il dans un arc-en-ciel ?",
+      "a": "7",
+      "accept": [
+        "sept"
+      ]
+    },
+    {
+      "q": "Dans le Monopoly, que reçoit-on en passant par la case Départ ?",
+      "a": "20000",
+      "accept": [
+        "20 000",
+        "de l'argent",
+        "20000 francs",
+        "argent"
+      ],
+      "detail": "Selon les éditions : 20 000 F ou 200 €."
+    },
+    {
+      "q": "Quelle pièce d'échecs peut se déplacer en L ?",
+      "a": "cavalier",
+      "accept": [
+        "le cavalier"
+      ]
+    },
+    {
+      "q": "Quel jeu se joue avec des pions noirs et blancs sur un plateau de 64 cases (autre que les échecs) ?",
+      "a": "dames",
+      "accept": [
+        "les dames",
+        "jeu de dames"
+      ]
+    },
+    {
+      "q": "Combien de dominos compte un jeu classique complet ?",
+      "a": "28",
+      "accept": [
+        "vingt-huit"
+      ]
+    },
+    {
+      "q": "Quelle planète donne son nom au jour de la semaine « mardi » (dieu associé) ?",
+      "a": "Mars"
+    },
+    {
+      "q": "Quel animal est le symbole de la sagesse et voit la nuit ?",
+      "a": "hibou",
+      "accept": [
+        "le hibou",
+        "chouette",
+        "la chouette"
+      ]
+    },
+    {
+      "q": "De quelle couleur est une émeraude ?",
+      "a": "vert",
+      "accept": [
+        "verte",
+        "le vert"
+      ]
+    },
+    {
+      "q": "Quel signe du zodiaque est représenté par un lion ?",
+      "a": "Lion",
+      "accept": [
+        "le Lion"
+      ]
+    },
+    {
+      "q": "Combien de minutes y a-t-il dans une heure ?",
+      "a": "60",
+      "accept": [
+        "soixante"
+      ]
+    },
+    {
+      "q": "En quelle année la France a-t-elle remporté sa première Coupe du monde de football ?",
+      "a": "1998"
+    },
+    {
+      "q": "Combien de zéros compte le nombre un million ?",
+      "a": "6",
+      "accept": [
+        "six"
+      ]
+    },
+    {
+      "q": "Quelle est la capitale de l'Irlande ?",
+      "a": "Dublin"
+    },
+    {
+      "q": "Quel animal sauteur à poche ventrale est un symbole de l'Australie ?",
+      "a": "kangourou",
+      "accept": [
+        "le kangourou"
+      ]
+    },
+    {
+      "q": "Qui chante « Billie Jean » ?",
+      "a": "Michael Jackson",
+      "accept": [
+        "MJ"
+      ]
+    },
+    {
+      "q": "De quelle ville anglaise viennent les Beatles ?",
+      "a": "Liverpool"
+    },
+    {
+      "q": "Qui chante « Despacito » (avec Daddy Yankee) ?",
+      "a": "Luis Fonsi",
+      "accept": [
+        "Fonsi"
+      ]
+    },
+    {
+      "q": "De quel pays vient Shakira ?",
+      "a": "Colombie",
+      "accept": [
+        "La Colombie"
+      ]
+    },
+    {
+      "q": "De quelle île vient Bad Bunny ?",
+      "a": "Porto Rico",
+      "accept": [
+        "Puerto Rico"
+      ]
+    },
+    {
+      "q": "Quel artiste coréen a signé « Gangnam Style » ?",
+      "a": "PSY"
+    },
+    {
+      "q": "Quel chanteur américain est surnommé « The King » ?",
+      "a": "Elvis Presley",
+      "accept": [
+        "Elvis"
+      ]
+    },
+    {
+      "q": "Quel chanteur jamaïcain est la légende du reggae ?",
+      "a": "Bob Marley",
+      "accept": [
+        "Marley"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse américaine est surnommée la « Reine de la pop » ?",
+      "a": "Madonna"
+    },
+    {
+      "q": "Quel compositeur autrichien, enfant prodige, a écrit « La Flûte enchantée » ?",
+      "a": "Mozart",
+      "accept": [
+        "Wolfgang Amadeus Mozart"
+      ]
+    }
+  ]
+}

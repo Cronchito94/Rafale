@@ -1,0 +1,247 @@
+{
+  "id": "foot-sport",
+  "name": "Foot & Sport",
+  "emoji": "⚽",
+  "questions": [
+    {
+      "q": "Sur quel joueur Zidane a-t-il donné son fameux coup de tête en 2006 ?",
+      "a": "Materazzi",
+      "accept": [
+        "Marco Materazzi"
+      ]
+    },
+    {
+      "q": "Quel Français a remporté le Ballon d'Or 2022 ?",
+      "a": "Benzema",
+      "accept": [
+        "Karim Benzema"
+      ]
+    },
+    {
+      "q": "Quel club français a gagné la Ligue des champions en 1993 ?",
+      "a": "OM",
+      "accept": [
+        "Olympique de Marseille",
+        "Marseille"
+      ]
+    },
+    {
+      "q": "Quel joueur est célèbre pour sa « main de Dieu » en 1986 ?",
+      "a": "Maradona",
+      "accept": [
+        "Diego Maradona"
+      ]
+    },
+    {
+      "q": "Dans quel club Kylian Mbappé a-t-il été formé ?",
+      "a": "Monaco",
+      "accept": [
+        "AS Monaco"
+      ]
+    },
+    {
+      "q": "Dans quelle équipe NBA Michael Jordan a-t-il gagné ses 6 titres ?",
+      "a": "Chicago Bulls",
+      "accept": [
+        "Bulls",
+        "Chicago"
+      ]
+    },
+    {
+      "q": "Quel joueur espagnol est surnommé le « Roi de la terre battue » ?",
+      "a": "Nadal",
+      "accept": [
+        "Rafael Nadal",
+        "Rafa Nadal"
+      ]
+    },
+    {
+      "q": "De quelle nationalité est Zlatan Ibrahimović ?",
+      "a": "Suédoise",
+      "accept": [
+        "Suedois",
+        "Suede"
+      ]
+    },
+    {
+      "q": "Quel pays a remporté l'Euro 2016 face à la France ?",
+      "a": "Portugal",
+      "accept": [
+        "Le Portugal"
+      ]
+    },
+    {
+      "q": "Quel pays a remporté l'Euro 2000 ?",
+      "a": "France",
+      "accept": [
+        "La France"
+      ]
+    },
+    {
+      "q": "Quel club anglais est surnommé « les Reds » ?",
+      "a": "Liverpool",
+      "accept": [
+        "Liverpool FC"
+      ]
+    },
+    {
+      "q": "Comment appelle-t-on le match Real Madrid – FC Barcelone ?",
+      "a": "Le Clasico",
+      "accept": [
+        "Clasico",
+        "El Clasico"
+      ]
+    },
+    {
+      "q": "Qui était le gardien et capitaine de la France en 2018 ?",
+      "a": "Lloris",
+      "accept": [
+        "Hugo Lloris"
+      ]
+    },
+    {
+      "q": "Dans quel club anglais Thierry Henry est-il devenu une légende ?",
+      "a": "Arsenal"
+    },
+    {
+      "q": "Combien de points vaut un panier à longue distance au basket ?",
+      "a": "3",
+      "accept": [
+        "Trois",
+        "3 points"
+      ]
+    },
+    {
+      "q": "Sous quel nom Cassius Clay est-il devenu célèbre en boxe ?",
+      "a": "Muhammad Ali",
+      "accept": [
+        "Mohamed Ali",
+        "Ali"
+      ]
+    },
+    {
+      "q": "Quel pays organise avec les USA et le Canada la Coupe du monde 2026 ?",
+      "a": "Mexique",
+      "accept": [
+        "Le Mexique"
+      ]
+    },
+    {
+      "q": "Quelle équipe de F1 est associée à la couleur rouge et à l'Italie ?",
+      "a": "Ferrari",
+      "accept": [
+        "Scuderia Ferrari"
+      ]
+    },
+    {
+      "q": "Quel Français a été champion du monde de F1 à 4 reprises ?",
+      "a": "Alain Prost",
+      "accept": [
+        "Prost"
+      ]
+    },
+    {
+      "q": "Dans quel sport s'illustre Teddy Riner ?",
+      "a": "Judo",
+      "accept": [
+        "Le judo"
+      ]
+    },
+    {
+      "q": "Quel club parisien évolue au Parc des Princes ?",
+      "a": "PSG",
+      "accept": [
+        "Paris Saint-Germain",
+        "Paris SG",
+        "Paris"
+      ]
+    },
+    {
+      "q": "Quel joueur brésilien au crâne rasé a marqué un doublé en finale de la CDM 2002 ?",
+      "a": "Ronaldo",
+      "accept": [
+        "Ronaldo Nazario",
+        "R9"
+      ]
+    },
+    {
+      "q": "Quel est le surnom de l'équipe de Chelsea ?",
+      "a": "les Blues",
+      "accept": [
+        "Blues",
+        "the Blues"
+      ]
+    },
+    {
+      "q": "Quel club anglais a remporté la Ligue des champions 2008 aux tirs au but ?",
+      "a": "Manchester United",
+      "accept": [
+        "Man United",
+        "Manchester Utd",
+        "ManU",
+        "MU"
+      ]
+    },
+    {
+      "q": "Qui détient le record de buts en Coupe du monde ?",
+      "a": "Klose",
+      "accept": [
+        "Miroslav Klose"
+      ]
+    },
+    {
+      "q": "Quel club a réalisé le sextuplé (6 trophées) en 2009 ?",
+      "a": "Barcelone",
+      "accept": [
+        "FC Barcelone",
+        "Barça",
+        "Barca"
+      ]
+    },
+    {
+      "q": "Quel club a remporté la toute première Coupe d'Europe des clubs champions en 1956 ?",
+      "a": "Real Madrid",
+      "accept": [
+        "Real",
+        "Madrid"
+      ]
+    },
+    {
+      "q": "Quel pays a remporté la toute première Coupe du monde de football, en 1930 ?",
+      "a": "Uruguay",
+      "accept": [
+        "l'Uruguay"
+      ]
+    },
+    {
+      "q": "Quel gardien soviétique est le seul gardien de but à avoir remporté le Ballon d'Or ?",
+      "a": "Lev Yachine",
+      "accept": [
+        "Yachine",
+        "Yashin",
+        "Lev Yashin"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le stade mythique du club de Liverpool ?",
+      "a": "Anfield",
+      "accept": [
+        "Anfield Road"
+      ]
+    },
+    {
+      "q": "Quel entraîneur portugais a remporté la Ligue des champions avec Porto puis avec l'Inter Milan ?",
+      "a": "Mourinho",
+      "accept": [
+        "José Mourinho"
+      ]
+    },
+    {
+      "q": "Quel pilote allemand a remporté 7 titres de champion du monde de Formule 1 ?",
+      "a": "Schumacher",
+      "accept": [
+        "Michael Schumacher"
+      ]
+    }
+  ]
+}

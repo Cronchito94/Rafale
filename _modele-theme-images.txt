@@ -1,0 +1,25 @@
+MODÈLE — Thème avec images : "De quel jeu ça vient ?"
+=======================================================
+
+1. Dépose tes captures d'écran dans  public/img/  (ex: zelda-botw.jpg)
+2. Renomme ce fichier en  captures-jeux.json  (retire le .txt)
+3. Redémarre :  docker compose restart rafale
+
+{
+  "id": "captures-jeux",
+  "name": "De quel jeu ça vient ?",
+  "emoji": "📸",
+  "questions": [
+    { "q": "De quel jeu vient cette image ?", "visual": "/img/zelda-botw.jpg", "a": "Zelda Breath of the Wild", "accept": ["Breath of the Wild", "BOTW", "Zelda"] },
+    { "q": "De quel jeu vient cette image ?", "visual": "/img/minecraft-village.jpg", "a": "Minecraft" },
+    { "q": "Quel est ce lieu ?", "visual": "/img/tour-eiffel.jpg", "a": "La Tour Eiffel", "accept": ["Tour Eiffel"] }
+  ]
+}
+
+Le champ "visual" accepte :
+- un emoji ou texte court  → affiché en grand
+- une URL http(s)://...    → affichée comme image
+- un chemin /img/...       → image locale du dossier public/img/
+
+Astuce : tu peux générer des illustrations de lieux/scènes avec Stable Diffusion
+sur ton PC (RTX 3060 Ti) et les déposer dans public/img/.

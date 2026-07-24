@@ -1,0 +1,340 @@
+{
+  "id": "logos-marques",
+  "name": "Logos & Marques",
+  "emoji": "🏷️",
+  "questions": [
+    {
+      "q": "Quelle marque a pour slogan « Just Do It » ?",
+      "a": "Nike"
+    },
+    {
+      "q": "Quelle marque a pour logo une pomme croquée ?",
+      "a": "Apple"
+    },
+    {
+      "q": "Quelle enseigne de café a une sirène verte pour logo ?",
+      "a": "Starbucks"
+    },
+    {
+      "q": "Quelle marque de sport est reconnaissable à ses trois bandes ?",
+      "a": "Adidas"
+    },
+    {
+      "q": "Quel constructeur automobile français a un losange pour logo ?",
+      "a": "Renault"
+    },
+    {
+      "q": "Quel constructeur automobile français a un lion pour logo ?",
+      "a": "Peugeot"
+    },
+    {
+      "q": "Quel constructeur automobile français a des chevrons pour logo ?",
+      "a": "Citroën",
+      "accept": [
+        "Citroen"
+      ]
+    },
+    {
+      "q": "Quel constructeur allemand a un logo rond bleu et blanc en quartiers ?",
+      "a": "BMW"
+    },
+    {
+      "q": "Quelle marque italienne a un cheval cabré pour emblème ?",
+      "a": "Ferrari"
+    },
+    {
+      "q": "Quel constructeur allemand a une étoile à trois branches pour logo ?",
+      "a": "Mercedes",
+      "accept": [
+        "Mercedes-Benz",
+        "Mercedes Benz"
+      ]
+    },
+    {
+      "q": "Quelle marque de vêtements a un crocodile pour logo ?",
+      "a": "Lacoste"
+    },
+    {
+      "q": "Quelle marque a pour slogan « Parce que vous le valez bien » ?",
+      "a": "L'Oréal",
+      "accept": [
+        "L'Oreal",
+        "Loreal"
+      ]
+    },
+    {
+      "q": "Quelle ONG a un panda pour logo ?",
+      "a": "WWF"
+    },
+    {
+      "q": "Quel réseau social avait un oiseau bleu pour logo avant de devenir X ?",
+      "a": "Twitter"
+    },
+    {
+      "q": "Quelle application a un fantôme blanc sur fond jaune pour logo ?",
+      "a": "Snapchat",
+      "accept": [
+        "Snap"
+      ]
+    },
+    {
+      "q": "Quelle marque de boisson « donne des ailes » ?",
+      "a": "Red Bull",
+      "accept": [
+        "RedBull"
+      ]
+    },
+    {
+      "q": "Quelle confiserie a pour slogan « Have a break » ?",
+      "a": "Kit Kat",
+      "accept": [
+        "KitKat"
+      ]
+    },
+    {
+      "q": "Quelle marque de café est associée au « What else ? » de George Clooney ?",
+      "a": "Nespresso"
+    },
+    {
+      "q": "Quelle marque de téléphones avait pour slogan « Connecting People » ?",
+      "a": "Nokia"
+    },
+    {
+      "q": "Quelle marque de pneus a pour mascotte le Bibendum ?",
+      "a": "Michelin"
+    },
+    {
+      "q": "Quelle chaîne de fast-food a un colonel à lunettes pour logo ?",
+      "a": "KFC",
+      "accept": [
+        "Kentucky Fried Chicken"
+      ]
+    },
+    {
+      "q": "Quel fast-food a un grand M jaune pour logo ?",
+      "a": "McDonald's",
+      "accept": [
+        "McDo",
+        "MacDo",
+        "McDonalds"
+      ]
+    },
+    {
+      "q": "Quel fast-food porte une couronne dans son nom et son logo ?",
+      "a": "Burger King",
+      "accept": [
+        "BK"
+      ]
+    },
+    {
+      "q": "Quelle compagnie pétrolière a un coquillage jaune et rouge pour logo ?",
+      "a": "Shell"
+    },
+    {
+      "q": "Quelle marque suédoise de meubles a un logo bleu et jaune ?",
+      "a": "IKEA"
+    },
+    {
+      "q": "Quelle marque de jouets danoise fabrique des briques emboîtables ?",
+      "a": "LEGO"
+    },
+    {
+      "q": "Quelle plateforme de streaming a un grand N rouge pour logo ?",
+      "a": "Netflix"
+    },
+    {
+      "q": "Quelle application de messagerie a un téléphone blanc dans une bulle verte ?",
+      "a": "WhatsApp"
+    },
+    {
+      "q": "Quelle marque de soda a pour slogan historique « Open Happiness » et un logo rouge ?",
+      "a": "Coca-Cola",
+      "accept": [
+        "Coca",
+        "Coca Cola"
+      ]
+    },
+    {
+      "q": "Quelle enseigne française a pour slogan « Les prix bas, la confiance en plus » ?",
+      "a": "Leclerc",
+      "accept": [
+        "E.Leclerc",
+        "E Leclerc"
+      ]
+    },
+    {
+      "q": "Quelle marque automobile japonaise a deux ellipses entrelacées dans un ovale ?",
+      "a": "Toyota"
+    },
+    {
+      "q": "Quelle plateforme vidéo a un triangle de lecture blanc sur fond rouge ?",
+      "a": "YouTube"
+    },
+    {
+      "q": "Quelle marque de luxe française a un monogramme LV ?",
+      "a": "Louis Vuitton",
+      "accept": [
+        "Vuitton",
+        "LV"
+      ]
+    },
+    {
+      "q": "Quelle enseigne de bricolage française a un slogan sur « les idées » ? (« Et vos envies prennent vie »)",
+      "a": "Leroy Merlin",
+      "accept": [
+        "Leroy-Merlin"
+      ]
+    },
+    {
+      "q": "Quelle marque d'ameublement et d'électro français a pour slogan « le contrat de confiance » ?",
+      "a": "Darty"
+    },
+    {
+      "q": "Quelle marque coréenne de smartphones est la grande rivale d'Apple ?",
+      "a": "Samsung"
+    },
+    {
+      "q": "Quelle marque de soda américaine est la grande rivale de Coca-Cola ?",
+      "a": "Pepsi"
+    },
+    {
+      "q": "Quelle marque de sport allemande a un félin bondissant pour logo ?",
+      "a": "Puma"
+    },
+    {
+      "q": "Quel constructeur automobile allemand a un logo « VW » et un nom signifiant « voiture du peuple » ?",
+      "a": "Volkswagen",
+      "accept": [
+        "VW"
+      ]
+    },
+    {
+      "q": "Quelle entreprise américaine édite Windows et a un logo à quatre carreaux de couleur ?",
+      "a": "Microsoft"
+    },
+    {
+      "q": "Quelle plateforme de streaming musical a un logo vert avec trois ondes ?",
+      "a": "Spotify"
+    },
+    {
+      "q": "Quelle marque horlogère suisse de luxe a une couronne pour emblème ?",
+      "a": "Rolex"
+    },
+    {
+      "q": "Quelle marque de voitures électriques dirigée par Elon Musk a un « T » stylisé ?",
+      "a": "Tesla"
+    },
+    {
+      "q": "Quelle maison de couture française a deux « C » entrelacés pour logo ?",
+      "a": "Chanel"
+    },
+    {
+      "q": "Quel réseau social professionnel a un logo bleu avec « in » ?",
+      "a": "LinkedIn"
+    },
+    {
+      "q": "Quelle pâte à tartiner aux noisettes, de marque italienne, a un pot à couvercle rouge ?",
+      "a": "Nutella"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/960px-Logo_NIKE.svg.png",
+      "a": "Nike"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_logo.svg/960px-Coca-Cola_logo.svg.png",
+      "a": "Coca-Cola",
+      "accept": [
+        "Coca"
+      ]
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/3/35/Starbucks_Coffee_Logo.svg/960px-Starbucks_Coffee_Logo.svg.png",
+      "a": "Starbucks"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/c/c9/Logo_Lacoste_2026.svg/960px-Logo_Lacoste_2026.svg.png",
+      "a": "Lacoste"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/4/49/Chanel_logo-sans-lettres.png/960px-Chanel_logo-sans-lettres.png",
+      "a": "Chanel"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Louis_Vuitton_logo_and_wordmark.svg/960px-Louis_Vuitton_logo_and_wordmark.svg.png",
+      "a": "Louis Vuitton",
+      "accept": [
+        "Vuitton",
+        "LV"
+      ]
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/2024_Spotify_Logo.svg/960px-2024_Spotify_Logo.svg.png",
+      "a": "Spotify"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/960px-Netflix_2015_logo.svg.png",
+      "a": "Netflix"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Micrologo_Nintendo.svg/960px-Micrologo_Nintendo.svg.png",
+      "a": "Nintendo"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Google2013logo.svg/960px-Google2013logo.svg.png",
+      "a": "Google"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Amazon.com-Logo.svg/960px-Amazon.com-Logo.svg.png",
+      "a": "Amazon"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Logo_mercedes_benz_annees_1990_a.jpg/960px-Logo_mercedes_benz_annees_1990_a.jpg",
+      "a": "Mercedes",
+      "accept": [
+        "Mercedes-Benz"
+      ]
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/BMW_1916-1933_Logo.svg/960px-BMW_1916-1933_Logo.svg.png",
+      "a": "BMW"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Audi-Logo_2016.svg/960px-Audi-Logo_2016.svg.png",
+      "a": "Audi"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/2021_Renault_Group_logo.svg/960px-2021_Renault_Group_logo.svg.png",
+      "a": "Renault"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Ikea-logo.png/960px-Ikea-logo.png",
+      "a": "Ikea"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/3/3b/Logo_Carrefour.svg/960px-Logo_Carrefour.svg.png",
+      "a": "Carrefour"
+    },
+    {
+      "q": "Quelle est cette marque ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/960px-LEGO_logo.svg.png",
+      "a": "Lego"
+    }
+  ]
+}

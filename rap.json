@@ -1,0 +1,270 @@
+{
+  "id": "rap",
+  "name": "Rap (FR & US)",
+  "emoji": "🎤",
+  "questions": [
+    {
+      "q": "Qui chante « Djadja » ?",
+      "a": "Aya Nakamura",
+      "accept": [
+        "Aya"
+      ]
+    },
+    {
+      "q": "De quelle ville vient le rappeur Jul ?",
+      "a": "Marseille"
+    },
+    {
+      "q": "Quel duo de rap français composé de deux frères a sorti « Au DD » ?",
+      "a": "PNL"
+    },
+    {
+      "q": "Quel rappeur de Caen a sorti l'album « La fête est finie » ?",
+      "a": "Orelsan"
+    },
+    {
+      "q": "Qui chante « Sapés comme jamais » ?",
+      "a": "Gims",
+      "accept": [
+        "Maitre Gims",
+        "Maître Gims"
+      ]
+    },
+    {
+      "q": "Quel rappeur marseillais est aussi jury de The Voice ?",
+      "a": "Soprano"
+    },
+    {
+      "q": "Quel rappeur de Detroit interprète « Lose Yourself » ?",
+      "a": "Eminem"
+    },
+    {
+      "q": "Quel rappeur américain, tué en 1996, a sorti l'album « All Eyez on Me » ?",
+      "a": "2Pac",
+      "accept": [
+        "Tupac",
+        "Tupac Shakur",
+        "2 Pac"
+      ]
+    },
+    {
+      "q": "Qui chante « Validée » ? (rappeur surnommé le Duc de Boulogne)",
+      "a": "Booba",
+      "accept": [
+        "B2O",
+        "Kopp",
+        "Elie Yaffa"
+      ]
+    },
+    {
+      "q": "Quel rappeur français, ex-membre du groupe 1995, a sorti l'album « Feu » en 2015 ?",
+      "a": "Nekfeu"
+    },
+    {
+      "q": "Quel rappeur belge, révélé par Booba, a sorti les albums « Ipséité » et « Lithopédion » ?",
+      "a": "Damso",
+      "accept": [
+        "Dems"
+      ]
+    },
+    {
+      "q": "Quel rappeur marseillais au costume et lunettes noires, surnommé « le S », a sorti la trilogie « JVLIVS » ?",
+      "a": "SCH",
+      "accept": [
+        "Le S"
+      ]
+    },
+    {
+      "q": "Qui chante « Lettre à une femme » ? (rappeur de Longjumeau, l'un des plus streamés de France)",
+      "a": "Ninho"
+    },
+    {
+      "q": "Qui chante « Réseaux » ?",
+      "a": "Niska"
+    },
+    {
+      "q": "De quel groupe Maître Gims était-il le chanteur avant sa carrière solo ?",
+      "a": "Sexion d'Assaut",
+      "accept": [
+        "Sexion dassaut",
+        "La Sexion d'Assaut"
+      ]
+    },
+    {
+      "q": "Qui chante « Zoo » et est célèbre pour son clash avec Booba ?",
+      "a": "Kaaris",
+      "accept": [
+        "Kaaris Riska"
+      ]
+    },
+    {
+      "q": "Quel rappeur français a sorti les albums « FLIP » et « Jeannine » ?",
+      "a": "Lomepal"
+    },
+    {
+      "q": "Quel duo de rap toulousain formé de deux frères a chanté « Dommage » ?",
+      "a": "Bigflo et Oli",
+      "accept": [
+        "Bigflo & Oli",
+        "Bigflo and Oli"
+      ]
+    },
+    {
+      "q": "Qui chante « Bonjour » ? (rappeur d'Aulnay-sous-Bois au style décalé)",
+      "a": "Vald"
+    },
+    {
+      "q": "Quel groupe de rap marseillais a sorti l'album culte « L'École du micro d'argent » en 1997 ?",
+      "a": "IAM"
+    },
+    {
+      "q": "Quel groupe de rap français mythique est formé de JoeyStarr et Kool Shen ?",
+      "a": "NTM",
+      "accept": [
+        "Supreme NTM",
+        "Suprême NTM"
+      ]
+    },
+    {
+      "q": "Quel rappeur français pionnier, à la plume poétique, a chanté « Caroline » et « Bouge de là » ?",
+      "a": "MC Solaar",
+      "accept": [
+        "Solaar"
+      ]
+    },
+    {
+      "q": "Quelle rappeuse française a chanté « La Boulette » en 2006 ?",
+      "a": "Diam's",
+      "accept": [
+        "Diams",
+        "Melanie Georgiades"
+      ]
+    },
+    {
+      "q": "Quel rappeur-producteur de Compton a fondé le label Aftermath et lancé Eminem ?",
+      "a": "Dr. Dre",
+      "accept": [
+        "Dr Dre",
+        "Dre",
+        "Doctor Dre"
+      ]
+    },
+    {
+      "q": "Qui chante « Drop It Like It's Hot » ? (rappeur emblématique de Long Beach)",
+      "a": "Snoop Dogg",
+      "accept": [
+        "Snoop",
+        "Snoop Doggy Dogg"
+      ]
+    },
+    {
+      "q": "Quel rappeur new-yorkais, patron du label Roc-A-Fella, a sorti l'album « The Blueprint » ?",
+      "a": "Jay-Z",
+      "accept": [
+        "Jay Z",
+        "Jayz",
+        "Shawn Carter"
+      ]
+    },
+    {
+      "q": "Quel rappeur de Chicago a sorti les albums « Graduation » et « The College Dropout » ?",
+      "a": "Kanye West",
+      "accept": [
+        "Kanye",
+        "Ye"
+      ]
+    },
+    {
+      "q": "Quel rappeur de Compton a remporté un prix Pulitzer et sorti l'album « DAMN. » ?",
+      "a": "Kendrick Lamar",
+      "accept": [
+        "Kendrick",
+        "K Dot"
+      ]
+    },
+    {
+      "q": "Quel rappeur canadien de Toronto a chanté « God's Plan » ?",
+      "a": "Drake"
+    },
+    {
+      "q": "Quel rappeur new-yorkais a sorti en 1994 l'album culte « Illmatic » ?",
+      "a": "Nas",
+      "accept": [
+        "Nasir Jones"
+      ]
+    },
+    {
+      "q": "Qui chante « Anaconda » ? (rappeuse née à Trinité-et-Tobago)",
+      "a": "Nicki Minaj",
+      "accept": [
+        "Nicki",
+        "Minaj"
+      ]
+    },
+    {
+      "q": "Qui chante « SICKO MODE » ? (rappeur de Houston, compagnon un temps de Kylie Jenner)",
+      "a": "Travis Scott",
+      "accept": [
+        "Travis",
+        "La Flame"
+      ]
+    },
+    {
+      "q": "Quel collectif de rap de Staten Island a sorti « Enter the Wu-Tang (36 Chambers) » ?",
+      "a": "Wu-Tang Clan",
+      "accept": [
+        "Wu-Tang",
+        "Wu Tang",
+        "Wu Tang Clan"
+      ]
+    },
+    {
+      "q": "Quel groupe de Compton avec Ice Cube, Dr. Dre et Eazy-E a lancé le gangsta rap ?",
+      "a": "N.W.A",
+      "accept": [
+        "NWA",
+        "Niggaz Wit Attitudes"
+      ]
+    },
+    {
+      "q": "Complète ce titre d'Eminem : « The Real Slim ___ »",
+      "a": "Shady"
+    },
+    {
+      "q": "Complète ce titre de Coolio (1995) : « Gangsta's ___ »",
+      "a": "Paradise",
+      "accept": [
+        "Paradise"
+      ]
+    },
+    {
+      "q": "Qui chante « Bodak Yellow » ? (rappeuse américaine d'origine dominicaine et trinidadienne)",
+      "a": "Cardi B",
+      "accept": [
+        "Cardi",
+        "Cardib"
+      ]
+    },
+    {
+      "q": "Quel rappeur de La Nouvelle-Orléans a sorti l'album « Tha Carter III » ?",
+      "a": "Lil Wayne",
+      "accept": [
+        "Wayne",
+        "Lil Wayne",
+        "Weezy"
+      ]
+    },
+    {
+      "q": "Qui chante « Old Town Road » ?",
+      "a": "Lil Nas X",
+      "accept": [
+        "Lil Nas",
+        "Lil Nas X"
+      ]
+    },
+    {
+      "q": "Quel rappeur britannique a fait connaître le grime avec « Shutdown » et l'album « Gang Signs & Prayer » ?",
+      "a": "Stormzy"
+    }
+  ]
+}

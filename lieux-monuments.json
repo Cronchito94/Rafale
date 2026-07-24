@@ -1,0 +1,492 @@
+{
+  "id": "lieux-monuments",
+  "name": "Lieux & Monuments",
+  "emoji": "🗺️",
+  "questions": [
+    {
+      "q": "Quel monument parisien en fer a été construit pour l'Exposition universelle de 1889 ?",
+      "a": "La Tour Eiffel",
+      "accept": [
+        "Tour Eiffel",
+        "Eiffel"
+      ]
+    },
+    {
+      "q": "Dans quelle ville italienne se trouve la célèbre tour penchée ?",
+      "a": "Pise",
+      "accept": [
+        "Pisa"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se trouve le Colisée ?",
+      "a": "Rome"
+    },
+    {
+      "q": "Dans quelle ville américaine se dresse la Statue de la Liberté ?",
+      "a": "New York",
+      "accept": [
+        "NY",
+        "New-York"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se trouve Big Ben ?",
+      "a": "Londres",
+      "accept": [
+        "London"
+      ]
+    },
+    {
+      "q": "Quel architecte a conçu la Sagrada Família à Barcelone ?",
+      "a": "Gaudí",
+      "accept": [
+        "Gaudi",
+        "Antoni Gaudi"
+      ]
+    },
+    {
+      "q": "Dans quel pays se trouve le Taj Mahal ?",
+      "a": "Inde",
+      "accept": [
+        "L'Inde"
+      ]
+    },
+    {
+      "q": "Dans quel pays se trouvent les pyramides de Gizeh ?",
+      "a": "Égypte",
+      "accept": [
+        "Egypte",
+        "L'Egypte"
+      ]
+    },
+    {
+      "q": "Quelle ville brésilienne est dominée par la statue du Christ Rédempteur ?",
+      "a": "Rio de Janeiro",
+      "accept": [
+        "Rio"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se trouve le Kremlin ?",
+      "a": "Moscou",
+      "accept": [
+        "Moscow"
+      ]
+    },
+    {
+      "q": "Quel célèbre pont rouge se trouve à San Francisco ?",
+      "a": "Golden Gate",
+      "accept": [
+        "Le Golden Gate",
+        "Golden Gate Bridge"
+      ]
+    },
+    {
+      "q": "Dans quelle région française se trouve le Mont-Saint-Michel ?",
+      "a": "Normandie",
+      "accept": [
+        "La Normandie"
+      ]
+    },
+    {
+      "q": "Quel roi a fait construire le château de Versailles tel qu'on le connaît ?",
+      "a": "Louis XIV",
+      "accept": [
+        "Louis 14",
+        "Le Roi Soleil"
+      ]
+    },
+    {
+      "q": "Dans quel pays se trouve le site mégalithique de Stonehenge ?",
+      "a": "Angleterre",
+      "accept": [
+        "Royaume-Uni",
+        "UK",
+        "Grande-Bretagne"
+      ]
+    },
+    {
+      "q": "Dans quelle ville grecque se trouve l'Acropole ?",
+      "a": "Athènes",
+      "accept": [
+        "Athenes"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se dresse le Burj Khalifa, plus haute tour du monde ?",
+      "a": "Dubaï",
+      "accept": [
+        "Dubai"
+      ]
+    },
+    {
+      "q": "Quelle ville australienne est célèbre pour son opéra en forme de voiles ?",
+      "a": "Sydney"
+    },
+    {
+      "q": "Dans quel pays se trouve la Grande Muraille ?",
+      "a": "Chine",
+      "accept": [
+        "La Chine"
+      ]
+    },
+    {
+      "q": "Dans quel pays se trouve la cité antique de Pétra ?",
+      "a": "Jordanie",
+      "accept": [
+        "La Jordanie"
+      ]
+    },
+    {
+      "q": "Dans quelle ville italienne se déplace-t-on en gondole sur les canaux ?",
+      "a": "Venise",
+      "accept": [
+        "Venezia"
+      ]
+    },
+    {
+      "q": "Quelle cathédrale parisienne a été ravagée par un incendie en 2019 ?",
+      "a": "Notre-Dame",
+      "accept": [
+        "Notre-Dame de Paris",
+        "Notre Dame"
+      ]
+    },
+    {
+      "q": "Dans quelle ville espagnole se trouve le palais de l'Alhambra ?",
+      "a": "Grenade",
+      "accept": [
+        "Granada"
+      ]
+    },
+    {
+      "q": "Sur quelle colline parisienne se trouve le Sacré-Cœur ?",
+      "a": "Montmartre",
+      "accept": [
+        "La butte Montmartre"
+      ]
+    },
+    {
+      "q": "Dans quel pays se trouve le château de Neuschwanstein, qui a inspiré Disney ?",
+      "a": "Allemagne",
+      "accept": [
+        "L'Allemagne"
+      ]
+    },
+    {
+      "q": "Dans quel pays se trouvent les temples d'Angkor ?",
+      "a": "Cambodge",
+      "accept": [
+        "Le Cambodge"
+      ]
+    },
+    {
+      "q": "Dans quel pays se trouve la pyramide maya de Chichén Itzá ?",
+      "a": "Mexique",
+      "accept": [
+        "Le Mexique"
+      ]
+    },
+    {
+      "q": "Quel musée parisien est célèbre pour sa pyramide de verre ?",
+      "a": "Le Louvre",
+      "accept": [
+        "Louvre"
+      ]
+    },
+    {
+      "q": "Quel volcan est le sommet emblématique du Japon ?",
+      "a": "Le Mont Fuji",
+      "accept": [
+        "Fuji",
+        "Mont Fuji",
+        "Fujiyama"
+      ]
+    },
+    {
+      "q": "Quel énorme rocher rouge est sacré pour les Aborigènes d'Australie ?",
+      "a": "Uluru",
+      "accept": [
+        "Ayers Rock"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se trouve la place Rouge ?",
+      "a": "Moscou"
+    },
+    {
+      "q": "Quel quartier de New York est célèbre pour ses écrans géants publicitaires ?",
+      "a": "Times Square"
+    },
+    {
+      "q": "Dans quel désert se trouvent les villes de Dubaï et Abu Dhabi ?",
+      "a": "Désert d'Arabie",
+      "accept": [
+        "Arabie",
+        "Le desert d'Arabie",
+        "Rub al-Khali"
+      ]
+    },
+    {
+      "q": "Quelle avenue parisienne relie la Concorde à l'Arc de Triomphe ?",
+      "a": "Les Champs-Élysées",
+      "accept": [
+        "Champs-Elysees",
+        "Champs Elysees"
+      ]
+    },
+    {
+      "q": "Quel canal égyptien relie la Méditerranée à la mer Rouge ?",
+      "a": "canal de Suez",
+      "accept": [
+        "Suez",
+        "le canal de Suez"
+      ]
+    },
+    {
+      "q": "Quel détroit sépare l'Espagne du Maroc, entre Méditerranée et Atlantique ?",
+      "a": "Gibraltar",
+      "accept": [
+        "détroit de Gibraltar",
+        "le détroit de Gibraltar"
+      ]
+    },
+    {
+      "q": "Quelle chaîne de montagnes d'Asie abrite l'Everest ?",
+      "a": "Himalaya",
+      "accept": [
+        "l'Himalaya",
+        "les Himalayas"
+      ]
+    },
+    {
+      "q": "Quel palais est la résidence officielle du monarque britannique à Londres ?",
+      "a": "Buckingham",
+      "accept": [
+        "Buckingham Palace",
+        "palais de Buckingham"
+      ]
+    },
+    {
+      "q": "Quel grand parc rectangulaire verdoyant se trouve au cœur de Manhattan ?",
+      "a": "Central Park"
+    },
+    {
+      "q": "Dans quelle ville se dresse la porte de Brandebourg ?",
+      "a": "Berlin"
+    },
+    {
+      "q": "Dans quelle ville se trouve le musée du Prado ?",
+      "a": "Madrid"
+    },
+    {
+      "q": "Dans quelle ville se trouve la statue de la Petite Sirène ?",
+      "a": "Copenhague"
+    },
+    {
+      "q": "Quel empereur moghol a fait construire le Taj Mahal pour son épouse ?",
+      "a": "Shah Jahan",
+      "accept": [
+        "Chah Jahan",
+        "Shah Jahan"
+      ],
+      "detail": "Bâti au XVIIe siècle en mémoire de Mumtaz Mahal."
+    },
+    {
+      "q": "Quel gratte-ciel new-yorkais des années 1930 fut longtemps le plus haut du monde ?",
+      "a": "Empire State Building",
+      "accept": [
+        "Empire State"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/960px-Tour_Eiffel_Wikimedia_Commons.jpg",
+      "a": "Tour Eiffel",
+      "accept": [
+        "la Tour Eiffel"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Statue_of_Liberty%2C_statue%2C_Liberty_Island%2C_New_York.jpg/960px-Statue_of_Liberty%2C_statue%2C_Liberty_Island%2C_New_York.jpg",
+      "a": "Statue de la Liberté",
+      "accept": [
+        "la Statue de la Liberté"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg",
+      "a": "Colisée",
+      "accept": [
+        "le Colisée"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Exterior_of_the_Leaning_Tower_%28Pisa%29_in_April_2024.jpg/960px-Exterior_of_the_Leaning_Tower_%28Pisa%29_in_April_2024.jpg",
+      "a": "Tour de Pise",
+      "accept": [
+        "la Tour de Pise",
+        "Tour penchée de Pise"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Taj_Mahal%2C_Agra%2C_India_edit3.jpg/960px-Taj_Mahal%2C_Agra%2C_India_edit3.jpg",
+      "a": "Taj Mahal",
+      "accept": [
+        "le Taj Mahal"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Elizabeth_Tower%2C_August_2024.jpg/960px-Elizabeth_Tower%2C_August_2024.jpg",
+      "a": "Big Ben"
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/SF_maig_2026.jpg/960px-SF_maig_2026.jpg",
+      "a": "Sagrada Familia",
+      "accept": [
+        "la Sagrada Familia"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Mount_Rushmore_detail_view_%28100MP%29.jpg/960px-Mount_Rushmore_detail_view_%28100MP%29.jpg",
+      "a": "Mont Rushmore",
+      "accept": [
+        "le Mont Rushmore"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Before_Machu_Picchu.jpg/960px-Before_Machu_Picchu.jpg",
+      "a": "Machu Picchu",
+      "accept": [
+        "le Machu Picchu"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Great_Wall_of_China_July_2006.JPG/960px-Great_Wall_of_China_July_2006.JPG",
+      "a": "Grande Muraille de Chine",
+      "accept": [
+        "la Grande Muraille",
+        "Grande Muraille"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Arc_de_Triomphe%2C_Paris_21_October_2010.jpg/960px-Arc_de_Triomphe%2C_Paris_21_October_2010.jpg",
+      "a": "Arc de triomphe",
+      "accept": [
+        "l'Arc de triomphe"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Mont_St_Michel_in_the_afternoon.jpg/960px-Mont_St_Michel_in_the_afternoon.jpg",
+      "a": "Mont-Saint-Michel",
+      "accept": [
+        "le Mont-Saint-Michel"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_083.jpg/960px-Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_083.jpg",
+      "a": "Château de Versailles",
+      "accept": [
+        "Versailles",
+        "le château de Versailles"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Notre-Dame_de_Paris_2013-07-24.jpg/960px-Notre-Dame_de_Paris_2013-07-24.jpg",
+      "a": "Notre-Dame de Paris",
+      "accept": [
+        "Notre-Dame",
+        "Notre Dame de Paris"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Moscow_05-2012_StBasilCathedral.jpg/960px-Moscow_05-2012_StBasilCathedral.jpg",
+      "a": "Saint-Basile",
+      "accept": [
+        "Cathédrale Saint-Basile",
+        "Basile-le-Bienheureux"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/GG-ftpoint-bridge-2.jpg/960px-GG-ftpoint-bridge-2.jpg",
+      "a": "Golden Gate",
+      "accept": [
+        "Golden Gate Bridge",
+        "le Golden Gate"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Sydney_Opera_House_from_Circular_Quay%2C_2023%2C_10.jpg/960px-Sydney_Opera_House_from_Circular_Quay%2C_2023%2C_10.jpg",
+      "a": "Opéra de Sydney",
+      "accept": [
+        "l'Opéra de Sydney"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg",
+      "a": "Stonehenge"
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/1/10/Empire_State_Building_%28aerial_view%29.jpg",
+      "a": "Empire State Building"
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/b/b0/Burj_Khalifa.JPG/960px-Burj_Khalifa.JPG",
+      "a": "Burj Khalifa"
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/960px-The_Parthenon_in_Athens.jpg",
+      "a": "Parthénon",
+      "accept": [
+        "le Parthénon"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg/960px-Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg",
+      "a": "Alhambra",
+      "accept": [
+        "l'Alhambra"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg/960px-The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg",
+      "a": "Atomium",
+      "accept": [
+        "l'Atomium"
+      ]
+    },
+    {
+      "q": "Quel est ce monument ?",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Great_Pyramid_of_Giza.jpg/960px-Great_Pyramid_of_Giza.jpg",
+      "a": "Pyramide de Khéops",
+      "accept": [
+        "Pyramides de Gizeh",
+        "Grande Pyramide",
+        "Pyramide de Kheops"
+      ]
+    }
+  ]
+}

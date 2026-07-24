@@ -1,0 +1,300 @@
+{
+  "id": "repliques",
+  "name": "Répliques cultes",
+  "emoji": "💬",
+  "questions": [
+    {
+      "q": "De quel film vient : « Je suis ton père » ?",
+      "a": "Star Wars",
+      "accept": [
+        "L'Empire contre-attaque",
+        "Star Wars 5",
+        "Empire contre attaque"
+      ]
+    },
+    {
+      "q": "De quel film vient : « Hasta la vista, baby » ?",
+      "a": "Terminator 2",
+      "accept": [
+        "Terminator"
+      ]
+    },
+    {
+      "q": "Complète : « E.T. téléphone ... »",
+      "a": "Maison"
+    },
+    {
+      "q": "Complète : « Cours, ... , cours ! »",
+      "a": "Forrest"
+    },
+    {
+      "q": "De quel film vient : « Je vois des gens qui sont morts » ?",
+      "a": "Sixième Sens",
+      "accept": [
+        "Le Sixieme Sens",
+        "The Sixth Sense"
+      ]
+    },
+    {
+      "q": "Dans quel film le héros parle-t-il à un ballon nommé Wilson ?",
+      "a": "Seul au monde",
+      "accept": [
+        "Cast Away"
+      ]
+    },
+    {
+      "q": "De quelle série vient : « Winter is coming » ?",
+      "a": "Game of Thrones",
+      "accept": [
+        "GoT",
+        "Le Trone de Fer"
+      ]
+    },
+    {
+      "q": "Quel personnage crie : « Tu ne passeras pas ! » ?",
+      "a": "Gandalf"
+    },
+    {
+      "q": "Quel personnage appelle l'Anneau « mon précieux » ?",
+      "a": "Gollum",
+      "accept": [
+        "Smeagol"
+      ]
+    },
+    {
+      "q": "De quel film vient : « Je suis le roi du monde ! » ?",
+      "a": "Titanic"
+    },
+    {
+      "q": "Quel personnage de série dit : « Je suis celui qui frappe à la porte » ?",
+      "a": "Walter White",
+      "accept": [
+        "Walter",
+        "Heisenberg"
+      ]
+    },
+    {
+      "q": "Complète : « Que la ... soit avec toi »",
+      "a": "Force"
+    },
+    {
+      "q": "Quelle réplique de Terminator annonce son retour en deux mots (VF) ?",
+      "a": "Je reviendrai",
+      "accept": [
+        "I'll be back"
+      ]
+    },
+    {
+      "q": "De quel film vient la devise « Carpe diem » lancée par un professeur ?",
+      "a": "Le Cercle des poètes disparus",
+      "accept": [
+        "Cercle des poetes disparus",
+        "Dead Poets Society"
+      ]
+    },
+    {
+      "q": "Complète : « La vie, c'est comme une boîte de ... »",
+      "a": "Chocolats",
+      "accept": [
+        "Chocolat"
+      ]
+    },
+    {
+      "q": "Complète : « On ne laisse pas Bébé dans un ... »",
+      "a": "Coin"
+    },
+    {
+      "q": "Quel acteur français dit : « T'as de beaux yeux, tu sais » ?",
+      "a": "Jean Gabin",
+      "accept": [
+        "Gabin"
+      ]
+    },
+    {
+      "q": "Complète (Oncle Ben) : « Un grand pouvoir implique de grandes ... »",
+      "a": "Responsabilités",
+      "accept": [
+        "Responsabilite"
+      ]
+    },
+    {
+      "q": "Quel personnage Marvel ne dit qu'une seule phrase : « Je suis Groot » ?",
+      "a": "Groot"
+    },
+    {
+      "q": "Qui dit à Harry : « Tu es un sorcier, Harry » ?",
+      "a": "Hagrid"
+    },
+    {
+      "q": "De quel film français vient : « L'important, c'est pas la chute, c'est l'atterrissage » ?",
+      "a": "La Haine"
+    },
+    {
+      "q": "De quel film vient : « C'est une bonne situation, ça, scribe ? » ?",
+      "a": "Astérix : Mission Cléopâtre",
+      "accept": [
+        "Asterix Mission Cleopatre",
+        "Mission Cleopatre",
+        "Asterix"
+      ]
+    },
+    {
+      "q": "Complète : « Élémentaire, mon cher ... »",
+      "a": "Watson"
+    },
+    {
+      "q": "De quel film vient : « Houston, nous avons un problème » ?",
+      "a": "Apollo 13"
+    },
+    {
+      "q": "Quelle est la règle numéro un du Fight Club ?",
+      "a": "Ne pas parler du Fight Club",
+      "accept": [
+        "Interdit de parler du Fight Club",
+        "On ne parle pas du Fight Club",
+        "Ne pas en parler"
+      ]
+    },
+    {
+      "q": "De quel film vient : « Dites bonjour à mon petit ami » ?",
+      "a": "Scarface"
+    },
+    {
+      "q": "Quel guerrier hurle : « This is Sparta ! » ?",
+      "a": "Léonidas",
+      "accept": [
+        "Leonidas"
+      ]
+    },
+    {
+      "q": "Quelle interjection est la marque de fabrique d'Homer Simpson ?",
+      "a": "D'oh",
+      "accept": [
+        "Doh",
+        "T'oh"
+      ]
+    },
+    {
+      "q": "Quel personnage de The Big Bang Theory lance « Bazinga ! » ?",
+      "a": "Sheldon",
+      "accept": [
+        "Sheldon Cooper"
+      ]
+    },
+    {
+      "q": "Quel personnage de Friends drague avec « How you doin' ? » ?",
+      "a": "Joey",
+      "accept": [
+        "Joey Tribbiani"
+      ]
+    },
+    {
+      "q": "De quelle série vient : « C'est pas faux » ?",
+      "a": "Kaamelott"
+    },
+    {
+      "q": "De quel film vient : « Comment est votre blanquette ? » ?",
+      "a": "OSS 117",
+      "accept": [
+        "OSS 117 Le Caire nid d'espions",
+        "OSS"
+      ]
+    },
+    {
+      "q": "De quel film vient : « Il n'y a pas de cuillère » ?",
+      "a": "Matrix"
+    },
+    {
+      "q": "Complète (Le Parrain) : « Je vais lui faire une offre qu'il ne pourra pas ... »",
+      "a": "Refuser"
+    },
+    {
+      "q": "Quel prénom Rocky hurle-t-il dans la rue après sa victoire ?",
+      "a": "Adrienne",
+      "accept": [
+        "Adrian"
+      ]
+    },
+    {
+      "q": "De quel film d'horreur vient : « Voici Johnny ! » ?",
+      "a": "Shining",
+      "accept": [
+        "The Shining"
+      ]
+    },
+    {
+      "q": "Complète (Jurassic Park) : « La vie trouve toujours un ... »",
+      "a": "Chemin"
+    },
+    {
+      "q": "Quel personnage ordonne « par ordre des Peaky Blinders » ?",
+      "a": "Thomas Shelby",
+      "accept": [
+        "Tommy Shelby",
+        "Shelby",
+        "Tommy"
+      ]
+    },
+    {
+      "q": "Quel narcotrafiquant de série propose « plata o plomo » ?",
+      "a": "Pablo Escobar",
+      "accept": [
+        "Escobar",
+        "Pablo"
+      ]
+    },
+    {
+      "q": "Complète (Stranger Things) : « Les amis ne mentent ... »",
+      "a": "Pas",
+      "accept": [
+        "Jamais"
+      ]
+    },
+    {
+      "q": "Complète (Le Roi Lion) : « Hakuna ... »",
+      "a": "Matata"
+    },
+    {
+      "q": "De quel film d'animation Pixar vient : « Vers l'infini et au-delà ! » ?",
+      "a": "Toy Story"
+    },
+    {
+      "q": "De quel film d'action vient le cri : « Yippee-ki-yay » ?",
+      "a": "Die Hard",
+      "accept": [
+        "Piège de cristal"
+      ]
+    },
+    {
+      "q": "Quel chevalier maladroit de Kaamelott répond souvent « C'est pas faux » ?",
+      "a": "Perceval",
+      "accept": [
+        "Perceval de Galles"
+      ]
+    },
+    {
+      "q": "De quel film vient : « J'ai l'impression que nous ne sommes plus au Kansas » ?",
+      "a": "Le Magicien d'Oz",
+      "accept": [
+        "Magicien d'Oz",
+        "Wizard of Oz"
+      ]
+    },
+    {
+      "q": "Complète (Autant en emporte le vent) : « Après tout, demain est un autre ... »",
+      "a": "jour"
+    },
+    {
+      "q": "De quelle série vient la formule en haut valyrien : « Valar Morghulis » ?",
+      "a": "Game of Thrones",
+      "accept": [
+        "GoT",
+        "Le Trône de Fer"
+      ]
+    },
+    {
+      "q": "De quel film vient la devise de Maximus : « Force et honneur » ?",
+      "a": "Gladiator"
+    }
+  ]
+}

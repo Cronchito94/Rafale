@@ -1,0 +1,255 @@
+{
+  "id": "variete",
+  "name": "Variété française",
+  "emoji": "🎙️",
+  "questions": [
+    {
+      "q": "Quelle chanteuse canadienne interprète la chanson du film Titanic ?",
+      "a": "Céline Dion",
+      "accept": [
+        "Celine Dion",
+        "Celine"
+      ]
+    },
+    {
+      "q": "Qui chante « La Bohème » et « Emmenez-moi » ?",
+      "a": "Charles Aznavour",
+      "accept": [
+        "Aznavour"
+      ]
+    },
+    {
+      "q": "Quel chanteur belge a écrit « Ne me quitte pas » ?",
+      "a": "Jacques Brel",
+      "accept": [
+        "Brel"
+      ]
+    },
+    {
+      "q": "Qui chante « Allumer le feu » ?",
+      "a": "Johnny Hallyday",
+      "accept": [
+        "Johnny"
+      ]
+    },
+    {
+      "q": "Qui chante « L'Aigle noir » et « Ma plus belle histoire d'amour » ?",
+      "a": "Barbara"
+    },
+    {
+      "q": "Qui chante « Les Copains d'abord » et « Chanson pour l'Auvergnat » ?",
+      "a": "Georges Brassens",
+      "accept": [
+        "Brassens"
+      ]
+    },
+    {
+      "q": "Qui chante « La Javanaise » et « Le Poinçonneur des Lilas » ?",
+      "a": "Serge Gainsbourg",
+      "accept": [
+        "Gainsbourg"
+      ]
+    },
+    {
+      "q": "Qui chante « Résiste » et « Ella, elle l'a » ?",
+      "a": "France Gall"
+    },
+    {
+      "q": "Qui chante « Quand la musique est bonne » et « Envole-moi » ?",
+      "a": "Jean-Jacques Goldman",
+      "accept": [
+        "Goldman",
+        "JJ Goldman"
+      ]
+    },
+    {
+      "q": "Qui chante « Je l'aime à mourir » et « Petite Marie » ?",
+      "a": "Francis Cabrel",
+      "accept": [
+        "Cabrel"
+      ]
+    },
+    {
+      "q": "Qui chante « La Maladie d'amour » et « En chantant » ?",
+      "a": "Michel Sardou",
+      "accept": [
+        "Sardou"
+      ]
+    },
+    {
+      "q": "Qui chante « Aline » (« et je criais, criais Aline, pour qu'elle revienne ») ?",
+      "a": "Christophe"
+    },
+    {
+      "q": "Qui chante « Le Sud » et « Les Cornichons » ?",
+      "a": "Nino Ferrer",
+      "accept": [
+        "Ferrer"
+      ]
+    },
+    {
+      "q": "Qui chante « Foule sentimentale » et « J'ai dix ans » ?",
+      "a": "Alain Souchon",
+      "accept": [
+        "Souchon"
+      ]
+    },
+    {
+      "q": "Qui chante « Belles, belles, belles » et « Comme d'habitude » ?",
+      "a": "Claude François",
+      "accept": [
+        "Cloclo",
+        "Claude Francois"
+      ]
+    },
+    {
+      "q": "Qui chante « Dès que le vent soufflera » et « Manhattan-Kaboul » ?",
+      "a": "Renaud"
+    },
+    {
+      "q": "Qui chante « Désenchantée » et « Libertine » ?",
+      "a": "Mylène Farmer",
+      "accept": [
+        "Mylene Farmer",
+        "Farmer"
+      ]
+    },
+    {
+      "q": "Qui chante « SOS d'un terrien en détresse » et « Le Chanteur » ?",
+      "a": "Daniel Balavoine",
+      "accept": [
+        "Balavoine"
+      ]
+    },
+    {
+      "q": "Qui chante « Et maintenant » et « Nathalie » ?",
+      "a": "Gilbert Bécaud",
+      "accept": [
+        "Becaud"
+      ]
+    },
+    {
+      "q": "Qui chante « Gaby oh Gaby » et « Vertige de l'amour » ?",
+      "a": "Alain Bashung",
+      "accept": [
+        "Bashung"
+      ]
+    },
+    {
+      "q": "Qui chante « Elle a les yeux revolver » ?",
+      "a": "Marc Lavoine",
+      "accept": [
+        "Lavoine"
+      ]
+    },
+    {
+      "q": "Qui chante « Voyage, voyage » ? (tube de la chanteuse française, 1986)",
+      "a": "Desireless"
+    },
+    {
+      "q": "Qui chante « Joe le taxi » ? (premier tube sorti à 14 ans)",
+      "a": "Vanessa Paradis",
+      "accept": [
+        "Paradis"
+      ]
+    },
+    {
+      "q": "Qui chante « Pour que tu m'aimes encore » et « S'il suffisait d'aimer » ?",
+      "a": "Céline Dion",
+      "accept": [
+        "Celine Dion",
+        "Celine"
+      ]
+    },
+    {
+      "q": "Qui chante « La Groupie du pianiste » et a composé l'opéra-rock Starmania ?",
+      "a": "Michel Berger",
+      "accept": [
+        "Berger"
+      ]
+    },
+    {
+      "q": "Qui chante « Tous les garçons et les filles » et « Message personnel » ?",
+      "a": "Françoise Hardy",
+      "accept": [
+        "Francoise Hardy",
+        "Hardy"
+      ]
+    },
+    {
+      "q": "Qui chante « Je veux » (« Donnez-moi une suite au Ritz, je n'en veux pas ») ?",
+      "a": "Zaz"
+    },
+    {
+      "q": "Qui chante « Dernière danse » ?",
+      "a": "Indila"
+    },
+    {
+      "q": "Qui chante « Andalouse » ? (chanteur révélé par The Voice, style gitan)",
+      "a": "Kendji Girac",
+      "accept": [
+        "Kendji"
+      ]
+    },
+    {
+      "q": "Qui chante « L'Été indien » ?",
+      "a": "Joe Dassin",
+      "accept": [
+        "Dassin"
+      ]
+    },
+    {
+      "q": "Qui chante « Femme libérée » ? (tube new wave français de 1984)",
+      "a": "Cookie Dingler",
+      "accept": [
+        "Dingler"
+      ]
+    },
+    {
+      "q": "Quel duo français a chanté « Marcia Baila » ?",
+      "a": "Les Rita Mitsouko",
+      "accept": [
+        "Rita Mitsouko"
+      ]
+    },
+    {
+      "q": "Comment s'appelle l'opéra-rock de 1978 signé Michel Berger et Luc Plamondon ?",
+      "a": "Starmania"
+    },
+    {
+      "q": "Complète ce titre de Claude François : « Alexandrie ___ »",
+      "a": "Alexandra"
+    },
+    {
+      "q": "Complète ce titre de Joe Dassin : « Les Champs-___ »",
+      "a": "Élysées",
+      "accept": [
+        "Elysees"
+      ]
+    },
+    {
+      "q": "Complète ce titre de Michel Sardou : « Les Lacs du ___ »",
+      "a": "Connemara"
+    },
+    {
+      "q": "Complète ce titre de Daniel Balavoine : « Mon fils, ma ___ »",
+      "a": "bataille"
+    },
+    {
+      "q": "Complète ce titre de Serge Gainsbourg et Jane Birkin : « Je t'aime... moi non ___ »",
+      "a": "plus"
+    },
+    {
+      "q": "Complète ce titre de Dalida : « Paroles, ___ »",
+      "a": "paroles"
+    },
+    {
+      "q": "Complète ce titre d'Édith Piaf : « Non, je ne regrette ___ »",
+      "a": "rien"
+    },
+    {
+      "q": "Complète ce titre de Renaud : « Mistral ___ »",
+      "a": "gagnant"
+    }
+  ]
+}

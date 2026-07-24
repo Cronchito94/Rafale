@@ -1,0 +1,638 @@
+{
+  "id": "league-of-legends",
+  "name": "League of Legends",
+  "emoji": "⚔️",
+  "questions": [
+    {
+      "q": "Quel studio a créé League of Legends ?",
+      "a": "Riot Games",
+      "accept": [
+        "Riot"
+      ]
+    },
+    {
+      "q": "En quelle année League of Legends est-il sorti ?",
+      "a": "2009"
+    },
+    {
+      "q": "Comment s'appelle la carte principale de LoL ?",
+      "a": "La Faille de l'invocateur",
+      "accept": [
+        "Faille de l'invocateur",
+        "Summoner's Rift",
+        "La Faille"
+      ]
+    },
+    {
+      "q": "Combien de joueurs composent une équipe sur la Faille ?",
+      "a": "5",
+      "accept": [
+        "Cinq"
+      ]
+    },
+    {
+      "q": "Quelle structure faut-il détruire pour gagner la partie ?",
+      "a": "Le Nexus",
+      "accept": [
+        "Nexus"
+      ]
+    },
+    {
+      "q": "Quel monstre épique violet apparaît dans la rivière du haut ?",
+      "a": "Baron Nashor",
+      "accept": [
+        "Le Baron",
+        "Baron",
+        "Nashor"
+      ]
+    },
+    {
+      "q": "Quel joueur coréen, triple champion du monde avec T1, est considéré comme le GOAT ?",
+      "a": "Faker",
+      "accept": [
+        "Lee Sang-hyeok"
+      ]
+    },
+    {
+      "q": "Quelle série animée Netflix se déroule dans l'univers de LoL ?",
+      "a": "Arcane"
+    },
+    {
+      "q": "Dans Arcane, quel est le prénom de la sœur de Vi ?",
+      "a": "Jinx",
+      "accept": [
+        "Powder"
+      ]
+    },
+    {
+      "q": "Quelle ville riche surplombe Zaun dans Arcane ?",
+      "a": "Piltover"
+    },
+    {
+      "q": "Comment s'appelle le championnat du monde annuel de LoL ?",
+      "a": "Les Worlds",
+      "accept": [
+        "Worlds",
+        "Le championnat du monde",
+        "World Championship"
+      ]
+    },
+    {
+      "q": "Quel champion yordle empoisonne avec ses champignons et rend fou tout le monde ?",
+      "a": "Teemo"
+    },
+    {
+      "q": "Quel champion samouraï a pour ressource le Flux au lieu du mana ?",
+      "a": "Yasuo"
+    },
+    {
+      "q": "Quelle championne est une renarde à neuf queues ?",
+      "a": "Ahri"
+    },
+    {
+      "q": "Quel moine combattant de LoL est aveugle ?",
+      "a": "Lee Sin"
+    },
+    {
+      "q": "Quelle championne est un chat magique qui s'attache à un allié ?",
+      "a": "Yuumi"
+    },
+    {
+      "q": "Comment s'appellent les petites unités qui poussent dans les couloirs ?",
+      "a": "Les sbires",
+      "accept": [
+        "Sbires",
+        "Minions"
+      ]
+    },
+    {
+      "q": "Quel rôle parcourt la jungle entre les couloirs ?",
+      "a": "Jungler",
+      "accept": [
+        "Le jungler",
+        "La jungle",
+        "Jungle"
+      ]
+    },
+    {
+      "q": "Quel objet-bibelot permet de balayer les balises de vision ennemies ?",
+      "a": "Le balayeur",
+      "accept": [
+        "Balayeur",
+        "Sweeper",
+        "Lentille d'Oracle",
+        "Oracle"
+      ]
+    },
+    {
+      "q": "Quel groupe de K-pop virtuel a été créé par Riot avec Ahri et Akali ?",
+      "a": "K/DA",
+      "accept": [
+        "KDA"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la créature adorable et poilue de la Freljord, mascotte de LoL ?",
+      "a": "Le poro",
+      "accept": [
+        "Poro",
+        "Poros"
+      ]
+    },
+    {
+      "q": "Quel trophée soulèvent les champions du monde de LoL ?",
+      "a": "La Summoner's Cup",
+      "accept": [
+        "Summoner's Cup",
+        "Coupe de l'invocateur"
+      ]
+    },
+    {
+      "q": "Quel mode de jeu se joue sur une seule voie, l'Abîme hurlant ?",
+      "a": "ARAM"
+    },
+    {
+      "q": "Quel dragon apparaît après que 4 dragons élémentaires ont été tués ?",
+      "a": "Le dragon ancestral",
+      "accept": [
+        "Dragon ancestral",
+        "Elder",
+        "Elder dragon",
+        "Ancestral"
+      ]
+    },
+    {
+      "q": "Quel champion démoniaque se nourrit... des poros et de la peur ?",
+      "a": "Fiddlesticks",
+      "accept": [
+        "Fiddle"
+      ],
+      "detail": "OK, surtout de la peur."
+    },
+    {
+      "q": "Quelle monnaie payante permet d'acheter des skins ?",
+      "a": "Les RP",
+      "accept": [
+        "RP",
+        "Riot Points"
+      ]
+    },
+    {
+      "q": "Quel champion pirate lance un ultime en barrage de boulets sur toute la carte ?",
+      "a": "Gangplank",
+      "accept": [
+        "GP"
+      ]
+    },
+    {
+      "q": "Quel rang se situe juste au-dessus de Diamant ?",
+      "a": "Maître",
+      "accept": [
+        "Master",
+        "Maitre"
+      ]
+    },
+    {
+      "q": "Quel champion colosse gelé est le « Cœur de la Freljord » ?",
+      "a": "Braum"
+    },
+    {
+      "q": "Quelle équipe européenne a atteint la finale des Worlds 2018 et gagné de nombreux titres LEC ?",
+      "a": "Fnatic"
+    },
+    {
+      "q": "Quel champion démon du vide dévore ses cibles avec son ultime « Festin » ?",
+      "a": "Cho'Gath",
+      "accept": [
+        "Chogath",
+        "Cho Gath"
+      ]
+    },
+    {
+      "q": "Comment s'appelle l'autobattler de Riot dérivé de LoL ?",
+      "a": "Teamfight Tactics",
+      "accept": [
+        "TFT",
+        "Combat Tactique"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ahri_0.jpg",
+      "a": "Ahri"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Garen_0.jpg",
+      "a": "Garen"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Lux_0.jpg",
+      "a": "Lux"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Jinx_0.jpg",
+      "a": "Jinx"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ashe_0.jpg",
+      "a": "Ashe"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Teemo_0.jpg",
+      "a": "Teemo"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Yasuo_0.jpg",
+      "a": "Yasuo"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Darius_0.jpg",
+      "a": "Darius"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ezreal_0.jpg",
+      "a": "Ezreal"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/MasterYi_0.jpg",
+      "a": "Master Yi",
+      "accept": [
+        "Yi"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Katarina_0.jpg",
+      "a": "Katarina",
+      "accept": [
+        "Kata"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/MissFortune_0.jpg",
+      "a": "Miss Fortune",
+      "accept": [
+        "MF"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Blitzcrank_0.jpg",
+      "a": "Blitzcrank",
+      "accept": [
+        "Blitz"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Malphite_0.jpg",
+      "a": "Malphite"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Amumu_0.jpg",
+      "a": "Amumu"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Thresh_0.jpg",
+      "a": "Thresh"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Zed_0.jpg",
+      "a": "Zed"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/LeeSin_0.jpg",
+      "a": "Lee Sin"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Vi_0.jpg",
+      "a": "Vi"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Jhin_0.jpg",
+      "a": "Jhin"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Caitlyn_0.jpg",
+      "a": "Caitlyn",
+      "accept": [
+        "Cait"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Vayne_0.jpg",
+      "a": "Vayne"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Riven_0.jpg",
+      "a": "Riven"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Leona_0.jpg",
+      "a": "Leona"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Nautilus_0.jpg",
+      "a": "Nautilus",
+      "accept": [
+        "Naut"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Braum_0.jpg",
+      "a": "Braum"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Nami_0.jpg",
+      "a": "Nami"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Sett_0.jpg",
+      "a": "Sett"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Yone_0.jpg",
+      "a": "Yone"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ekko_0.jpg",
+      "a": "Ekko"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Jayce_0.jpg",
+      "a": "Jayce"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Warwick_0.jpg",
+      "a": "Warwick",
+      "accept": [
+        "WW"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Aatrox_0.jpg",
+      "a": "Aatrox"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Pyke_0.jpg",
+      "a": "Pyke"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Senna_0.jpg",
+      "a": "Senna"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Gangplank_0.jpg",
+      "a": "Gangplank",
+      "accept": [
+        "GP"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Fizz_0.jpg",
+      "a": "Fizz"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Nasus_0.jpg",
+      "a": "Nasus"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ornn_0.jpg",
+      "a": "Ornn"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Bard_0.jpg",
+      "a": "Bard"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kindred_0.jpg",
+      "a": "Kindred"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Illaoi_0.jpg",
+      "a": "Illaoi"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Aphelios_0.jpg",
+      "a": "Aphelios"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/MonkeyKing_0.jpg",
+      "a": "Wukong"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Chogath_0.jpg",
+      "a": "Cho'Gath",
+      "accept": [
+        "Chogath",
+        "Cho Gath"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Kaisa_0.jpg",
+      "a": "Kai'Sa",
+      "accept": [
+        "Kaisa",
+        "Kai Sa"
+      ]
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Viktor_0.jpg",
+      "a": "Viktor"
+    },
+    {
+      "q": "Quel est ce champion ?",
+      "visual": "https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Heimerdinger_0.jpg",
+      "a": "Heimerdinger",
+      "accept": [
+        "Heimer"
+      ]
+    },
+    {
+      "q": "Quel monstre épique bleu et violet donne un buff d'attaque et de dégâts à toute l'équipe ?",
+      "a": "Baron Nashor",
+      "accept": [
+        "Baron",
+        "Nashor"
+      ]
+    },
+    {
+      "q": "Quel dragon élémentaire, obtenu après 4 dragons, donne un énorme bonus de statistiques ?",
+      "a": "Dragon ancestral",
+      "accept": [
+        "Elder",
+        "Elder dragon",
+        "Ancestral",
+        "Dragon ancien"
+      ]
+    },
+    {
+      "q": "Quel monstre bleu de la jungle donne un buff de régénération de mana et de réduction des délais ?",
+      "a": "Golem bleu",
+      "accept": [
+        "Buff bleu",
+        "Sentinelle",
+        "Golem",
+        "Blue"
+      ]
+    },
+    {
+      "q": "Quel monstre rouge de la jungle donne un buff qui brûle et ralentit les ennemis ?",
+      "a": "Buff rouge",
+      "accept": [
+        "Broussailleux",
+        "Red",
+        "Rouge"
+      ]
+    },
+    {
+      "q": "Quel monstre neutre, tué dans la rivière, laisse tomber un œil qui peut prendre le contrôle d'une tour ?",
+      "a": "Le Héraut de la Faille",
+      "accept": [
+        "Heraut",
+        "Rift Herald",
+        "Heraut de la faille"
+      ]
+    },
+    {
+      "q": "Comment appelle-t-on le plus gros monstre bicéphale de la jungle, souvent contesté au début de partie ?",
+      "a": "Les Krugs",
+      "accept": [
+        "Krug",
+        "Krugs"
+      ]
+    },
+    {
+      "q": "Quels petits monstres de la jungle ressemblent à des grenouilles/gromps bleus ?",
+      "a": "Le Gromp",
+      "accept": [
+        "Gromp",
+        "Gromps"
+      ]
+    },
+    {
+      "q": "Quel oiseau géant entouré de petits est un camp de jungle près du buff bleu ?",
+      "a": "Les Calus",
+      "accept": [
+        "Calus",
+        "Grand Calus",
+        "Raptors",
+        "Wolves"
+      ],
+      "detail": "Les Calus (Raptors) : un grand entouré de petits."
+    },
+    {
+      "q": "Quelle est l'ultime de Malphite, une charge qui projette les ennemis en l'air ?",
+      "a": "Force imparable",
+      "accept": [
+        "Unstoppable Force",
+        "R de Malphite"
+      ]
+    },
+    {
+      "q": "Quel champion possède l'ultime « Chronodéplacement » qui le ramène dans le temps et le soigne ?",
+      "a": "Ekko"
+    },
+    {
+      "q": "Quel champion peut ressusciter grâce à son ultime « Poussière d'Étoile » / passif de résurrection ?",
+      "a": "Zilean"
+    },
+    {
+      "q": "À quel champion appartient l'ultime « Jugement », une rotation de son épée qui inflige des dégâts autour de lui ?",
+      "a": "Garen"
+    },
+    {
+      "q": "Quel champion lance un crochet puis se propulse vers sa cible avec sa main mécanique ?",
+      "a": "Blitzcrank",
+      "accept": [
+        "Blitz"
+      ]
+    },
+    {
+      "q": "Quel champion assassin coréen déploie une ombre et peut échanger sa place avec elle ?",
+      "a": "Zed"
+    },
+    {
+      "q": "Quel champion tire exactement 4 balles, la 4e étant toujours critique ?",
+      "a": "Jhin"
+    },
+    {
+      "q": "Comment s'appelle la région désertique et antique de Runeterra, patrie de Nasus, Renekton et Azir ?",
+      "a": "Shurima",
+      "accept": [
+        "le Shurima"
+      ]
+    },
+    {
+      "q": "Quelle région insulaire, spirituelle et magique de Runeterra abrite Ahri, Yasuo et Zed ?",
+      "a": "Ionia",
+      "accept": [
+        "l'Ionia"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la région maudite et brumeuse hantée par Thresh et Kalista ?",
+      "a": "Îles Obscures",
+      "accept": [
+        "Iles Obscures",
+        "Shadow Isles",
+        "les Iles Obscures"
+      ]
+    },
+    {
+      "q": "Quel épéiste exilé d'Ionia maîtrise le vent avec son ultime « Dernier Souffle » ?",
+      "a": "Yasuo"
+    },
+    {
+      "q": "Quel sort d'invocateur (touche par défaut) permet un court téléport instantané ?",
+      "a": "Flash",
+      "accept": [
+        "Saut éclair",
+        "Saut eclair"
+      ]
+    }
+  ]
+}

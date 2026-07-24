@@ -1,0 +1,489 @@
+{
+  "id": "jeux-video",
+  "name": "Jeux vidéo",
+  "emoji": "🎮",
+  "questions": [
+    {
+      "q": "Qui a créé le personnage de Mario ?",
+      "a": "Shigeru Miyamoto",
+      "accept": [
+        "Miyamoto"
+      ]
+    },
+    {
+      "q": "Quel studio a développé Minecraft ?",
+      "a": "Mojang",
+      "accept": [
+        "Mojang Studios"
+      ]
+    },
+    {
+      "q": "Quelle société édite la série GTA ?",
+      "a": "Rockstar",
+      "accept": [
+        "Rockstar Games"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la princesse dans The Legend of Zelda ?",
+      "a": "Zelda"
+    },
+    {
+      "q": "De quel type est Pikachu ?",
+      "a": "Électrik",
+      "accept": [
+        "Electrique",
+        "Electrik",
+        "Foudre"
+      ]
+    },
+    {
+      "q": "Quelle console Nintendo est sortie en 2017 ?",
+      "a": "Switch",
+      "accept": [
+        "Nintendo Switch"
+      ]
+    },
+    {
+      "q": "Dans quelle saga incarne-t-on le Master Chief ?",
+      "a": "Halo"
+    },
+    {
+      "q": "Kratos est le héros de quelle série de jeux ?",
+      "a": "God of War"
+    },
+    {
+      "q": "Quel studio a créé Fortnite ?",
+      "a": "Epic Games",
+      "accept": [
+        "Epic"
+      ]
+    },
+    {
+      "q": "Quel studio développe League of Legends ?",
+      "a": "Riot Games",
+      "accept": [
+        "Riot"
+      ]
+    },
+    {
+      "q": "Quel éditeur français est derrière Assassin's Creed ?",
+      "a": "Ubisoft"
+    },
+    {
+      "q": "De quel pays le créateur de Tetris est-il originaire ?",
+      "a": "Russie",
+      "accept": [
+        "URSS",
+        "Union sovietique"
+      ]
+    },
+    {
+      "q": "Quel hérisson bleu est la mascotte de Sega ?",
+      "a": "Sonic"
+    },
+    {
+      "q": "Lara Croft est l'héroïne de quelle saga ?",
+      "a": "Tomb Raider"
+    },
+    {
+      "q": "En quelle année est sorti le premier Pac-Man ?",
+      "a": "1980"
+    },
+    {
+      "q": "Quel est le premier Pokémon du Pokédex ?",
+      "a": "Bulbizarre"
+    },
+    {
+      "q": "Quelle est la monnaie dans les jeux Zelda ?",
+      "a": "Rubis",
+      "accept": [
+        "Rupee",
+        "Rupees"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le héros de The Witcher ?",
+      "a": "Geralt",
+      "accept": [
+        "Geralt de Riv"
+      ]
+    },
+    {
+      "q": "Quelle est la console de salon de Microsoft ?",
+      "a": "Xbox"
+    },
+    {
+      "q": "Quelle société a créé la plateforme Steam ?",
+      "a": "Valve"
+    },
+    {
+      "q": "Rocket League mélange le football avec quoi ?",
+      "a": "Des voitures",
+      "accept": [
+        "Voitures",
+        "Voiture",
+        "Autos",
+        "Auto"
+      ]
+    },
+    {
+      "q": "Quel studio a développé Among Us ?",
+      "a": "Innersloth"
+    },
+    {
+      "q": "Quel studio japonais est derrière Dark Souls et Elden Ring ?",
+      "a": "FromSoftware",
+      "accept": [
+        "From Software"
+      ]
+    },
+    {
+      "q": "Link est le héros de quelle saga ?",
+      "a": "Zelda",
+      "accept": [
+        "The Legend of Zelda"
+      ]
+    },
+    {
+      "q": "Quelle créature verte explose près du joueur dans Minecraft ?",
+      "a": "Creeper",
+      "accept": [
+        "Le creeper"
+      ]
+    },
+    {
+      "q": "Quel est le célèbre MMORPG de Blizzard sorti en 2004 ?",
+      "a": "World of Warcraft",
+      "accept": [
+        "WoW"
+      ]
+    },
+    {
+      "q": "Ryu et Chun-Li sont des personnages de quel jeu de combat ?",
+      "a": "Street Fighter"
+    },
+    {
+      "q": "Comment s'appelle le plombier vert, frère de Mario ?",
+      "a": "Luigi"
+    },
+    {
+      "q": "Quel jeu de construction suédois est le jeu le plus vendu de l'histoire ?",
+      "a": "Minecraft"
+    },
+    {
+      "q": "Dans quel jeu ramasse-t-on des anneaux dorés à toute vitesse ?",
+      "a": "Sonic",
+      "accept": [
+        "Sonic the Hedgehog"
+      ]
+    },
+    {
+      "q": "Quelle saga de Nintendo se déroule à Hyrule ?",
+      "a": "Zelda",
+      "accept": [
+        "The Legend of Zelda"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la dinosaure verte que chevauche Mario ?",
+      "a": "Yoshi"
+    },
+    {
+      "q": "Quel battle royale se termine par un « Winner Winner Chicken Dinner » ?",
+      "a": "PUBG",
+      "accept": [
+        "PlayerUnknown's Battlegrounds",
+        "Battlegrounds"
+      ]
+    },
+    {
+      "q": "Quel personnage de Nintendo capture des fantômes avec un aspirateur ?",
+      "a": "Luigi"
+    },
+    {
+      "q": "Quelle entreprise japonaise a créé la PlayStation ?",
+      "a": "Sony"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/fallout/images/0/0a/Vault_Boy_New_Vegas.png/revision/latest/scale-to-width-down/349?cb=20260623082650",
+      "a": "Fallout"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/halo/images/8/84/InfiniteChiefTRANSPARENTholdingReachAR.png/revision/latest/scale-to-width-down/600?cb=20230220134648",
+      "a": "Halo",
+      "accept": [
+        "Master Chief"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/godofwar/images/e/e9/Kratos-_GOW_Ragnarok.png/revision/latest?cb=20230115190836",
+      "a": "God of War",
+      "accept": [
+        "GOW"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/bioshock/images/d/d3/All_the_big_daddy_sounds_in_bioshock/revision/latest?cb=20201208053348",
+      "a": "BioShock"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/half-life/images/8/88/GLaDOShd_Portal_2.png/revision/latest/scale-to-width-down/600?cb=20120621172636&path-prefix=en",
+      "a": "Portal"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/reddeadredemption/images/3/30/Arthur_Morgan_Level_2.jpg/revision/latest/scale-to-width-down/572?cb=20250123181952",
+      "a": "Red Dead Redemption 2",
+      "accept": [
+        "Red Dead",
+        "RDR2",
+        "Red Dead Redemption"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/thelastofus/images/3/34/Part_II_Ellie_infobox.png/revision/latest/scale-to-width-down/600?cb=20250711183842",
+      "a": "The Last of Us",
+      "accept": [
+        "TLOU"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/elderscrolls/images/7/7f/Alduin_over_Helgen.png/revision/latest/scale-to-width-down/600?cb=20120810223011",
+      "a": "Skyrim",
+      "accept": [
+        "The Elder Scrolls",
+        "Elder Scrolls"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/metalgear/images/d/d9/Old_Snake_MPO.jpg/revision/latest?cb=20110603215911",
+      "a": "Metal Gear Solid",
+      "accept": [
+        "Metal Gear",
+        "MGS"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/finalfantasy/images/e/ec/Cloud_Strife_from_FFVII_Rebirth_promo_render.png/revision/latest/scale-to-width-down/250?cb=20251015150343",
+      "a": "Final Fantasy VII",
+      "accept": [
+        "Final Fantasy",
+        "FF7",
+        "FFVII"
+      ]
+    },
+    {
+      "q": "Qui est ce célèbre antagoniste de Final Fantasy VII ?",
+      "visual": "https://static.wikia.nocookie.net/finalfantasy/images/a/af/Sephiroth_from_FFVII_Rebirth_promo_render.png/revision/latest/scale-to-width-down/359?cb=20231231113824",
+      "a": "Sephiroth",
+      "accept": [
+        "Sefiroth"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/horizonzerodawn/images/f/f5/Aloy.png/revision/latest/scale-to-width-down/513?cb=20250705094135",
+      "a": "Horizon Zero Dawn",
+      "accept": [
+        "Horizon"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/nier/images/3/38/YoRHa_No.2_Type_B.png/revision/latest/scale-to-width-down/312?cb=20170322051325",
+      "a": "NieR: Automata",
+      "accept": [
+        "Nier",
+        "Nier Automata"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/overwatch_gamepedia/images/6/63/OW2_Tracer.png/revision/latest/scale-to-width-down/211?cb=20241102134907",
+      "a": "Overwatch"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/crashban/images/0/03/Crash_1_Crash_Bandicoot.png/revision/latest/scale-to-width-down/315?cb=20230516213125",
+      "a": "Crash Bandicoot",
+      "accept": [
+        "Crash"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/spyro/images/4/47/Spyro_PS1_original.jpg/revision/latest?cb=20190330094953",
+      "a": "Spyro"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/borderlands/images/b/b5/ClaptrapTPS.jpeg/revision/latest/scale-to-width-down/561?cb=20151004033523",
+      "a": "Borderlands"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/assassinscreed/images/6/66/ACI-Ezio.png/revision/latest/scale-to-width-down/291?cb=20250725015309",
+      "a": "Assassin's Creed",
+      "accept": [
+        "AC",
+        "Assassins Creed"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/gearsofwar/images/0/0b/G5MarcusRender.png/revision/latest/scale-to-width-down/505?cb=20210717205425",
+      "a": "Gears of War",
+      "accept": [
+        "Gears"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/doom/images/5/53/Doomslayer93.png/revision/latest?cb=20260207093617",
+      "a": "Doom"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/deadspace/images/3/3a/DSR_Isaac_Portrait.png/revision/latest/scale-to-width-down/493?cb=20250503003409",
+      "a": "Dead Space"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/deathstranding/images/e/e8/Sam_Character_DS2.jpg.png/revision/latest/scale-to-width-down/463?cb=20250728081035",
+      "a": "Death Stranding"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/ghostoftsushima/images/9/94/Jin_Sakai_key_art_cropped.png/revision/latest/scale-to-width-down/600?cb=20200802081711",
+      "a": "Ghost of Tsushima"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/cyberpunk/images/8/82/Johnny_Silverhand_Infobox_CP2077PL.png/revision/latest/scale-to-width-down/450?cb=20230612082201",
+      "a": "Cyberpunk 2077",
+      "accept": [
+        "Cyberpunk"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/mkwikia/images/0/0f/Scorpion_MK1_Render.png/revision/latest?cb=20250512004816",
+      "a": "Mortal Kombat",
+      "accept": [
+        "MK"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/47/TLoZ_Series_Link_Render.png/revision/latest/scale-to-width-down/392?cb=20210220213135",
+      "a": "Zelda",
+      "accept": [
+        "The Legend of Zelda"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/residentevil/images/7/7d/RE9_-_Leon_Render.png/revision/latest/scale-to-width-down/233?cb=20251212111407",
+      "a": "Resident Evil",
+      "accept": [
+        "RE"
+      ]
+    },
+    {
+      "q": "Quelle princesse Mario doit-il régulièrement délivrer ?",
+      "a": "Peach",
+      "accept": [
+        "Princesse Peach",
+        "Peach"
+      ]
+    },
+    {
+      "q": "Quel roi des Koopas, grande tortue à cornes, est l'ennemi juré de Mario ?",
+      "a": "Bowser",
+      "accept": [
+        "Browser"
+      ]
+    },
+    {
+      "q": "Quel numéro Pikachu porte-t-il dans le Pokédex national ?",
+      "a": "25",
+      "accept": [
+        "vingt-cinq"
+      ]
+    },
+    {
+      "q": "Quel jeu de tir compétitif de Valve oppose terroristes et anti-terroristes ?",
+      "a": "Counter-Strike",
+      "accept": [
+        "CS",
+        "Counter Strike",
+        "CSGO",
+        "CS GO"
+      ]
+    },
+    {
+      "q": "Quelle saga de courses de karts de Nintendo met en scène Mario et ses amis ?",
+      "a": "Mario Kart"
+    },
+    {
+      "q": "Quelle console portable culte Nintendo a-t-elle lancée en 1989 ?",
+      "a": "Game Boy",
+      "accept": [
+        "Gameboy"
+      ]
+    },
+    {
+      "q": "Quel MOBA de Valve est le grand concurrent de League of Legends ?",
+      "a": "Dota 2",
+      "accept": [
+        "Dota",
+        "DotA 2",
+        "Dota2"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/mario/images/0/0d/MarioAlternateJamboreeRender.png/revision/latest/scale-to-width-down/357?cb=20260203182408",
+      "a": "Super Mario",
+      "accept": [
+        "Mario"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/sonic/images/1/10/SRCSonic.png/revision/latest/scale-to-width-down/424?cb=20251202132714",
+      "a": "Sonic",
+      "accept": [
+        "Sonic the Hedgehog"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/kirby/images/2/2a/Kirby_KARs.png/revision/latest/scale-to-width-down/600?cb=20250819175353&path-prefix=en",
+      "a": "Kirby"
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/streetfighter/images/3/3a/Sf6-ryu.png/revision/latest/scale-to-width-down/432?cb=20220603010542",
+      "a": "Street Fighter",
+      "accept": [
+        "Street Fighter II"
+      ]
+    },
+    {
+      "q": "De quel jeu vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/minecraft_gamepedia/images/8/8f/Steve_%28classic%29_JE6.png/revision/latest/scale-to-width-down/266?cb=20250617163359",
+      "a": "Minecraft"
+    }
+  ]
+}

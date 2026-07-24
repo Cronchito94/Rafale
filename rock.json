@@ -1,0 +1,237 @@
+{
+  "id": "rock",
+  "name": "Rock & Métal",
+  "emoji": "🎸",
+  "questions": [
+    {
+      "q": "Quel groupe britannique interprète « Bohemian Rhapsody » ?",
+      "a": "Queen"
+    },
+    {
+      "q": "Quel groupe de rock irlandais est mené par Bono ?",
+      "a": "U2"
+    },
+    {
+      "q": "Quel chanteur anglais au piano interprète « Rocket Man » ?",
+      "a": "Elton John",
+      "accept": [
+        "Elton"
+      ]
+    },
+    {
+      "q": "Quel groupe de Seattle mené par Kurt Cobain a sorti l'album « Nevermind » ?",
+      "a": "Nirvana"
+    },
+    {
+      "q": "Quel album des Pink Floyd a une pochette avec un prisme qui décompose la lumière ?",
+      "a": "The Dark Side of the Moon",
+      "accept": [
+        "Dark Side of the Moon"
+      ]
+    },
+    {
+      "q": "Quel artiste britannique, alias Ziggy Stardust, a chanté « Heroes » et « Life on Mars » ?",
+      "a": "David Bowie",
+      "accept": [
+        "Bowie"
+      ]
+    },
+    {
+      "q": "Quel groupe de rock de Manchester des frères Gallagher a chanté « Wonderwall » ?",
+      "a": "Oasis"
+    },
+    {
+      "q": "Quel groupe de rock britannique est mené par le chanteur Chris Martin ?",
+      "a": "Coldplay"
+    },
+    {
+      "q": "Quel guitariste de légende a enflammé le festival de Woodstock en 1969 ?",
+      "a": "Jimi Hendrix",
+      "accept": [
+        "Hendrix"
+      ]
+    },
+    {
+      "q": "Quel groupe de hard rock américain a pour chanteur Axl Rose ?",
+      "a": "Guns N' Roses",
+      "accept": [
+        "Guns and Roses",
+        "Guns N Roses",
+        "GNR"
+      ]
+    },
+    {
+      "q": "De quel pays est originaire le groupe de metal industriel Rammstein ?",
+      "a": "Allemagne",
+      "accept": [
+        "l'Allemagne"
+      ]
+    },
+    {
+      "q": "Quel groupe de rock britannique mené par Mick Jagger a chanté « (I Can't Get No) Satisfaction » ?",
+      "a": "The Rolling Stones",
+      "accept": [
+        "Rolling Stones",
+        "Stones",
+        "Les Rolling Stones"
+      ]
+    },
+    {
+      "q": "Quel groupe britannique a chanté « Stairway to Heaven » ?",
+      "a": "Led Zeppelin",
+      "accept": [
+        "Led Zep",
+        "Zeppelin"
+      ]
+    },
+    {
+      "q": "Quel groupe britannique mené par Roger Daltrey et Pete Townshend a chanté « My Generation » ?",
+      "a": "The Who",
+      "accept": [
+        "The Who",
+        "Who"
+      ]
+    },
+    {
+      "q": "Quel groupe américain mené par Jim Morrison a chanté « Light My Fire » ?",
+      "a": "The Doors",
+      "accept": [
+        "Doors",
+        "Les Doors"
+      ]
+    },
+    {
+      "q": "Quel groupe de thrash metal américain a chanté « Enter Sandman » et « Nothing Else Matters » ?",
+      "a": "Metallica"
+    },
+    {
+      "q": "Quel groupe de heavy metal britannique a pour mascotte le zombie Eddie ?",
+      "a": "Iron Maiden",
+      "accept": [
+        "Maiden"
+      ]
+    },
+    {
+      "q": "Quel groupe de rock californien a chanté « Californication » et « Under the Bridge » ?",
+      "a": "Red Hot Chili Peppers",
+      "accept": [
+        "RHCP",
+        "Red Hot"
+      ]
+    },
+    {
+      "q": "Quel groupe de punk rock américain a chanté « American Idiot » et « Boulevard of Broken Dreams » ?",
+      "a": "Green Day"
+    },
+    {
+      "q": "Quel groupe de rock britannique d'Oxford a chanté « Creep » ?",
+      "a": "Radiohead"
+    },
+    {
+      "q": "Quel groupe de rock britannique mené par Matt Bellamy a chanté « Uprising » et « Supermassive Black Hole » ?",
+      "a": "Muse"
+    },
+    {
+      "q": "Quel groupe de rock de Sheffield a chanté « Do I Wanna Know? » et « 505 » ?",
+      "a": "Arctic Monkeys"
+    },
+    {
+      "q": "Quel groupe fondé par Dave Grohl, ex-batteur de Nirvana, a chanté « The Pretender » ?",
+      "a": "Foo Fighters"
+    },
+    {
+      "q": "Quel groupe mené par Sting a chanté « Every Breath You Take » ?",
+      "a": "The Police",
+      "accept": [
+        "Police"
+      ]
+    },
+    {
+      "q": "Quel groupe de rock du New Jersey a chanté « Livin' on a Prayer » ?",
+      "a": "Bon Jovi"
+    },
+    {
+      "q": "Quel groupe mené par Steven Tyler a chanté « I Don't Want to Miss a Thing » ?",
+      "a": "Aerosmith"
+    },
+    {
+      "q": "Quel groupe britannique est célèbre pour le riff de « Smoke on the Water » ?",
+      "a": "Deep Purple"
+    },
+    {
+      "q": "Quel groupe d'Ozzy Osbourne est considéré comme un pionnier du heavy metal avec « Paranoid » ?",
+      "a": "Black Sabbath",
+      "accept": [
+        "Sabbath"
+      ]
+    },
+    {
+      "q": "Quel groupe de hard rock allemand a chanté « Wind of Change » ?",
+      "a": "Scorpions"
+    },
+    {
+      "q": "Quel groupe de métal a chanté « Chop Suey! » et « Toxicity » ?",
+      "a": "System of a Down",
+      "accept": [
+        "SOAD",
+        "System"
+      ]
+    },
+    {
+      "q": "Quel groupe de rock français a chanté « Cendrillon » et « Un autre monde » ?",
+      "a": "Téléphone",
+      "accept": [
+        "Telephone"
+      ]
+    },
+    {
+      "q": "Quel groupe de rock français mené par Bertrand Cantat a chanté « Le Vent nous portera » ?",
+      "a": "Noir Désir",
+      "accept": [
+        "Noir Desir"
+      ]
+    },
+    {
+      "q": "Quel groupe de rock français a chanté « L'Aventurier » et « J'ai demandé à la lune » ?",
+      "a": "Indochine"
+    },
+    {
+      "q": "Quel chanteur, figure du heavy metal surnommé le « Madman », a mené Black Sabbath ?",
+      "a": "Ozzy Osbourne",
+      "accept": [
+        "Ozzy",
+        "Osbourne"
+      ]
+    },
+    {
+      "q": "Complète ce titre de Nirvana : « Smells Like Teen ___ »",
+      "a": "Spirit"
+    },
+    {
+      "q": "Complète ce titre de Queen : « We Will ___ You »",
+      "a": "Rock"
+    },
+    {
+      "q": "Complète ce titre des Rolling Stones : « Paint It ___ »",
+      "a": "Black",
+      "accept": [
+        "Noir"
+      ]
+    },
+    {
+      "q": "Complète ce titre de Survivor (BO de Rocky III) : « Eye of the ___ »",
+      "a": "Tiger"
+    },
+    {
+      "q": "Complète ce titre du groupe Europe : « The Final ___ »",
+      "a": "Countdown"
+    },
+    {
+      "q": "Complète ce titre d'AC/DC : « Back in ___ »",
+      "a": "Black",
+      "accept": [
+        "Noir"
+      ]
+    }
+  ]
+}

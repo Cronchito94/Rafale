@@ -1,0 +1,178 @@
+{
+  "id": "kompa",
+  "name": "Kompa",
+  "emoji": "🇭🇹",
+  "questions": [
+    {
+      "q": "De quel pays le kompa est-il originaire ?",
+      "a": "Haïti",
+      "accept": [
+        "Haiti"
+      ]
+    },
+    {
+      "q": "Quel saxophoniste est considéré comme le créateur du « compas direct » dans les années 1950 ?",
+      "a": "Nemours Jean-Baptiste",
+      "accept": [
+        "Nemours"
+      ]
+    },
+    {
+      "q": "Quel musicien, grand rival de Nemours, a créé la « cadence rampa » ?",
+      "a": "Wébert Sicot",
+      "accept": [
+        "Webert Sicot",
+        "Sicot"
+      ]
+    },
+    {
+      "q": "Dans quelle langue le kompa est-il principalement chanté ?",
+      "a": "Créole haïtien",
+      "accept": [
+        "Creole",
+        "Le creole"
+      ]
+    },
+    {
+      "q": "Quel chanteur de kompa, alias « Sweet Micky », est devenu président d'Haïti en 2011 ?",
+      "a": "Michel Martelly",
+      "accept": [
+        "Martelly",
+        "Sweet Micky"
+      ]
+    },
+    {
+      "q": "Quel groupe légendaire fondé en 1968, installé à New York, a fait danser le monde entier ?",
+      "a": "Tabou Combo",
+      "accept": [
+        "Tabou"
+      ]
+    },
+    {
+      "q": "Le nom du groupe Carimi est formé des prénoms de ses trois fondateurs : Carlo, Richard et... ?",
+      "a": "Mickael",
+      "accept": [
+        "Mickael Guirand",
+        "Michael"
+      ]
+    },
+    {
+      "q": "Quel ancien membre de Carimi a fondé le groupe Kaï ?",
+      "a": "Richard Cavé",
+      "accept": [
+        "Richard Cave",
+        "Cave"
+      ]
+    },
+    {
+      "q": "Quel chanteur ancien de Carimi est aujourd'hui la voix du groupe Vayb ?",
+      "a": "Mickael Guirand",
+      "accept": [
+        "Guirand",
+        "Mickael"
+      ]
+    },
+    {
+      "q": "Quel est le chanteur et fondateur du groupe Nu Look ?",
+      "a": "Arly Larivière",
+      "accept": [
+        "Arly Lariviere",
+        "Arly"
+      ]
+    },
+    {
+      "q": "Quel groupe de kompa moderne porte un nom qui signifie « classe » en créole ?",
+      "a": "Klass"
+    },
+    {
+      "q": "Quel chanteur est la voix du groupe Zin ?",
+      "a": "Alan Cavé",
+      "accept": [
+        "Alan Cave"
+      ]
+    },
+    {
+      "q": "Quel groupe de kompa formé à Miami est mené par les frères Martino ?",
+      "a": "T-Vice",
+      "accept": [
+        "TVice",
+        "T Vice"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la danse sensuelle des hanches associée au kompa ?",
+      "a": "Le gouyad",
+      "accept": [
+        "Gouyad",
+        "Gouyade"
+      ]
+    },
+    {
+      "q": "Le kompa se danse traditionnellement de quelle manière ?",
+      "a": "En couple",
+      "accept": [
+        "A deux",
+        "Colle",
+        "En colle"
+      ]
+    },
+    {
+      "q": "De quel genre musical haïtien plus ancien le kompa est-il dérivé ?",
+      "a": "La méringue",
+      "accept": [
+        "Meringue",
+        "Meringue haitienne"
+      ]
+    },
+    {
+      "q": "Quel groupe de kompa porte le nom d'un chiffre précédé de « Djakout » ?",
+      "a": "Djakout #1",
+      "accept": [
+        "Djakout 1",
+        "Djakout numero 1",
+        "Djakout"
+      ]
+    },
+    {
+      "q": "Quel groupe au nom signifiant « harmonieux » cartonne dans le kompa love depuis les années 2010 ?",
+      "a": "Harmonik"
+    },
+    {
+      "q": "Quel instrument à percussion métallique gratté, hérité de la méringue, donne le tempo du kompa ?",
+      "a": "Le graj",
+      "accept": [
+        "Graj",
+        "Grage",
+        "Le guiro",
+        "Guiro"
+      ]
+    },
+    {
+      "q": "Lors de quel grand événement festif haïtien de février les groupes de kompa défilent-ils sur des chars ?",
+      "a": "Le carnaval",
+      "accept": [
+        "Carnaval",
+        "Kanaval",
+        "Le kanaval"
+      ]
+    },
+    {
+      "q": "Dans quelle ville de Floride, foyer de la diaspora haïtienne (Little Haiti), de nombreux groupes de kompa sont-ils basés ?",
+      "a": "Miami"
+    },
+    {
+      "q": "À quel genre dansant des Antilles françaises, popularisé par Kassav', le kompa est-il souvent comparé ?",
+      "a": "zouk",
+      "accept": [
+        "le zouk"
+      ]
+    },
+    {
+      "q": "Comment écrit-on couramment le mot « kompa » dans sa graphie créole moderne ?",
+      "a": "konpa",
+      "accept": [
+        "konpa direk"
+      ]
+    }
+  ]
+}

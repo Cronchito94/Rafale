@@ -1,0 +1,253 @@
+{
+  "id": "pop",
+  "name": "Pop",
+  "emoji": "🎧",
+  "questions": [
+    {
+      "q": "Quel artiste belge chante « Alors on danse » et « Formidable » ?",
+      "a": "Stromae"
+    },
+    {
+      "q": "Qui chante « Shape of You » ?",
+      "a": "Ed Sheeran",
+      "accept": [
+        "Sheeran"
+      ]
+    },
+    {
+      "q": "Quel duo français masqué a signé « Get Lucky » et « One More Time » ?",
+      "a": "Daft Punk"
+    },
+    {
+      "q": "Qui chante « Umbrella » ?",
+      "a": "Rihanna"
+    },
+    {
+      "q": "De quel girls band Beyoncé faisait-elle partie ?",
+      "a": "Destiny's Child",
+      "accept": [
+        "Destinys Child"
+      ]
+    },
+    {
+      "q": "De quelle nationalité est la chanteuse Angèle ?",
+      "a": "Belge",
+      "accept": [
+        "Belgique"
+      ]
+    },
+    {
+      "q": "Qui chante « Hello » et « Rolling in the Deep » ?",
+      "a": "Adele"
+    },
+    {
+      "q": "Quelle chanteuse barbadienne a créé la marque Fenty ?",
+      "a": "Rihanna"
+    },
+    {
+      "q": "Quel DJ français a signé « Titanium » avec Sia ?",
+      "a": "David Guetta",
+      "accept": [
+        "Guetta"
+      ]
+    },
+    {
+      "q": "Quel groupe suédois a chanté « Dancing Queen » ?",
+      "a": "ABBA"
+    },
+    {
+      "q": "Qui chante « Blinding Lights » ?",
+      "a": "The Weeknd",
+      "accept": [
+        "Weeknd"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse texane a sorti les albums « Lemonade » et « Renaissance » ?",
+      "a": "Beyoncé",
+      "accept": [
+        "Beyonce"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse américaine a sorti les albums « 1989 » et « Folklore » ?",
+      "a": "Taylor Swift",
+      "accept": [
+        "Swift"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse soul britannique, morte à 27 ans en 2011, a chanté « Rehab » ?",
+      "a": "Amy Winehouse",
+      "accept": [
+        "Winehouse"
+      ]
+    },
+    {
+      "q": "Complète ce titre de Michael Jackson : « Smooth ___ »",
+      "a": "Criminal"
+    },
+    {
+      "q": "Qui chante « Beat It » et « Bad » ?",
+      "a": "Michael Jackson",
+      "accept": [
+        "MJ",
+        "Jackson"
+      ]
+    },
+    {
+      "q": "Qui chante « Like a Prayer » et « Material Girl » ?",
+      "a": "Madonna"
+    },
+    {
+      "q": "Qui chante « Bad Romance » et « Shallow » ?",
+      "a": "Lady Gaga",
+      "accept": [
+        "Gaga"
+      ]
+    },
+    {
+      "q": "Qui chante « Toxic » et « Oops!... I Did It Again » ?",
+      "a": "Britney Spears",
+      "accept": [
+        "Britney"
+      ]
+    },
+    {
+      "q": "Quel chanteur canadien découvert sur YouTube a chanté « Sorry » et « Baby » ?",
+      "a": "Justin Bieber",
+      "accept": [
+        "Bieber"
+      ]
+    },
+    {
+      "q": "Quel chanteur américain, ex-membre de NSYNC, a chanté « Cry Me a River » et « SexyBack » ?",
+      "a": "Justin Timberlake",
+      "accept": [
+        "Timberlake"
+      ]
+    },
+    {
+      "q": "Qui chante « Firework » et « Roar » ?",
+      "a": "Katy Perry",
+      "accept": [
+        "Perry"
+      ]
+    },
+    {
+      "q": "Qui chante « Uptown Funk » et « Just the Way You Are » ?",
+      "a": "Bruno Mars",
+      "accept": [
+        "Mars"
+      ]
+    },
+    {
+      "q": "Qui chante « Levitating » et « Don't Start Now » ?",
+      "a": "Dua Lipa",
+      "accept": [
+        "Dua"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse américaine à la voix chuchotée a chanté « Bad Guy » ?",
+      "a": "Billie Eilish",
+      "accept": [
+        "Eilish",
+        "Billie"
+      ]
+    },
+    {
+      "q": "Qui chante « Thank U, Next » et « 7 rings » ?",
+      "a": "Ariana Grande",
+      "accept": [
+        "Ariana",
+        "Grande"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse australienne au visage souvent caché a chanté « Chandelier » ?",
+      "a": "Sia"
+    },
+    {
+      "q": "Quelle chanteuse néo-zélandaise a percé à 16 ans avec « Royals » ?",
+      "a": "Lorde"
+    },
+    {
+      "q": "Qui chante « Happy » ? (extrait de la BO de « Moi, moche et méchant 2 », 2013)",
+      "a": "Pharrell Williams",
+      "accept": [
+        "Pharrell",
+        "Pharrell Williams"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse française a chanté « La Grenade » et « Ton grain de beauté » ?",
+      "a": "Clara Luciani",
+      "accept": [
+        "Luciani"
+      ]
+    },
+    {
+      "q": "Quel projet musical de Héloïse Letissier a chanté « Christine » et « Saint Claude » ?",
+      "a": "Christine and the Queens",
+      "accept": [
+        "Christine and the queens",
+        "Redcar",
+        "Chris"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse française révélée par The Voice a chanté « Avenir » et joué dans « La Famille Bélier » ?",
+      "a": "Louane"
+    },
+    {
+      "q": "Quel DJ suédois, mort en 2018, a chanté « Wake Me Up » et « Levels » ?",
+      "a": "Avicii"
+    },
+    {
+      "q": "Quel DJ et producteur français a signé « Turn Down for What » et « Taki Taki » ?",
+      "a": "DJ Snake"
+    },
+    {
+      "q": "Quel DJ norvégien a chanté « Faded » ?",
+      "a": "Alan Walker",
+      "accept": [
+        "Walker"
+      ]
+    },
+    {
+      "q": "Quel DJ écossais a chanté « Summer » et produit « This Is What You Came For » ?",
+      "a": "Calvin Harris",
+      "accept": [
+        "Harris"
+      ]
+    },
+    {
+      "q": "Qui chante « Yeah! » et « Burn » ? (chanteur de R&B d'Atlanta)",
+      "a": "Usher"
+    },
+    {
+      "q": "Quelle chanteuse américaine au piano a chanté « No One » et « If I Ain't Got You » ?",
+      "a": "Alicia Keys",
+      "accept": [
+        "Keys"
+      ]
+    },
+    {
+      "q": "Qui chante « Gasolina » ? (pionnier portoricain du reggaeton)",
+      "a": "Daddy Yankee",
+      "accept": [
+        "Daddy Yankee",
+        "Yankee"
+      ]
+    },
+    {
+      "q": "Complète ce titre de Gotye : « Somebody That I Used to ___ »",
+      "a": "Know"
+    },
+    {
+      "q": "Complète ce titre de Wham! : « Last ___ »",
+      "a": "Christmas"
+    }
+  ]
+}

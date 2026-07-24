@@ -1,0 +1,737 @@
+{
+  "id": "witcher-got",
+  "name": "Witcher & Game of Thrones",
+  "emoji": "🐺",
+  "questions": [
+    {
+      "q": "Comment s'appelle le sorceleur aux cheveux blancs, héros de The Witcher ?",
+      "a": "Geralt",
+      "accept": [
+        "Geralt de Riv"
+      ]
+    },
+    {
+      "q": "Quel est le surnom de Geralt de Riv ?",
+      "a": "Le Loup Blanc",
+      "accept": [
+        "Loup Blanc"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la magicienne de Vengerberg aimée de Geralt ?",
+      "a": "Yennefer"
+    },
+    {
+      "q": "Comment s'appelle la princesse de Cintra protégée par Geralt ?",
+      "a": "Ciri",
+      "accept": [
+        "Cirilla"
+      ]
+    },
+    {
+      "q": "Quel barde accompagne Geralt dans la série Netflix ?",
+      "a": "Jaskier",
+      "accept": [
+        "Dandelion"
+      ]
+    },
+    {
+      "q": "Quel acteur incarne Geralt dans les 3 premières saisons Netflix ?",
+      "a": "Henry Cavill",
+      "accept": [
+        "Cavill"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la forteresse des sorceleurs de l'école du Loup ?",
+      "a": "Kaer Morhen"
+    },
+    {
+      "q": "Quel écrivain polonais a créé l'univers du Sorceleur ?",
+      "a": "Sapkowski",
+      "accept": [
+        "Andrzej Sapkowski"
+      ]
+    },
+    {
+      "q": "Quel studio polonais a développé les jeux The Witcher ?",
+      "a": "CD Projekt Red",
+      "accept": [
+        "CD Projekt",
+        "CDPR"
+      ]
+    },
+    {
+      "q": "Quel est le sous-titre de The Witcher 3 ?",
+      "a": "Wild Hunt",
+      "accept": [
+        "Traque sauvage",
+        "La traque sauvage"
+      ]
+    },
+    {
+      "q": "Quel jeu de cartes joue-t-on dans The Witcher 3 ?",
+      "a": "Le Gwent",
+      "accept": [
+        "Gwynt",
+        "Gwent"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la jument de Geralt (VF des jeux) ?",
+      "a": "Ablette",
+      "accept": [
+        "Roach"
+      ]
+    },
+    {
+      "q": "Quel signe de sorceleur projette des flammes ?",
+      "a": "Igni"
+    },
+    {
+      "q": "Quelle maison de Game of Thrones a pour devise « Winter is coming » ?",
+      "a": "Stark",
+      "accept": [
+        "Les Stark",
+        "Maison Stark"
+      ]
+    },
+    {
+      "q": "Quel est le château ancestral des Stark ?",
+      "a": "Winterfell"
+    },
+    {
+      "q": "Quelle est la capitale des Sept Couronnes ?",
+      "a": "Port-Réal",
+      "accept": [
+        "Port Real",
+        "King's Landing"
+      ]
+    },
+    {
+      "q": "Quel surnom porte Daenerys, en lien avec ses trois créatures ?",
+      "a": "Mère des dragons",
+      "accept": [
+        "La mere des dragons"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le plus grand dragon de Daenerys, noir ?",
+      "a": "Drogon"
+    },
+    {
+      "q": "Comment s'appelle le loup blanc de Jon Snow ?",
+      "a": "Fantôme",
+      "accept": [
+        "Ghost",
+        "Fantome"
+      ]
+    },
+    {
+      "q": "Quelle organisation vêtue de noir garde le Mur ?",
+      "a": "La Garde de Nuit",
+      "accept": [
+        "Garde de nuit"
+      ]
+    },
+    {
+      "q": "Quel acteur incarne Tyrion Lannister ?",
+      "a": "Peter Dinklage",
+      "accept": [
+        "Dinklage"
+      ]
+    },
+    {
+      "q": "Quelle famille « paie toujours ses dettes » ?",
+      "a": "Lannister",
+      "accept": [
+        "Les Lannister"
+      ]
+    },
+    {
+      "q": "Comment s'appelle l'épée d'Arya Stark (VF) ?",
+      "a": "Aiguille",
+      "accept": [
+        "Needle"
+      ]
+    },
+    {
+      "q": "Quel écrivain américain est l'auteur du Trône de Fer ?",
+      "a": "George R.R. Martin",
+      "accept": [
+        "George Martin",
+        "GRRM",
+        "Martin"
+      ]
+    },
+    {
+      "q": "Sur quel continent se déroule l'essentiel de Game of Thrones ?",
+      "a": "Westeros"
+    },
+    {
+      "q": "Quel personnage ne prononce qu'un seul mot, devenu son nom ?",
+      "a": "Hodor"
+    },
+    {
+      "q": "Quel chef de guerre dothraki épouse Daenerys ?",
+      "a": "Khal Drogo",
+      "accept": [
+        "Drogo"
+      ]
+    },
+    {
+      "q": "Comment s'appellent les créatures aux yeux bleus venues du Nord ?",
+      "a": "Les Marcheurs Blancs",
+      "accept": [
+        "Marcheurs blancs",
+        "White Walkers"
+      ]
+    },
+    {
+      "q": "Quelle série préquelle raconte l'histoire des Targaryen ?",
+      "a": "House of the Dragon"
+    },
+    {
+      "q": "Que signifie « Valar Morghulis » ?",
+      "a": "Tous les hommes doivent mourir",
+      "accept": [
+        "Tout homme doit mourir"
+      ]
+    },
+    {
+      "q": "Quelle matière compose le Trône de Fer ?",
+      "a": "Des épées",
+      "accept": [
+        "Epees",
+        "Le fer",
+        "Fer",
+        "Des lames"
+      ]
+    },
+    {
+      "q": "Quel métal noir et précieux compose l'épée de Jon Snow, Grand-Griffe ?",
+      "a": "L'acier valyrien",
+      "accept": [
+        "Acier valyrien",
+        "Valyrien"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/5/51/Netflix_geralt_shirt.jpg/revision/latest/scale-to-width-down/492?cb=20191228182240",
+      "a": "Geralt",
+      "accept": [
+        "Geralt de Riv"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/f/f0/The_Witcher_3_Wild_Hunt-Yennefer_of_Vengerberg.png/revision/latest/scale-to-width-down/215?cb=20160326134030",
+      "a": "Yennefer"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/2/27/Triss-TW3-new-render.png/revision/latest/scale-to-width-down/376?cb=20160402173701",
+      "a": "Triss",
+      "accept": [
+        "Triss Merigold"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/1/1f/Tw3_ciri_by_ivances-d7v55z5.png/revision/latest/scale-to-width-down/160?cb=20160527143845",
+      "a": "Ciri",
+      "accept": [
+        "Cirilla"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/9/9e/Gwent_cardart_neutral_vesemir_mentor.jpg/revision/latest/scale-to-width-down/418?cb=20200115122911",
+      "a": "Vesemir"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/c/cd/Tw3_journal_lambert.png/revision/latest/scale-to-width-down/540?cb=20160417204903",
+      "a": "Lambert"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/9/9b/Tw3_journal_eskel.png/revision/latest/scale-to-width-down/540?cb=20160708060530",
+      "a": "Eskel"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/a/a1/Dandelion-TW3_render.png/revision/latest/scale-to-width-down/307?cb=20150216151806",
+      "a": "Jaskier",
+      "accept": [
+        "Dandelion"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/9/9e/Tw3_journal_zoltan.png/revision/latest/scale-to-width-down/540?cb=20170315175743",
+      "a": "Zoltan",
+      "accept": [
+        "Zoltan Chivay"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/8/86/The_Witcher_3_Wild_Hunt-Emhyr_var_Emreis.png/revision/latest/scale-to-width-down/204?cb=20160809181812",
+      "a": "Emhyr",
+      "accept": [
+        "Emhyr var Emreis"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/c/c7/Tw3_journal_dijkstra.png/revision/latest/scale-to-width-down/540?cb=20170315181519",
+      "a": "Dijkstra",
+      "accept": [
+        "Sigismund Dijkstra"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/1/12/Tw3_journal_philippa.png/revision/latest/scale-to-width-down/540?cb=20160324195257",
+      "a": "Philippa",
+      "accept": [
+        "Philippa Eilhart"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/6/6f/Tw3_journal_keira.png/revision/latest/scale-to-width-down/540?cb=20160327100213",
+      "a": "Keira Metz",
+      "accept": [
+        "Keira"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/4/41/Tw2_full_Letho_1.png/revision/latest/scale-to-width-down/308?cb=20110508115002",
+      "a": "Letho"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/f/f3/Tw3_journal_mirrorman.png/revision/latest/scale-to-width-down/540?cb=20170501180556",
+      "a": "Gaunter O'Dimm",
+      "accept": [
+        "ODimm",
+        "Le Miroir",
+        "Master Mirror"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/0/06/HoS_Olgierd_full_render.png/revision/latest/scale-to-width-down/356?cb=20151009125319",
+      "a": "Olgierd",
+      "accept": [
+        "Olgierd von Everec"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/2/20/Tw3_journal_baron.png/revision/latest/scale-to-width-down/540?cb=20160702134425",
+      "a": "Le Baron Sanglant",
+      "accept": [
+        "Baron Sanglant",
+        "Phillip Strenger",
+        "Le Baron"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/2/2d/Tw3_journal_henrietta.png/revision/latest/scale-to-width-down/540?cb=20160601212052",
+      "a": "Anna Henrietta",
+      "accept": [
+        "Anarietta"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/b/bd/Tw3_journal_regis.png/revision/latest/scale-to-width-down/540?cb=20160601040011",
+      "a": "Regis"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/f/f6/Tw3_journal_dettlaff.png/revision/latest/scale-to-width-down/540?cb=20160601043123",
+      "a": "Dettlaff"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/a/af/Tw3_journal_crach.png/revision/latest/scale-to-width-down/540?cb=20150906183916",
+      "a": "Crach",
+      "accept": [
+        "Crach an Craite"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/3/35/Tw3_journal_cerys.png/revision/latest/scale-to-width-down/540?cb=20170315183223",
+      "a": "Cerys",
+      "accept": [
+        "Cerys an Craite"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/2/23/Tw3_journal_hjalmar.png/revision/latest/scale-to-width-down/540?cb=20150906184223",
+      "a": "Hjalmar",
+      "accept": [
+        "Hjalmar an Craite"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/6/63/Tw3_journal_mousesack.png/revision/latest/scale-to-width-down/540?cb=20160905133812",
+      "a": "Ermion",
+      "accept": [
+        "Mousesack"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/b/b6/Gwent_Radovid_crop.png/revision/latest/scale-to-width-down/270?cb=20191228181200",
+      "a": "Radovid",
+      "accept": [
+        "Radovid V"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/c/c3/Tw2_full_Vernon.png/revision/latest/scale-to-width-down/312?cb=20101016121203",
+      "a": "Vernon Roche",
+      "accept": [
+        "Roche"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/e/e1/Tw3_journal_priscilla.png/revision/latest/scale-to-width-down/540?cb=20160503060433",
+      "a": "Priscilla"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/c/c1/HoS_shani_cutout.png/revision/latest/scale-to-width-down/185?cb=20180802225948",
+      "a": "Shani"
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/7/75/Tw3_journal_avallachunlocked.png/revision/latest/scale-to-width-down/540?cb=20160507171053",
+      "a": "Avallac'h",
+      "accept": [
+        "Avallach"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (The Witcher) ?",
+      "visual": "https://static.wikia.nocookie.net/witcher/images/4/49/Tw3_journal_eredin.png/revision/latest/scale-to-width-down/540?cb=20160508060422",
+      "a": "Eredin",
+      "accept": [
+        "Le Roi de la Chasse Sauvage"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/d/d0/JonSnow8x06.PNG/revision/latest?cb=20190714094440",
+      "a": "Jon Snow",
+      "accept": [
+        "Jon"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/4/4f/Daenerys_Season_8.jpg/revision/latest/scale-to-width-down/361?cb=20190415212013",
+      "a": "Daenerys",
+      "accept": [
+        "Daenerys Targaryen",
+        "Khaleesi"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/9/95/HandoftheKingTyrionLannister.PNG/revision/latest/scale-to-width-down/396?cb=20190520175204",
+      "a": "Tyrion",
+      "accept": [
+        "Tyrion Lannister"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/b/b0/CERSEIBATTLEOFKINGSLANDING.PNG/revision/latest/scale-to-width-down/406?cb=20190906021534",
+      "a": "Cersei",
+      "accept": [
+        "Cersei Lannister"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/5/51/JaimeLannisterSeason8.PNG/revision/latest?cb=20190207112813",
+      "a": "Jaime",
+      "accept": [
+        "Jaime Lannister"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/b/be/AryaShipIronThrone.PNG/revision/latest?cb=20190520174300",
+      "a": "Arya",
+      "accept": [
+        "Arya Stark"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/6/63/QueenSansa.PNG/revision/latest?cb=20210215100224",
+      "a": "Sansa",
+      "accept": [
+        "Sansa Stark"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/8/81/KingBran.PNG/revision/latest/scale-to-width-down/404?cb=20190520173855",
+      "a": "Bran",
+      "accept": [
+        "Bran Stark",
+        "Brandon Stark"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/3/34/Eddard_Stark.jpg/revision/latest/scale-to-width-down/428?cb=20190701140812",
+      "a": "Ned Stark",
+      "accept": [
+        "Ned",
+        "Eddard Stark",
+        "Eddard"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/d/d8/CatelynS3Promo.jpg/revision/latest/scale-to-width-down/363?cb=20190427043743",
+      "a": "Catelyn",
+      "accept": [
+        "Catelyn Stark"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/5/50/S3E9_Robb_Stark_main.jpg/revision/latest/scale-to-width-down/392?cb=20160718071203",
+      "a": "Robb",
+      "accept": [
+        "Robb Stark"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/7/78/TheonS8E1.PNG/revision/latest/scale-to-width-down/377?cb=20190415192721",
+      "a": "Theon",
+      "accept": [
+        "Theon Greyjoy"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/2/25/Joffrey_Season_4_Episode_2_TLATR.jpg/revision/latest/scale-to-width-down/361?cb=20210722092942",
+      "a": "Joffrey",
+      "accept": [
+        "Joffrey Baratheon"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/7/71/Tywin_Lannister_4x08.jpg/revision/latest/scale-to-width-down/418?cb=20170830015346",
+      "a": "Tywin",
+      "accept": [
+        "Tywin Lannister"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/2/2f/StannisNew.png/revision/latest/scale-to-width-down/465?cb=20210313165449",
+      "a": "Stannis",
+      "accept": [
+        "Stannis Baratheon"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/0/07/Melisandre_%28The_Queen%27s_Justice%29.png/revision/latest/scale-to-width-down/383?cb=20170830235514",
+      "a": "Mélisandre",
+      "accept": [
+        "Melisandre",
+        "La femme rouge"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/9/9d/DAVOSINFOBOXBELLS.PNG/revision/latest?cb=20190513052340",
+      "a": "Davos",
+      "accept": [
+        "Davos Seaworth"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/a/a9/S8_Brienne_Profil.jpg/revision/latest?cb=20190423165941",
+      "a": "Brienne",
+      "accept": [
+        "Brienne de Torth",
+        "Brienne de Tarth"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/2/26/Winterfell_ep_Jorah_s8.jpg/revision/latest?cb=20210722093523",
+      "a": "Jorah",
+      "accept": [
+        "Jorah Mormont"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/f/ff/Varys8x05Dragonstone.PNG/revision/latest?cb=20190513041715",
+      "a": "Varys",
+      "accept": [
+        "L'Araignee"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/9/9f/Profile-Littlefinger.png/revision/latest/scale-to-width-down/402?cb=20170826005231",
+      "a": "Littlefinger",
+      "accept": [
+        "Petyr Baelish",
+        "Baelish"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/b/b5/SandorConfrontsGregor.PNG/revision/latest?cb=20210722093812",
+      "a": "Le Limier",
+      "accept": [
+        "Sandor Clegane",
+        "The Hound",
+        "Sandor"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/8/81/GregorGregorLightenedProfile.png/revision/latest/scale-to-width-down/539?cb=20190724144505",
+      "a": "La Montagne",
+      "accept": [
+        "Gregor Clegane",
+        "The Mountain",
+        "Gregor"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/8/8f/Maester_Sam.png/revision/latest?cb=20190609215621",
+      "a": "Sam",
+      "accept": [
+        "Samwell",
+        "Samwell Tarly"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/2/28/Ygritte-promotionals4pic.jpg/revision/latest/scale-to-width-down/401?cb=20170107042949",
+      "a": "Ygritte",
+      "accept": [
+        "Ygrid"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/d/d2/Ramsay_S06E09_RESZIED_FOR_INFOBOX.jpg/revision/latest/scale-to-width-down/452?cb=20160622071734",
+      "a": "Ramsay",
+      "accept": [
+        "Ramsay Bolton",
+        "Ramsay Snow"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/9/97/Tormund_Profile.PNG/revision/latest/scale-to-width-down/384?cb=20170818044433",
+      "a": "Tormund"
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/4/44/Oberyn-Martell-house-martell_s3.jpg/revision/latest/scale-to-width-down/345?cb=20190427200207",
+      "a": "Oberyn",
+      "accept": [
+        "Oberyn Martell",
+        "La Vipere Rouge"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/d/de/Missandei8X04.PNG/revision/latest/scale-to-width-down/396?cb=20190722224410",
+      "a": "Missandei"
+    },
+    {
+      "q": "Qui est ce personnage (Game of Thrones) ?",
+      "visual": "https://static.wikia.nocookie.net/gameofthrones/images/1/1f/Night_King_BTW.jpg/revision/latest?cb=20210722093007",
+      "a": "Le Roi de la Nuit",
+      "accept": [
+        "Roi de la Nuit",
+        "Night King"
+      ]
+    },
+    {
+      "q": "Quel empire du Sud, à l'aigle noir, envahit les Royaumes du Nord dans The Witcher ?",
+      "a": "Nilfgaard"
+    },
+    {
+      "q": "Quelle école de sorceleurs, à la médaille de chat, s'oppose à celle du Loup ?",
+      "a": "école du Chat",
+      "accept": [
+        "le Chat",
+        "ecole du Chat",
+        "Chat"
+      ]
+    },
+    {
+      "q": "Quelle maison de Game of Thrones règne sur Dorne ?",
+      "a": "Martell",
+      "accept": [
+        "maison Martell",
+        "les Martell"
+      ]
+    },
+    {
+      "q": "Quel chevalier Lannister, meurtrier du Roi Fou, est surnommé le « Régicide » ?",
+      "a": "Jaime Lannister",
+      "accept": [
+        "Jaime",
+        "le Regicide",
+        "Jaime Lannister"
+      ]
+    },
+    {
+      "q": "Sur quelle île rocheuse règne la maison Greyjoy des îles de Fer ?",
+      "a": "Pyke"
+    },
+    {
+      "q": "Comment s'appelle la reine Lannister, mère du roi Joffrey ?",
+      "a": "Cersei",
+      "accept": [
+        "Cersei Lannister"
+      ]
+    },
+    {
+      "q": "Quel guerrier brûlé au visage, garde des Lannister, est surnommé « le Limier » ?",
+      "a": "le Limier",
+      "accept": [
+        "Limier",
+        "Sandor Clegane",
+        "the Hound",
+        "Sandor"
+      ]
+    }
+  ]
+}

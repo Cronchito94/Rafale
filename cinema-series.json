@@ -1,0 +1,706 @@
+{
+  "id": "cinema-series",
+  "name": "Cinéma & Séries",
+  "emoji": "🎬",
+  "questions": [
+    {
+      "q": "Qui a réalisé Titanic et Avatar ?",
+      "a": "James Cameron",
+      "accept": [
+        "Cameron"
+      ]
+    },
+    {
+      "q": "Quel acteur incarne Harry Potter au cinéma ?",
+      "a": "Daniel Radcliffe",
+      "accept": [
+        "Radcliffe"
+      ]
+    },
+    {
+      "q": "Quel professeur de chimie devient trafiquant dans Breaking Bad ?",
+      "a": "Walter White",
+      "accept": [
+        "Walter",
+        "Heisenberg"
+      ]
+    },
+    {
+      "q": "Comment appelle-t-on le cerveau des braquages dans La Casa de Papel ?",
+      "a": "Le Professeur",
+      "accept": [
+        "Professeur",
+        "El Profesor"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le café où se retrouvent les héros de Friends ?",
+      "a": "Central Perk"
+    },
+    {
+      "q": "Dans quelle ville vivent les Simpson ?",
+      "a": "Springfield"
+    },
+    {
+      "q": "Quelle famille mafieuse est au cœur du film Le Parrain ?",
+      "a": "Corleone",
+      "accept": [
+        "Les Corleone"
+      ]
+    },
+    {
+      "q": "Dans Matrix, quelle couleur de pilule permet de découvrir la vérité ?",
+      "a": "Rouge",
+      "accept": [
+        "La rouge",
+        "Pilule rouge"
+      ]
+    },
+    {
+      "q": "Qui a réalisé Jurassic Park et E.T. ?",
+      "a": "Steven Spielberg",
+      "accept": [
+        "Spielberg"
+      ]
+    },
+    {
+      "q": "Quel trône est au centre de Game of Thrones ?",
+      "a": "Le Trône de Fer",
+      "accept": [
+        "Trone de fer",
+        "Iron Throne"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se déroule Stranger Things ?",
+      "a": "Hawkins"
+    },
+    {
+      "q": "Quel est le premier long-métrage de Pixar, sorti en 1995 ?",
+      "a": "Toy Story"
+    },
+    {
+      "q": "Comment s'appelle le père de Simba dans Le Roi Lion ?",
+      "a": "Mufasa"
+    },
+    {
+      "q": "Quel est le matricule de James Bond ?",
+      "a": "007",
+      "accept": [
+        "Double zero sept"
+      ]
+    },
+    {
+      "q": "Comment s'appelle l'héroïne de Hunger Games ?",
+      "a": "Katniss",
+      "accept": [
+        "Katniss Everdeen"
+      ]
+    },
+    {
+      "q": "Dans quelle ville opère Batman ?",
+      "a": "Gotham",
+      "accept": [
+        "Gotham City"
+      ]
+    },
+    {
+      "q": "Quelle est l'identité civile de Spider-Man ?",
+      "a": "Peter Parker",
+      "accept": [
+        "Parker"
+      ]
+    },
+    {
+      "q": "Quelle est l'identité civile d'Iron Man ?",
+      "a": "Tony Stark",
+      "accept": [
+        "Stark"
+      ]
+    },
+    {
+      "q": "De quel pays vient la série Squid Game ?",
+      "a": "Corée du Sud",
+      "accept": [
+        "Coree",
+        "Coree du sud"
+      ]
+    },
+    {
+      "q": "Qui a réalisé Inception et Interstellar ?",
+      "a": "Christopher Nolan",
+      "accept": [
+        "Nolan"
+      ]
+    },
+    {
+      "q": "Quel acteur français joue Driss dans Intouchables ?",
+      "a": "Omar Sy",
+      "accept": [
+        "Omar"
+      ]
+    },
+    {
+      "q": "Qui a réalisé Léon et Le Cinquième Élément ?",
+      "a": "Luc Besson",
+      "accept": [
+        "Besson"
+      ]
+    },
+    {
+      "q": "Quel animal est le meilleur ami de Shrek ?",
+      "a": "L'âne",
+      "accept": [
+        "Ane",
+        "Un ane",
+        "L'ane"
+      ]
+    },
+    {
+      "q": "Qui a réalisé Pulp Fiction et Kill Bill ?",
+      "a": "Quentin Tarantino",
+      "accept": [
+        "Tarantino"
+      ]
+    },
+    {
+      "q": "Quel acteur incarne le Joker dans le film de 2019 ?",
+      "a": "Joaquin Phoenix",
+      "accept": [
+        "Phoenix"
+      ]
+    },
+    {
+      "q": "Quelle série met en scène Eleven et le monde à l'envers ?",
+      "a": "Stranger Things"
+    },
+    {
+      "q": "Quel sorcier gris guide la Communauté de l'Anneau ?",
+      "a": "Gandalf"
+    },
+    {
+      "q": "Quelle saga automobile met en scène Dominic Toretto ?",
+      "a": "Fast and Furious",
+      "accept": [
+        "Fast & Furious",
+        "Fast Furious"
+      ]
+    },
+    {
+      "q": "Dans quelle série un prof de chimie fabrique-t-il de la méthamphétamine ?",
+      "a": "Breaking Bad"
+    },
+    {
+      "q": "Quel personnage vert et grincheux vole Noël dans un film culte ?",
+      "a": "Le Grinch",
+      "accept": [
+        "Grinch"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9d/Iron_Man_Infobox.jpg/revision/latest/scale-to-width-down/387?cb=20240802142023",
+      "a": "Iron Man",
+      "accept": [
+        "Tony Stark"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/27/Thanos_Infobox.png/revision/latest/scale-to-width-down/443?cb=20250119155740",
+      "a": "Thanos"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/b/b5/Loki_Infobox.png/revision/latest/scale-to-width-down/449?cb=20250203204518",
+      "a": "Loki"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/2b/Thor_Infobox.jpg/revision/latest/scale-to-width-down/391?cb=20231021012616",
+      "a": "Thor"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/9d/Captain_America_Infobox.jpg/revision/latest/scale-to-width-down/421?cb=20250117164205",
+      "a": "Captain America",
+      "accept": [
+        "Steve Rogers"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/4/41/Spider-Man_Infobox.jpg/revision/latest/scale-to-width-down/381?cb=20260601191724",
+      "a": "Spider-Man",
+      "accept": [
+        "Peter Parker",
+        "Spiderman"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/5/57/Groot_Infobox.png/revision/latest/scale-to-width-down/430?cb=20260126002142",
+      "a": "Groot"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/c/ce/Harry_Potter_DHF1.jpg/revision/latest?cb=20140603201724",
+      "a": "Harry Potter",
+      "accept": [
+        "Harry"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/3/34/Hermione_Granger.jpg/revision/latest/scale-to-width-down/450?cb=20251206062840",
+      "a": "Hermione",
+      "accept": [
+        "Hermione Granger"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/a/a3/Severus_Snape.jpg/revision/latest/scale-to-width-down/402?cb=20150307193047",
+      "a": "Rogue",
+      "accept": [
+        "Severus Rogue",
+        "Snape",
+        "Severus Snape"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/7/75/Albus_Dumbledore_%28HBPF_promo%29.jpg/revision/latest/scale-to-width-down/450?cb=20150822232849",
+      "a": "Dumbledore",
+      "accept": [
+        "Albus Dumbledore"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/9/97/Voldemort_Headshot_DHF1.png/revision/latest/scale-to-width-down/450?cb=20161203031453",
+      "a": "Voldemort",
+      "accept": [
+        "Lord Voldemort",
+        "Tom Jedusor"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/f/fe/Rubeus_Hagrid.png/revision/latest/scale-to-width-down/450?cb=20221014184333",
+      "a": "Hagrid",
+      "accept": [
+        "Rubeus Hagrid"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/8/82/Dobby.jpg/revision/latest/scale-to-width-down/536?cb=20230712061949",
+      "a": "Dobby"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/6/6f/Anakin_Skywalker_RotS.png/revision/latest/scale-to-width-down/480?cb=20130621175844",
+      "a": "Dark Vador",
+      "accept": [
+        "Darth Vader",
+        "Vador",
+        "Anakin"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/d/d6/Yoda_SWSB.png/revision/latest/scale-to-width-down/500?cb=20150206140125",
+      "a": "Yoda",
+      "accept": [
+        "Maitre Yoda"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/2/25/Chewbacca-SWBC5cvr.png/revision/latest/scale-to-width-down/450?cb=20260426033709",
+      "a": "Chewbacca",
+      "accept": [
+        "Chewie"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/9/95/R2-D2-TROSOCE.png/revision/latest/scale-to-width-down/396?cb=20240104043013",
+      "a": "R2-D2",
+      "accept": [
+        "R2D2"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/e/e2/TFAHanSolo.png/revision/latest/scale-to-width-down/450?cb=20160208055002",
+      "a": "Han Solo"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/0/06/Grogu-BoBFBox.png/revision/latest?cb=20251105060853",
+      "a": "Grogu",
+      "accept": [
+        "Bebe Yoda",
+        "Baby Yoda"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/lotr/images/4/47/Gandalf_by_Damiani.png/revision/latest/scale-to-width-down/396?cb=20230617183640",
+      "a": "Gandalf"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/lotr/images/7/7d/Gollum%2C_R_V.jpg/revision/latest?cb=20230621011547",
+      "a": "Gollum",
+      "accept": [
+        "Smeagol"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/lotr/images/b/be/Legolas%2C_Giancola.jpg/revision/latest/scale-to-width-down/336?cb=20231003014314",
+      "a": "Legolas"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/lotr/images/3/32/Frodo_%28FotR%29.png/revision/latest/scale-to-width-down/600?cb=20221006065757",
+      "a": "Frodon",
+      "accept": [
+        "Frodo",
+        "Frodon Sacquet"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/disney/images/9/95/Profile_-_Elsa.jpeg/revision/latest/scale-to-width-down/544?cb=20241222112925",
+      "a": "Elsa",
+      "accept": [
+        "La Reine des Neiges"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/pixar/images/5/56/Buzz_Profile.jpg/revision/latest/scale-to-width-down/480?cb=20260706180029",
+      "a": "Buzz l'Éclair",
+      "accept": [
+        "Buzz",
+        "Buzz Lightyear"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/pixar/images/4/4c/WALL-E_poster.jpg/revision/latest/scale-to-width-down/403?cb=20250314181649",
+      "a": "WALL-E",
+      "accept": [
+        "Wall-E",
+        "Walle"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/shrek/images/9/9b/GoodShrekImage.png/revision/latest/scale-to-width-down/394?cb=20201220080410",
+      "a": "Shrek"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/despicableme/images/e/e3/Gru_DM4.webp/revision/latest/scale-to-width-down/275?cb=20251106201441",
+      "a": "Gru",
+      "accept": [
+        "Felonious Gru"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/kungfupanda/images/7/73/KFP3-promo-po4.jpg/revision/latest/scale-to-width-down/448?cb=20150726165358",
+      "a": "Po",
+      "accept": [
+        "Kung Fu Panda"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/simpsons/images/6/67/S34E19_Write_Off_This_Episode_-_Homer.png/revision/latest/scale-to-width-down/600?cb=20260201075614",
+      "a": "Homer Simpson",
+      "accept": [
+        "Homer"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/simpsons/images/0/0a/Profile_-_Bart_Simpson.png/revision/latest/scale-to-width-down/480?cb=20250301184943",
+      "a": "Bart Simpson",
+      "accept": [
+        "Bart"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/breakingbad/images/e/e7/BB-S5B-Walt-590.jpg/revision/latest/scale-to-width-down/450?cb=20250728222301",
+      "a": "Walter White",
+      "accept": [
+        "Walter",
+        "Heisenberg"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/breakingbad/images/c/ca/Jesse_Season_5B.jpg/revision/latest/scale-to-width-down/450?cb=20220611094739",
+      "a": "Jesse Pinkman",
+      "accept": [
+        "Jesse"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/breakingbad/images/8/8e/BCS_S6_Portrait_Jimmy.jpg/revision/latest/scale-to-width-down/480?cb=20220802210840",
+      "a": "Saul Goodman",
+      "accept": [
+        "Saul"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/strangerthings8338/images/e/e2/Eleven_-_Sorcerer.png/revision/latest/scale-to-width-down/444?cb=20260313155200",
+      "a": "Eleven",
+      "accept": [
+        "Onze",
+        "El"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/strangerthings8338/images/4/4d/Vecna_S5.jpeg/revision/latest/scale-to-width-down/527?cb=20251229052347",
+      "a": "Vecna"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/lacasadepapel/images/9/90/1d33916e47113ec14a3df7899be832dc.jpg/revision/latest/scale-to-width-down/337?cb=20200507051020&path-prefix=es",
+      "a": "Le Professeur",
+      "accept": [
+        "Professeur",
+        "El Profesor",
+        "Sergio"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/walkingdead/images/5/58/Season_one_rick_grimes_towl_%282%29.png/revision/latest/scale-to-width-down/471?cb=20240421154052",
+      "a": "Rick Grimes",
+      "accept": [
+        "Rick"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/walkingdead/images/a/a5/Season_three_daryl_dixon_dd.png/revision/latest/scale-to-width-down/489?cb=20251012022930",
+      "a": "Daryl Dixon",
+      "accept": [
+        "Daryl"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/walkingdead/images/5/5e/Season_three_negan_smith.png/revision/latest/scale-to-width-down/470?cb=20260604214701",
+      "a": "Negan"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/vikingstv/images/8/86/Ragnar_Mid-Season_Promo.jpeg/revision/latest?cb=20161219020239",
+      "a": "Ragnar",
+      "accept": [
+        "Ragnar Lothbrok"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/peaky-blinders/images/2/2a/Thomas_The_Immortal_Man_.jpg/revision/latest/scale-to-width-down/600?cb=20260321092109",
+      "a": "Thomas Shelby",
+      "accept": [
+        "Tommy Shelby",
+        "Tommy"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/prisonbreak/images/f/fd/Michael_Scofield_Season_4.JPG/revision/latest/scale-to-width-down/450?cb=20080907020253",
+      "a": "Michael Scofield",
+      "accept": [
+        "Scofield"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/dexter/images/0/06/Season_7_Photo_Promo.jpg/revision/latest/scale-to-width-down/450?cb=20240714125943",
+      "a": "Dexter",
+      "accept": [
+        "Dexter Morgan"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/pirates/images/e/ea/DMTNT_Jack_Sparrow_cropped.png/revision/latest/scale-to-width-down/480?cb=20251003064720",
+      "a": "Jack Sparrow",
+      "accept": [
+        "Capitaine Jack Sparrow"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/pirates/images/8/88/Jones_with_music_box.png/revision/latest/scale-to-width-down/518?cb=20111104042429",
+      "a": "Davy Jones"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/matrix/images/3/32/Neo.jpg/revision/latest/scale-to-width-down/400?cb=20250617223852",
+      "a": "Neo"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/bttf/images/d/d2/MartyMcFly1955.png/revision/latest/scale-to-width-down/480?cb=20260411162245",
+      "a": "Marty McFly",
+      "accept": [
+        "Marty"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/bttf/images/9/96/Doc_Emmett_Brown.jpg/revision/latest/scale-to-width-down/480?cb=20220716093206",
+      "a": "Doc",
+      "accept": [
+        "Doc Brown",
+        "Emmett Brown"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/thehungergames/images/d/da/KatnissD13Portrait.jpg/revision/latest/scale-to-width-down/338?cb=20190306042858",
+      "a": "Katniss",
+      "accept": [
+        "Katniss Everdeen"
+      ]
+    },
+    {
+      "q": "Quel réalisateur a créé les films « Le Voyage de Chihiro » et « Princesse Mononoké » ?",
+      "a": "Miyazaki",
+      "accept": [
+        "Hayao Miyazaki"
+      ]
+    },
+    {
+      "q": "Quelle série télé se déroule dans le cabinet d'avocats et l'univers de la mafia du New Jersey autour de Tony Soprano ?",
+      "a": "Les Soprano",
+      "accept": [
+        "The Sopranos",
+        "Soprano",
+        "Les Sopranos"
+      ]
+    },
+    {
+      "q": "Quel film de 1994 raconte l'évasion d'Andy Dufresne de la prison de Shawshank ?",
+      "a": "Les Évadés",
+      "accept": [
+        "The Shawshank Redemption",
+        "Les Evades"
+      ]
+    },
+    {
+      "q": "Quel acteur incarne Forrest Gump à l'écran ?",
+      "a": "Tom Hanks",
+      "accept": [
+        "Hanks"
+      ]
+    },
+    {
+      "q": "Quelle série médiévale-fantastique met en scène la lutte pour le Trône de Fer ?",
+      "a": "Game of Thrones",
+      "accept": [
+        "GoT",
+        "Le Trône de Fer"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/2/29/Hulk_Infobox.jpg/revision/latest/scale-to-width-down/422?cb=20231020212314",
+      "a": "Hulk",
+      "accept": [
+        "Bruce Banner"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/b/b2/Doctor_Strange_MoM_Profile.jpeg/revision/latest/scale-to-width-down/471?cb=20231021153337",
+      "a": "Docteur Strange",
+      "accept": [
+        "Doctor Strange",
+        "Strange"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/9/93/Black_Panther_Infobox.jpg/revision/latest/scale-to-width-down/408?cb=20240802145610",
+      "a": "Black Panther",
+      "accept": [
+        "T'Challa",
+        "Tchalla"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/6/6c/Star-Lord_Infobox.jpg/revision/latest/scale-to-width-down/460?cb=20241126002144",
+      "a": "Star-Lord",
+      "accept": [
+        "Peter Quill",
+        "Star Lord"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/3/3d/LukeSkywalker.png/revision/latest/scale-to-width-down/450?cb=20241221010122",
+      "a": "Luke Skywalker",
+      "accept": [
+        "Luke"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/4/4e/ObiWanHS-SWE.jpg/revision/latest/scale-to-width-down/450?cb=20111115052816",
+      "a": "Obi-Wan Kenobi",
+      "accept": [
+        "Obi-Wan",
+        "Obi Wan",
+        "Kenobi"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/starwars/images/b/bc/KyloRenVFcover-TROS.png/revision/latest/scale-to-width-down/450?cb=20250126000852",
+      "a": "Kylo Ren",
+      "accept": [
+        "Ben Solo",
+        "Kylo"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/4/44/Ronald_Weasley_DHF1.jpg/revision/latest?cb=20101104210200",
+      "a": "Ron Weasley",
+      "accept": [
+        "Ron"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/harrypotter/images/7/7e/Draco_Malfoy_TDH.png/revision/latest/scale-to-width-down/450?cb=20180116013508",
+      "a": "Drago Malefoy",
+      "accept": [
+        "Draco Malfoy",
+        "Malefoy",
+        "Drago",
+        "Malfoy"
+      ]
+    }
+  ]
+}

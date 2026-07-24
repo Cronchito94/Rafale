@@ -1,0 +1,550 @@
+{
+  "id": "manga-anime",
+  "name": "Manga & Animé",
+  "emoji": "🍥",
+  "questions": [
+    {
+      "q": "Dans quel village vit Naruto ?",
+      "a": "Konoha",
+      "accept": [
+        "Le village de Konoha",
+        "Village cache des feuilles"
+      ]
+    },
+    {
+      "q": "Que veut devenir Luffy dans One Piece ?",
+      "a": "Le Roi des pirates",
+      "accept": [
+        "Roi des pirates",
+        "Seigneur des pirates"
+      ]
+    },
+    {
+      "q": "Quelle est l'attaque emblématique de Goku, chargée entre les mains ?",
+      "a": "Kamehameha",
+      "accept": [
+        "Kame hame ha"
+      ]
+    },
+    {
+      "q": "Combien de Dragon Balls faut-il réunir pour invoquer le dragon ?",
+      "a": "7",
+      "accept": [
+        "Sept"
+      ]
+    },
+    {
+      "q": "Dans L'Attaque des Titans, de quelles créatures les murs protègent-ils l'humanité ?",
+      "a": "Les Titans",
+      "accept": [
+        "Titans",
+        "Des titans"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le lycéen qui trouve le Death Note ?",
+      "a": "Light Yagami",
+      "accept": [
+        "Light",
+        "Kira"
+      ]
+    },
+    {
+      "q": "Quel shinigami accro aux pommes accompagne Light dans Death Note ?",
+      "a": "Ryuk"
+    },
+    {
+      "q": "En combien de coups Saitama bat-il ses ennemis dans One Punch Man ?",
+      "a": "1",
+      "accept": [
+        "Un",
+        "Un seul",
+        "Un coup"
+      ]
+    },
+    {
+      "q": "Quel gros esprit de la forêt est la mascotte du studio Ghibli ?",
+      "a": "Totoro"
+    },
+    {
+      "q": "Quel réalisateur légendaire a cofondé le studio Ghibli ?",
+      "a": "Hayao Miyazaki",
+      "accept": [
+        "Miyazaki"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le héros de Demon Slayer, qui veut sauver sa sœur ?",
+      "a": "Tanjiro",
+      "accept": [
+        "Tanjiro Kamado"
+      ]
+    },
+    {
+      "q": "Quel est le surnom du héros de My Hero Academia, Izuku Midoriya ?",
+      "a": "Deku"
+    },
+    {
+      "q": "Quelle discipline pratiquent les frères Elric dans Fullmetal Alchemist ?",
+      "a": "L'alchimie",
+      "accept": [
+        "Alchimie"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le héros du dessin animé Pokémon (VF) ?",
+      "a": "Sacha",
+      "accept": [
+        "Ash",
+        "Sacha Ketchum"
+      ]
+    },
+    {
+      "q": "Quel sport pratiquent Olive et Tom ?",
+      "a": "Le football",
+      "accept": [
+        "Football",
+        "Foot"
+      ]
+    },
+    {
+      "q": "Sous quel nom la série Saint Seiya est-elle connue en France ?",
+      "a": "Les Chevaliers du Zodiaque",
+      "accept": [
+        "Chevaliers du Zodiaque"
+      ]
+    },
+    {
+      "q": "De quelle race extraterrestre de guerriers Goku fait-il partie ?",
+      "a": "Saiyan",
+      "accept": [
+        "Sayen",
+        "Saiyen",
+        "Saiyajin"
+      ]
+    },
+    {
+      "q": "Qui est le rival et meilleur ami de Naruto ?",
+      "a": "Sasuke",
+      "accept": [
+        "Sasuke Uchiwa",
+        "Sasuke Uchiha"
+      ]
+    },
+    {
+      "q": "Quel fruit du démon Luffy a-t-il mangé ?",
+      "a": "Le fruit du Gum Gum",
+      "accept": [
+        "Gum Gum",
+        "Gomu Gomu",
+        "Fruit du caoutchouc",
+        "Fruit du caoutchoutier"
+      ]
+    },
+    {
+      "q": "Quel rôle Ichigo endosse-t-il dans Bleach ?",
+      "a": "Shinigami",
+      "accept": [
+        "Dieu de la mort"
+      ]
+    },
+    {
+      "q": "Quel métier Gon veut-il exercer, comme son père, dans Hunter x Hunter ?",
+      "a": "Hunter",
+      "accept": [
+        "Chasseur"
+      ]
+    },
+    {
+      "q": "Quel détective lycéen se retrouve coincé dans un corps d'enfant ?",
+      "a": "Conan",
+      "accept": [
+        "Detective Conan",
+        "Shinichi",
+        "Shinichi Kudo"
+      ]
+    },
+    {
+      "q": "Quel chat-robot bleu vient du futur pour aider Nobita ?",
+      "a": "Doraemon"
+    },
+    {
+      "q": "Quel professeur aux yeux bandés est le plus puissant exorciste de Jujutsu Kaisen ?",
+      "a": "Gojo",
+      "accept": [
+        "Satoru Gojo",
+        "Gojo Satoru"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la petite fille télépathe de Spy x Family ?",
+      "a": "Anya",
+      "accept": [
+        "Anya Forger"
+      ]
+    },
+    {
+      "q": "Quel guerrier à l'épée géante est le héros de Berserk ?",
+      "a": "Guts",
+      "accept": [
+        "Gatsu"
+      ]
+    },
+    {
+      "q": "Quel chasseur de primes de l'espace est le héros de Cowboy Bebop ?",
+      "a": "Spike",
+      "accept": [
+        "Spike Spiegel"
+      ]
+    },
+    {
+      "q": "Dans quelle ville futuriste se déroule le film Akira ?",
+      "a": "Neo-Tokyo",
+      "accept": [
+        "Neo Tokyo",
+        "Tokyo"
+      ]
+    },
+    {
+      "q": "Quel est le prénom français de l'héroïne de Sailor Moon ?",
+      "a": "Bunny",
+      "accept": [
+        "Usagi"
+      ]
+    },
+    {
+      "q": "Quelle est la technique fétiche de Naruto, qui le duplique en nombre ?",
+      "a": "Le multiclonage",
+      "accept": [
+        "Multiclonage",
+        "Kage Bunshin",
+        "Clonage"
+      ]
+    },
+    {
+      "q": "Quel ancien voyou devenu prof est le héros de GTO ?",
+      "a": "Onizuka",
+      "accept": [
+        "Eikichi Onizuka"
+      ]
+    },
+    {
+      "q": "Dans Demon Slayer, en quoi la sœur de Tanjiro a-t-elle été transformée ?",
+      "a": "En démon",
+      "accept": [
+        "Demon",
+        "Un demon"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/naruto/images/d/d6/Naruto_Part_I.png/revision/latest/scale-to-width-down/600?cb=20251228135525",
+      "a": "Naruto",
+      "accept": [
+        "Naruto Uzumaki"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/naruto/images/2/27/Kakashi_Hatake.png/revision/latest/scale-to-width-down/600?cb=20251019002845",
+      "a": "Kakashi",
+      "accept": [
+        "Kakashi Hatake"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/naruto/images/e/e9/Itachi_Child_OL.png/revision/latest?cb=20210415223303",
+      "a": "Itachi",
+      "accept": [
+        "Itachi Uchiwa",
+        "Itachi Uchiha"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/onepiece/images/6/6d/Monkey_D._Luffy_Anime_Post_Timeskip_Infobox.png/revision/latest/scale-to-width-down/287?cb=20260611004637",
+      "a": "Luffy",
+      "accept": [
+        "Monkey D Luffy"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/onepiece/images/5/52/Roronoa_Zoro_Anime_Post_Timeskip_Infobox.png/revision/latest/scale-to-width-down/225?cb=20241029161719",
+      "a": "Zoro",
+      "accept": [
+        "Roronoa Zoro"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/onepiece/images/6/66/Shanks_Anime_Infobox.png/revision/latest/scale-to-width-down/418?cb=20240829145447",
+      "a": "Shanks",
+      "accept": [
+        "Le Roux"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/dragonball/images/b/ba/Goku_anime_profile.png/revision/latest/scale-to-width-down/303?cb=20250723190513",
+      "a": "Goku",
+      "accept": [
+        "Son Goku",
+        "Sangoku"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/dragonball/images/9/94/Vegeta_anime_profile.png/revision/latest/scale-to-width-down/370?cb=20250723190507",
+      "a": "Vegeta"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/dragonball/images/e/ee/DBS_Broly_Frieza_Render.png/revision/latest/scale-to-width-down/501?cb=20221019232854",
+      "a": "Freezer",
+      "accept": [
+        "Frieza"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/shingekinokyojin/images/6/69/Eren_Yeager_character_image.png/revision/latest?cb=20200910221354",
+      "a": "Eren",
+      "accept": [
+        "Eren Yeager",
+        "Eren Jaeger"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/shingekinokyojin/images/9/94/Levi_Ackerman_character_image.png/revision/latest?cb=20210410135001",
+      "a": "Livaï",
+      "accept": [
+        "Livai",
+        "Levi",
+        "Levi Ackerman"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/shingekinokyojin/images/f/f7/Mikasa_Ackerman_character_image.png/revision/latest?cb=20210410131531",
+      "a": "Mikasa",
+      "accept": [
+        "Mikasa Ackerman"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/jujutsu-kaisen/images/e/ef/Satoru_Gojo_%28Anime_2%29.png/revision/latest/scale-to-width-down/183?cb=20250726003655",
+      "a": "Gojo",
+      "accept": [
+        "Satoru Gojo",
+        "Gojo Satoru"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/bokunoheroacademia/images/c/cd/Toshinori_Yagi_Golden_Age_Hero_Costume_%28Anime%29.png/revision/latest/scale-to-width-down/368?cb=20250602032423",
+      "a": "All Might",
+      "accept": [
+        "Allmight"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/onepunchman/images/f/ff/Saitama_Manga_Profile.png/revision/latest/scale-to-width-down/511?cb=20220825051134",
+      "a": "Saitama",
+      "accept": [
+        "One Punch Man"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/hunterxhunter/images/b/bd/HxH2011_EP147_Killua_Portrait.png/revision/latest/scale-to-width-down/600?cb=20230904181904",
+      "a": "Killua",
+      "accept": [
+        "Kirua",
+        "Killua Zoldyck"
+      ]
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/kimetsu-no-yaiba/images/0/05/Tanjiro_anime_right_face.png/revision/latest/scale-to-width-down/343?cb=20241228000706",
+      "a": "Demon Slayer",
+      "accept": [
+        "Kimetsu no Yaiba"
+      ]
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/deathnote/images/7/76/299276L.jpg/revision/latest/scale-to-width-down/272?cb=20160609084420",
+      "a": "Death Note"
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/bleach/images/4/41/NBFHIchigo_profile.png/revision/latest/scale-to-width-down/453?cb=20260410211133&path-prefix=en",
+      "a": "Bleach"
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/fma/images/b/b4/EdwardManga.png/revision/latest/scale-to-width-down/473?cb=20250220063707",
+      "a": "Fullmetal Alchemist",
+      "accept": [
+        "FMA",
+        "Full Metal Alchemist"
+      ]
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/spy-x-family9171/images/f/ff/Anya_Forger_Anime.png/revision/latest?cb=20230112004645",
+      "a": "Spy x Family",
+      "accept": [
+        "SpyxFamily",
+        "Spy Family"
+      ]
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/sailormoon/images/5/54/Sailor_Moon_Usagi_Tsukino_-_Manga.png/revision/latest/scale-to-width-down/594?cb=20210217013156",
+      "a": "Sailor Moon"
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/pokemon/images/7/76/Ash_anime_The_Beginning.png/revision/latest?cb=20110507193331",
+      "a": "Pokémon",
+      "accept": [
+        "Pokemon"
+      ]
+    },
+    {
+      "q": "De quel animé vient ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/bokunoheroacademia/images/2/2b/Izuku_Midoriya_Costume_Databook.png/revision/latest/scale-to-width-down/382?cb=20250409215213",
+      "a": "My Hero Academia",
+      "accept": [
+        "MHA"
+      ]
+    },
+    {
+      "q": "Comment s'appelle l'organisation criminelle aux manteaux à nuages rouges dans Naruto ?",
+      "a": "Akatsuki"
+    },
+    {
+      "q": "Comment s'appelle l'équipage de Luffy dans One Piece ?",
+      "a": "l'équipage du Chapeau de paille",
+      "accept": [
+        "Chapeau de paille",
+        "les Chapeaux de paille",
+        "equipage du chapeau de paille"
+      ]
+    },
+    {
+      "q": "Quelle première transformation aux cheveux dorés Goku atteint-il face à Freezer ?",
+      "a": "Super Saiyan",
+      "accept": [
+        "Super Saiyen",
+        "Super Guerrier",
+        "SSJ"
+      ]
+    },
+    {
+      "q": "Quel mangaka est le créateur de One Piece ?",
+      "a": "Oda",
+      "accept": [
+        "Eiichiro Oda",
+        "Eiichirō Oda"
+      ]
+    },
+    {
+      "q": "Comment appelle-t-on les super-pouvoirs des personnages dans My Hero Academia ?",
+      "a": "Alter",
+      "accept": [
+        "Quirk",
+        "les Alters"
+      ]
+    },
+    {
+      "q": "Quel démon-renard à neuf queues est scellé à l'intérieur de Naruto ?",
+      "a": "Kyubi",
+      "accept": [
+        "Kurama",
+        "Kyuubi",
+        "Kyubbi",
+        "le renard à neuf queues"
+      ]
+    },
+    {
+      "q": "Quel pirate, surnommé le « Roi des Pirates », est exécuté au tout début de One Piece ?",
+      "a": "Gol D. Roger",
+      "accept": [
+        "Roger",
+        "Gol D Roger",
+        "Gold Roger"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/onepiece/images/b/b6/Sanji_Anime_Post_Timeskip_Infobox.png/revision/latest/scale-to-width-down/200?cb=20240122012744",
+      "a": "Sanji",
+      "accept": [
+        "Vinsmoke Sanji"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/onepiece/images/6/68/Nami_Anime_Post_Timeskip_Infobox.png/revision/latest/scale-to-width-down/358?cb=20260315214841",
+      "a": "Nami"
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/naruto/images/2/21/Sasuke_Part_1.png/revision/latest/scale-to-width-down/600?cb=20170716092103",
+      "a": "Sasuke",
+      "accept": [
+        "Sasuke Uchiwa",
+        "Sasuke Uchiha"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/naruto/images/0/06/Kid_Madara.png/revision/latest/scale-to-width-down/471?cb=20230320174531",
+      "a": "Madara",
+      "accept": [
+        "Madara Uchiwa",
+        "Madara Uchiha"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/dragonball/images/b/b7/Super_Hero_-_Piccolo_artwork_3.png/revision/latest/scale-to-width-down/412?cb=20250923210449",
+      "a": "Piccolo",
+      "accept": [
+        "Petit Coeur"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/kimetsu-no-yaiba/images/0/0e/Nezuko_anime_right_face.png/revision/latest/scale-to-width-down/358?cb=20241228000758",
+      "a": "Nezuko",
+      "accept": [
+        "Nezuko Kamado"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/jujutsu-kaisen/images/3/35/Yuji_Itadori_%28Anime_4%29.png/revision/latest/scale-to-width-down/219?cb=20251230155050",
+      "a": "Yuji",
+      "accept": [
+        "Itadori",
+        "Yuji Itadori"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage ?",
+      "visual": "https://static.wikia.nocookie.net/hunterxhunter/images/3/3e/HxH2011_EP147_Gon_Portrait.png/revision/latest/scale-to-width-down/600?cb=20230904181801",
+      "a": "Gon",
+      "accept": [
+        "Gon Freecss"
+      ]
+    }
+  ]
+}
