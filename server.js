@@ -787,10 +787,19 @@ io.on('connection', (socket) => {
     const t = parseInt(settings.target, 10);
     if (Number.isFinite(t) && t >= 10 && t <= 100000) s.target = t;
     if (typeof settings.hints === 'boolean') s.hints = settings.hints;
-    if (['quiz', 'sondage'].includes(settings.game)) {
+    if (['quiz', 'sondage'].includes(settings.game) && settings.game !== s.game) {
       s.game = settings.game;
-      // le Grand Sondage se joue toujours à 2 équipes
-      if (s.game === 'sondage') { s.teams.on = true; s.teams.count = 2; for (const p of room.players.values()) if (p.team > 1) p.team = null; fillTeams(room); }
+      if (s.game === 'sondage') {
+        // le Grand Sondage se joue toujours à 2 équipes : on retient le réglage du quiz
+        s.quizTeams = { on: s.teams.on, count: s.teams.count };
+        s.teams.on = true; s.teams.count = 2;
+        for (const p of room.players.values()) if (p.team > 1) p.team = null;
+        fillTeams(room);
+      } else if (s.quizTeams) {
+        // retour au quiz : on remet le réglage d'avant (« Chacun pour soi » par défaut)
+        s.teams.on = s.quizTeams.on; s.teams.count = s.quizTeams.count;
+        s.quizTeams = null;
+      }
     }
     if ([3, 5, 7].includes(+settings.sdRounds)) s.sdRounds = +settings.sdRounds;
     const tm = isSondage(room) ? null : settings.teams; // en sondage, équipes verrouillées (2)
