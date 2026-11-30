@@ -26,6 +26,7 @@
     --line: #3b3170;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { height: 100%; }
   body {
     font-family: 'Outfit', sans-serif;
@@ -95,6 +96,7 @@
   .opt label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
   .target-row { display: flex; gap: 6px; }
   .target-row input { min-width: 0; }
+  .opt:has(.target-row) { min-width: 190px; } /* sinon le score (ex. 100) est tronqué sur téléphone */
   .reveal-ranking { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; max-height: 34vh; overflow-y: auto; width: min(90%, 360px); }
   .reveal-ranking .rr { display: flex; justify-content: space-between; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: .9rem; font-weight: 600; }
   .reveal-ranking .rr .pts { color: var(--gold); font-family: 'Bungee', cursive; }
@@ -125,6 +127,24 @@
   .pause-icon { font-size: 3rem; line-height: 1; }
   .pause-title { font-family: 'Bungee', cursive; font-size: clamp(1.4rem, 5vw, 2rem); color: var(--gold); }
   .pause-sub { color: var(--muted); max-width: 320px; }
+  /* équipes */
+  .team-rule-help { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+  .teams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+  .team-col { border: 2px solid var(--tc); border-radius: 14px; padding: 10px; background: var(--bg2); display: flex; flex-direction: column; gap: 6px; }
+  .team-col.mine { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
+  .team-col h4 { font-size: 1rem; color: var(--tc); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .team-col .mem { font-weight: 600; font-size: .9rem; }
+  .team-col .mem.away { opacity: .45; }
+  .team-col .join { padding: 6px 10px; font-size: .8rem; background: var(--tc); color: #fff; margin-top: auto; }
+  .team-col .empty { color: var(--muted); font-size: .85rem; font-style: italic; }
+  .team-block { border-left: 4px solid var(--tc); border-radius: 12px; background: var(--bg2); padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .team-block .th { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--tc); gap: 8px; }
+  .team-block .th .pts { font-family: 'Bungee', cursive; color: var(--gold); }
+  .team-block .tm { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); gap: 8px; }
+  .team-block .tm.me { color: var(--ink); font-weight: 700; }
+  .team-block .tm.found { color: var(--mint); }
+  .team-block .tm.away { opacity: .45; }
+  .chat-msg.team b::before { content: "🔒 "; }
   .net-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: none; justify-content: center; padding: 8px 12px;
     background: var(--buzzer); color: #fff; font-weight: 800; font-size: .9rem; }
   .net-banner.show { display: flex; }
@@ -275,9 +295,28 @@
     <div class="room-code-label">Code du salon — clique pour copier</div>
     <div class="room-code" id="roomCode" title="Copier">····</div>
   </div>
-  <div class="panel">
+  <div class="panel" id="playersPanel">
     <h3>Joueurs</h3>
     <div class="players-grid" id="lobbyPlayers"></div>
+  </div>
+  <div class="panel" id="modePanel">
+    <h3>Mode de jeu</h3>
+    <div class="seg" id="segMode"><button data-v="0" class="on">👤 Chacun pour soi</button><button data-v="1">👥 En équipes</button></div>
+    <div id="teamOpts" hidden>
+      <div class="opts-row" style="margin-top:12px">
+        <div class="opt">
+          <label>Nombre d'équipes</label>
+          <div class="seg" id="segTeamCount"><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button></div>
+        </div>
+        <div class="opt">
+          <label>Points d'équipe</label>
+          <div class="seg" id="segTeamRule"><button data-v="equipe" class="on" title="Seul le plus rapide de l'équipe marque, l'équipe est classée contre les autres équipes">⚡ Le plus rapide</button><button data-v="somme" title="Chacun marque comme en solo, l'équipe additionne">➕ Somme</button></div>
+        </div>
+      </div>
+      <p class="team-rule-help" id="teamRuleHelp"></p>
+      <div class="teams-grid" id="teamsGrid"></div>
+      <button class="ghost" id="shuffleBtn" style="margin-top:10px">🔀 Mélanger les équipes</button>
+    </div>
   </div>
   <div class="panel" id="settingsPanel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -355,7 +394,7 @@
           <input type="text" id="chatInput" maxlength="120" placeholder="Message…" autocomplete="off">
           <button id="chatSend" class="small">➤</button>
         </div>
-        <p class="chat-note">Pendant une question, seuls ceux qui ont trouvé voient les messages.</p>
+        <p class="chat-note" id="chatNote">Pendant une question, seuls ceux qui ont trouvé voient les messages.</p>
       </div>
     </div>
     <aside class="side-panel">
@@ -540,7 +579,7 @@ $('targetInput').addEventListener('change', () => { if (state.isHost) sendTarget
 
 function syncSeg(segId, value) {
   $(segId).querySelectorAll('button').forEach(b => {
-    const v = segId === 'segHints' ? (b.dataset.v === '1') : Number(b.dataset.v);
+    const v = segId === 'segHints' ? (b.dataset.v === '1') : segId === 'segTeamRule' ? b.dataset.v : Number(b.dataset.v);
     b.classList.toggle('on', v === value);
     b.disabled = !state.isHost;
   });
@@ -549,6 +588,7 @@ function syncSeg(segId, value) {
 /* ---------- LOBBY ---------- */
 socket.on('lobby', (data) => {
   state.isHost = data.hostId === socket.id;
+  state.hostId = data.hostId;
   refreshPauseBtn();
   state.settings = data.settings;
   $('roomCode').textContent = data.code;
@@ -562,6 +602,10 @@ socket.on('lobby', (data) => {
     wrap.appendChild(c);
   }
   renderThemes();
+  renderTeamsLobby(data.players);
+  $('chatNote').textContent = teamsOn()
+    ? 'Pendant une question, seuls tes coéquipiers voient tes messages 🔒'
+    : 'Pendant une question, seuls ceux qui ont trouvé voient les messages.';
   syncSeg('segDuration', data.settings.duration);
   syncSeg('segHints', data.settings.hints);
   $('targetInput').value = data.settings.target;
@@ -699,10 +743,67 @@ function startGauge() {
       const maxPts = sc.n === 2 ? 5 : 10; // duo (2e) : 5→1 | solo : 10→1
       pts = Math.max(1, Math.round(maxPts * frac));
     }
-    $('gaugeValue').textContent = pts + ' pt' + (pts > 1 ? 's' : '');
+    $('gaugeValue').textContent = state.myTeamDone ? 'équipe ✓' : pts + ' pt' + (pts > 1 ? 's' : '');
     if (remaining <= 0) clearInterval(state.gaugeTimer);
   }, 150);
 }
+
+/* ---------- ÉQUIPES ---------- */
+const TEAMS = [
+  { name: 'Rennes', emoji: '🦌', color: '#e5323e' },
+  { name: 'Lutins', emoji: '🧝', color: '#1f9d6b' },
+  { name: 'Flocons', emoji: '❄️', color: '#2f8fd8' },
+  { name: 'Étoiles', emoji: '⭐', color: '#d49a00' },
+];
+const teamsOn = () => !!(state.settings && state.settings.teams && state.settings.teams.on);
+const teamLabel = (i) => `${TEAMS[i].emoji} ${TEAMS[i].name}`;
+
+// regroupe les joueurs par équipe, équipes triées par score
+function groupTeams(players) {
+  const count = state.settings.teams.count;
+  const teams = Array.from({ length: count }, (_, i) => ({ i, score: 0, members: [] }));
+  for (const p of players) if (p.team != null && teams[p.team]) { teams[p.team].members.push(p); teams[p.team].score += p.score; }
+  return teams.sort((a, b) => b.score - a.score);
+}
+
+function renderTeamsLobby(players) {
+  const on = teamsOn();
+  $('teamOpts').hidden = !on;
+  $('playersPanel').hidden = on; // en équipes, les colonnes listent déjà tout le monde
+  syncSeg('segMode', on ? 1 : 0);
+  if (!on) return;
+  const t = state.settings.teams;
+  syncSeg('segTeamCount', t.count);
+  syncSeg('segTeamRule', t.rule);
+  $('teamRuleHelp').textContent = t.rule === 'equipe'
+    ? '⚡ Seul le plus rapide de chaque équipe marque : 1re équipe à trouver = 10 pts, dernière = 1 pt. Équitable même si les équipes n\'ont pas la même taille.'
+    : '➕ Chacun marque comme en solo et l\'équipe additionne. Les équipes nombreuses sont avantagées.';
+  $('shuffleBtn').hidden = !state.isHost;
+  const grid = $('teamsGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < t.count; i++) {
+    const members = players.filter((p) => p.team === i);
+    const mine = members.some((p) => p.id === socket.id);
+    const col = document.createElement('div');
+    col.className = 'team-col' + (mine ? ' mine' : '');
+    col.style.setProperty('--tc', TEAMS[i].color);
+    col.innerHTML = `<h4><span>${teamLabel(i)}</span><span>${members.length}</span></h4>` +
+      (members.length ? members.map((p) => `<div class="mem${p.away ? ' away' : ''}">${p.id === state.hostId ? '👑 ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</div>`).join('') : '<div class="empty">Personne pour l\'instant</div>') +
+      (mine ? '' : `<button class="join" data-t="${i}">Rejoindre</button>`);
+    grid.appendChild(col);
+  }
+  grid.querySelectorAll('.join').forEach((b) => { b.onclick = () => socket.emit('chooseTeam', +b.dataset.t); });
+}
+$('shuffleBtn').onclick = () => socket.emit('shuffleTeams');
+$('segMode').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => { if (state.isHost) socket.emit('updateSettings', { teams: { on: b.dataset.v === '1' } }); };
+});
+$('segTeamCount').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => { if (state.isHost) socket.emit('updateSettings', { teams: { count: +b.dataset.v } }); };
+});
+$('segTeamRule').querySelectorAll('button').forEach((b) => {
+  b.onclick = () => { if (state.isHost) socket.emit('updateSettings', { teams: { rule: b.dataset.v } }); };
+});
 
 /* ---------- PAUSE ---------- */
 $('pauseBtn').onclick = () => socket.emit('togglePause');
@@ -750,6 +851,23 @@ function renderScores(players) {
   state.players = players;
   const side = $('scoreSide');
   side.innerHTML = '';
+  if (teamsOn()) {
+    const me = players.find((p) => p.id === socket.id);
+    // « le plus rapide » : si un coéquipier a trouvé, je ne peux plus marquer
+    state.myTeamDone = state.settings.teams.rule === 'equipe' && !!me && players.some((p) => p.team === me.team && p.found);
+    groupTeams(players).forEach((t, i) => {
+      const d = document.createElement('div');
+      d.className = 'team-block';
+      d.style.setProperty('--tc', TEAMS[t.i].color);
+      const medal = ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
+      d.innerHTML = `<div class="th"><span>${medal} ${teamLabel(t.i)}</span><span class="pts">${t.score}</span></div>` +
+        t.members.map((p) => `<div class="tm${p.id === socket.id ? ' me' : ''}${p.found ? ' found' : ''}${p.away ? ' away' : ''}"><span>${p.found ? '✅ ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</span><span>${p.score}</span></div>`).join('');
+      side.appendChild(d);
+    });
+    renderSidePlayers();
+    return;
+  }
+  state.myTeamDone = false;
   players.forEach((p, i) => {
     const c = document.createElement('div');
     c.className = 'score-item' + (p.found ? ' found' : '') + (p.id === socket.id ? ' me' : '') + (p.away ? ' away' : '');
@@ -794,7 +912,7 @@ socket.on('found', (f) => {
     const inp = $('answerInput');
     inp.classList.add('locked');
     inp.disabled = true;
-    inp.value = `+${f.pts} pt${f.pts>1?'s':''} !`;
+    inp.value = f.pts > 0 ? `+${f.pts} pt${f.pts>1?'s':''} !` : '✓ Trouvé ! (ton équipe avait déjà marqué)';
   }
   renderScores(f.players);
 });
@@ -841,7 +959,7 @@ $('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendC
 
 socket.on('chat', (m) => {
   const d = document.createElement('div');
-  d.className = 'chat-msg';
+  d.className = 'chat-msg' + (m.team ? ' team' : '');
   d.innerHTML = `<b>${esc(m.name)}</b> ${esc(m.text)}`;
   const list = $('chatList');
   list.appendChild(d);
@@ -866,7 +984,14 @@ socket.on('reveal', (r) => {
   else { rv.removeAttribute('src'); rv.style.display = 'none'; }
   const rk = $('revealRanking');
   rk.innerHTML = '';
-  r.players.forEach((p, i) => {
+  if (teamsOn()) {
+    groupTeams(r.players).forEach((t, i) => {
+      const d = document.createElement('div');
+      d.className = 'rr';
+      d.innerHTML = `<span style="color:${TEAMS[t.i].color}">${i + 1}. ${teamLabel(t.i)}</span><span class="pts">${t.score} pts</span>`;
+      rk.appendChild(d);
+    });
+  } else r.players.forEach((p, i) => {
     const d = document.createElement('div');
     d.className = 'rr';
     // Point 5 : temps à 3 décimales pour ceux qui ont trouvé
@@ -885,7 +1010,17 @@ socket.on('gameOver', ({ players }) => {
   const list = $('podiumList');
   list.innerHTML = '';
   const medals = ['🥇', '🥈', '🥉'];
-  players.forEach((p, i) => {
+  if (teamsOn()) {
+    groupTeams(players).forEach((t, i) => {
+      const row = document.createElement('div');
+      row.className = 'podium-row';
+      row.style.borderColor = TEAMS[t.i].color;
+      row.innerHTML = `<span><span class="rank">${medals[i] || (i + 1) + '.'}</span>${teamLabel(t.i)}` +
+        `<span style="display:block;font-size:.8rem;font-weight:400;color:var(--muted);margin-left:2.2em">${t.members.map((p) => esc(p.name) + ' ' + p.score).join(' · ')}</span></span>` +
+        `<span class="score">${t.score}</span>`;
+      list.appendChild(row);
+    });
+  } else players.forEach((p, i) => {
     const row = document.createElement('div');
     row.className = 'podium-row';
     row.innerHTML = `<span><span class="rank">${medals[i] || (i + 1) + '.'}</span>${esc(p.name)}</span><span class="score">${p.score}</span>`;

@@ -124,7 +124,17 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   temps restant et décale `roundStart` / `roundEndsAt` / `countdownEndsAt`. Réponses
   refusées pendant la pause. Ne jamais créer de minuteur de jeu avec un `setTimeout`
   direct, sinon la pause ne le figera pas.
-- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `updateSettings` (hôte),
+- **Mode équipe** : `settings.teams = { on, count (2-4), rule }`, réglé par l'hôte dans
+  le salon. Chaque joueur porte `team` (index) ; il choisit son équipe (`chooseTeam`),
+  l'hôte peut mélanger (`shuffleTeams`), et `fillTeams` place les sans-équipe (activation,
+  lancement, arrivée en cours de partie). Règles : `equipe` = seul le 1er de chaque
+  équipe marque, barème par rang appliqué aux équipes (`computePoints` → `pointsFor`),
+  la question s'arrête quand toutes les équipes ont trouvé (`everyoneFound`) ; `somme`
+  = barème solo, l'équipe additionne. Score d'équipe = somme des scores des membres
+  (calculé côté client dans `groupTeams`) ; victoire quand une équipe atteint la cible.
+  Pendant une question, le chat devient un chat d'équipe. Noms/couleurs : `TEAMS` dans
+  index.html (Rennes, Lutins, Flocons, Étoiles).
+- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `shuffleTeams`, `updateSettings` (hôte),
   `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
 - Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
@@ -148,6 +158,8 @@ Protégée par `ADMIN_PASSWORD` (env, défaut `rafale`). `POST /api/login` puis 
 - **≥ 3 joueurs** : 1er = 10 pts, dernier = 1 pt (dégressif linéaire par rang).
 - **2 joueurs** : 1er = 10 pts, 2e = 1–5 pts selon rapidité.
 - **Solo** : 1–10 pts selon rapidité.
+- **Équipes, règle « le plus rapide »** : même barème, mais entre équipes (n = nombre
+  d'équipes présentes) ; les coéquipiers suivants marquent 0.
 
 ## Conventions
 

@@ -116,7 +116,7 @@ room = { code, hostId, state: lobby|countdown|question|reveal|over,
 // qu'ils reviennent : voir RECONNEXION plus bas.
 function publicPlayers(room) {
   return [...room.players.entries()]
-    .map(([id, p]) => ({ id, name: p.name, score: p.score, found: p.found, time: p.found ? p.lastTime : null, away: !p.connected }))
+    .map(([id, p]) => ({ id, name: p.name, score: p.score, found: p.found, time: p.found ? p.lastTime : null, away: !p.connected, team: p.team ?? null }))
     .sort((a, b) => b.score - a.score);
 }
 
@@ -306,9 +306,21 @@ function activeCount(room) {
    - 3 joueurs et + : 1er = 10 pts … dernier = 1 pt (dégressif linéaire par rang)
    - 2 joueurs      : 1er = 10 pts, 2e = 1 à 5 pts selon sa rapidité
    - solo           : 1 à 10 pts selon la rapidité */
-function computePoints(room) {
-  const n = Math.max(1, activeCount(room));
+function computePoints(room, player) {
+  // Mode équipe « une fois par équipe » : seul le 1er de chaque équipe marque, et le
+  // barème par rang s'applique aux ÉQUIPES (1re équipe = 10 pts … dernière = 1 pt).
+  if (teamRule(room) === 'equipe') {
+    if (teamFound(room, player.team)) return 0; // un coéquipier a déjà marqué
+    return pointsFor(room, activeTeams(room).length, foundTeams(room).length);
+  }
+  const n = activeCount(room);
   const rank = [...room.players.values()].filter((p) => p.found).length; // déjà trouvés avant ce joueur
+  return pointsFor(room, n, rank);
+}
+
+// n = concurrents en lice (joueurs ou équipes), rank = combien ont déjà trouvé
+function pointsFor(room, n, rank) {
+  n = Math.max(1, n);
   const remaining = Math.max(0, room.roundEndsAt - Date.now());
   const frac = remaining / (room.settings.duration * 1000);
   if (n === 1) return Math.max(1, Math.round(10 * frac));
@@ -316,8 +328,63 @@ function computePoints(room) {
   return Math.max(1, Math.round(10 - (9 * rank) / (n - 1)));
 }
 
+/* ---------- ÉQUIPES ----------
+   settings.teams = { on, count (2 à 4), rule: 'equipe' | 'somme' }
+   - 'equipe' : une fois par équipe et par question (seul le plus rapide de l'équipe marque)
+   - 'somme'  : chacun marque comme en solo, l'équipe additionne
+   Chaque joueur porte player.team (index 0..count-1). Le score d'une équipe est
+   toujours la somme des scores de ses membres (en 'equipe', les suivants marquent 0). */
+const TEAM_MAX = 4;
+const teamsOn = (room) => !!(room.settings.teams && room.settings.teams.on);
+const teamRule = (room) => (teamsOn(room) ? room.settings.teams.rule : null);
+
+function activeTeams(room) {
+  const set = new Set();
+  for (const p of room.players.values()) if (p.connected && p.team != null) set.add(p.team);
+  return [...set];
+}
+function teamFound(room, team) {
+  return [...room.players.values()].some((p) => p.team === team && p.found);
+}
+function foundTeams(room) {
+  return activeTeams(room).filter((t) => teamFound(room, t));
+}
+function teamScores(room) {
+  const scores = Array.from({ length: room.settings.teams.count }, () => 0);
+  for (const p of room.players.values()) if (p.team != null && p.team < scores.length) scores[p.team] += p.score;
+  return scores;
+}
+// place les joueurs sans équipe dans l'équipe la moins nombreuse
+function fillTeams(room) {
+  if (!teamsOn(room)) return;
+  const count = room.settings.teams.count;
+  for (const p of room.players.values()) {
+    if (p.team != null && p.team < count) continue;
+    const sizes = Array.from({ length: count }, (_, i) => [...room.players.values()].filter((q) => q.team === i).length);
+    p.team = sizes.indexOf(Math.min(...sizes));
+  }
+}
+function shuffleTeams(room) {
+  const ps = shuffle([...room.players.values()]);
+  ps.forEach((p, i) => { p.team = i % room.settings.teams.count; });
+}
+// la question peut s'arrêter : tous les joueurs (ou toutes les équipes) présents ont trouvé
+function everyoneFound(room) {
+  const active = [...room.players.values()].filter((p) => p.connected);
+  if (!active.length) return false;
+  if (teamRule(room) === 'equipe') return activeTeams(room).every((t) => teamFound(room, t));
+  return active.every((p) => p.found);
+}
+
 /* Valeur "en jeu" pour l'affichage (null = calculée en direct côté client) */
 function nextPoints(room) {
+  if (teamRule(room) === 'equipe') {
+    const n = Math.max(1, activeTeams(room).length), rank = foundTeams(room).length;
+    if (n === 1) return null;
+    if (n === 2) return rank === 0 ? 10 : null;
+    if (rank >= n) return 0;
+    return Math.max(1, Math.round(10 - (9 * rank) / (n - 1)));
+  }
   const n = Math.max(1, activeCount(room));
   const rank = [...room.players.values()].filter((p) => p.found).length;
   if (n === 1) return null;
@@ -341,7 +408,9 @@ function endRound(room) {
   };
   io.to(room.code).emit('reveal', room.lastReveal);
 
-  const winner = players.find((p) => p.score >= room.settings.target);
+  const winner = teamsOn(room)
+    ? teamScores(room).some((sc) => sc >= room.settings.target)
+    : players.find((p) => p.score >= room.settings.target);
   setTimer(room, 'next', () => {
     if (winner) {
       room.state = 'over';
@@ -366,7 +435,8 @@ io.on('connection', (socket) => {
       state: 'lobby',
       players: new Map(),
       // thème Noël coché par défaut s'il existe (soirée de Noël), sinon le premier thème
-      settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true },
+      settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true,
+        teams: { on: false, count: 2, rule: 'equipe' } },
       deck: [],
       current: null,
       roundEndsAt: 0,
@@ -414,8 +484,9 @@ io.on('connection', (socket) => {
       if (pid === room.ownerPid || !host || !host.connected) room.hostId = socket.id;
     } else {
       // nouveau joueur (ou 2e onglet du même navigateur : on ne vole pas la place)
-      player = { pid: prev ? null : pid, name: cleanName, score: 0, found: false, connected: true };
+      player = { pid: prev ? null : pid, name: cleanName, score: 0, found: false, connected: true, team: null };
       room.players.set(socket.id, player);
+      if (room.state !== 'lobby') fillTeams(room); // arrivée en cours de partie : on lui donne une équipe
     }
     syncLobby(room);
     sendCurrentState(socket, room, player);
@@ -462,6 +533,31 @@ io.on('connection', (socket) => {
     const t = parseInt(settings.target, 10);
     if (Number.isFinite(t) && t >= 10 && t <= 100000) s.target = t;
     if (typeof settings.hints === 'boolean') s.hints = settings.hints;
+    const tm = settings.teams;
+    if (tm && typeof tm === 'object') {
+      if (typeof tm.on === 'boolean') s.teams.on = tm.on;
+      if (+tm.count >= 2 && +tm.count <= TEAM_MAX) s.teams.count = +tm.count;
+      if (['equipe', 'somme'].includes(tm.rule)) s.teams.rule = tm.rule;
+      // moins d'équipes : ceux d'une équipe supprimée redeviennent « sans équipe »
+      for (const p of room.players.values()) if (p.team != null && p.team >= s.teams.count) p.team = null;
+      if (s.teams.on && tm.on === true) fillTeams(room); // on active : tout le monde est placé
+    }
+    syncLobby(room);
+  });
+
+  // chaque joueur choisit son équipe dans le salon
+  socket.on('chooseTeam', (team) => {
+    const room = rooms.get(socket.data.room);
+    const player = room && room.players.get(socket.id);
+    if (!player || room.state !== 'lobby' || !teamsOn(room)) return;
+    const t = parseInt(team, 10);
+    if (t >= 0 && t < room.settings.teams.count) { player.team = t; syncLobby(room); }
+  });
+
+  socket.on('shuffleTeams', () => {
+    const room = rooms.get(socket.data.room);
+    if (!room || socket.id !== room.hostId || room.state !== 'lobby' || !teamsOn(room)) return;
+    shuffleTeams(room);
     syncLobby(room);
   });
 
@@ -471,6 +567,7 @@ io.on('connection', (socket) => {
     if (room.state !== 'lobby' && room.state !== 'over') return;
     if (!room.settings.themes.length) return;
     for (const p of room.players.values()) p.score = 0;
+    fillTeams(room);
     buildDeck(room);
     io.to(room.code).emit('gameStart');
     clearTimers(room);
@@ -496,7 +593,7 @@ io.on('connection', (socket) => {
     const elapsed = (Date.now() - room.roundStart) / 1000; // secondes, ex. 4.271
 
     if (isCorrect(cleaned, [room.current.a, ...(room.current.accept || [])])) {
-      const pts = computePoints(room);
+      const pts = computePoints(room, player);
       const wasFirst = !room.firstFound;
       room.firstFound = true;
       player.found = true;
@@ -513,8 +610,7 @@ io.on('connection', (socket) => {
       // tableau des réponses du round : version filtrée par joueur (le texte d'une
       // bonne réponse EST la solution → jamais en clair pour qui n'a pas trouvé)
       broadcastGuesses(room);
-      const active = [...room.players.values()].filter((p) => p.connected);
-      if (active.every((p) => p.found)) endRound(room);
+      if (everyoneFound(room)) endRound(room);
     } else {
       socket.emit('wrong');
       room.guesses.push({ id: socket.id, name: player.name, text: cleaned, correct: false, time: elapsed });
@@ -546,7 +642,13 @@ io.on('connection', (socket) => {
     const msg = String(text || '').trim().slice(0, 120);
     if (!msg) return;
     const payload = { name: player.name, text: msg };
-    if (room.state === 'question') {
+    if (room.state === 'question' && teamsOn(room)) {
+      // mode équipe : pendant une question, le chat devient un chat d'équipe
+      payload.team = true;
+      for (const [id, p] of room.players.entries()) {
+        if (p.team === player.team) io.to(id).emit('chat', payload);
+      }
+    } else if (room.state === 'question') {
       // pendant une question : visible seulement par ceux qui ont déjà trouvé (+ soi-même)
       for (const [id, p] of room.players.entries()) {
         if (p.found || id === socket.id) io.to(id).emit('chat', payload);
@@ -596,7 +698,7 @@ io.on('connection', (socket) => {
     if (!room.players.size) return deleteRoom(room);
     if (connected.length && id === room.hostId) room.hostId = connected[0][0]; // transfert d'hôte
     // tous les joueurs encore là ont trouvé → on n'attend pas l'absent
-    if (room.state === 'question' && connected.length && connected.every(([, p]) => p.found)) endRound(room);
+    if (room.state === 'question' && everyoneFound(room)) endRound(room);
     syncLobby(room);
   });
 });
