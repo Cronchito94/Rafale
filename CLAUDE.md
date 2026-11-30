@@ -113,6 +113,14 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
 - Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `round`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
 
+## Skin visuel (Noël / classique)
+
+`public/index.html` a deux habillages : `noel` (défaut : couleurs sapin/rouge, guirlande,
+neige) et `classique` (l'ancien look violet). Bouton en bas à droite (masqué pendant les
+questions), choix mémorisé par navigateur (`localStorage`, clé `rafale_skin`). Pour
+revenir au classique par défaut après les fêtes : `SKIN_DEFAUT = 'classique'` dans le
+`<script>` du `<head>`. Le CSS du skin est sous `html[data-skin="noel"]`.
+
 ## API admin (`/api/*`)
 
 Protégée par `ADMIN_PASSWORD` (env, défaut `rafale`). `POST /api/login` puis header
