@@ -133,6 +133,11 @@
   .team-col { border: 2px solid var(--tc); border-radius: 14px; padding: 10px; background: var(--bg2); display: flex; flex-direction: column; gap: 6px; }
   .team-col.mine { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
   .team-col h4 { font-size: 1rem; color: var(--tc); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .team-col h4 > span:first-child { flex: 1; overflow-wrap: anywhere; }
+  .team-col .team-count { color: var(--muted); font-size: .85rem; }
+  .team-col .team-edit { background: transparent; padding: 2px 6px; font-size: .85rem; border-radius: 8px; }
+  .team-col .team-edit:hover { background: var(--panel); }
+  .team-name-input { flex: 1; padding: 6px 8px !important; font-size: .95rem !important; border-color: var(--tc) !important; }
   .team-col .mem { font-weight: 600; font-size: .9rem; }
   .team-col .mem.away { opacity: .45; }
   .team-col .join { padding: 6px 10px; font-size: .8rem; background: var(--tc); color: #fff; margin-top: auto; }
@@ -756,7 +761,20 @@ const TEAMS = [
   { name: 'Étoiles', emoji: '⭐', color: '#d49a00' },
 ];
 const teamsOn = () => !!(state.settings && state.settings.teams && state.settings.teams.on);
-const teamLabel = (i) => `${TEAMS[i].emoji} ${TEAMS[i].name}`;
+// nom choisi dans le salon (sinon nom par défaut), toujours échappé : il vient des joueurs
+const teamName = (i) => ((state.settings && state.settings.teams && state.settings.teams.names) || [])[i] || TEAMS[i].name;
+const teamLabel = (i) => `${TEAMS[i].emoji} ${esc(teamName(i))}`;
+
+// renommage d'une équipe : brouillon gardé à part pour survivre aux rafraîchissements du salon
+state.teamEdit = null; // { i, value }
+function startTeamEdit(i) { state.teamEdit = { i, value: teamName(i) }; renderTeamsLobby(state.lobbyPlayers); }
+function submitTeamEdit() {
+  const e = state.teamEdit;
+  if (!e) return;
+  state.teamEdit = null;
+  socket.emit('renameTeam', { team: e.i, name: e.value });
+  renderTeamsLobby(state.lobbyPlayers);
+}
 
 // regroupe les joueurs par équipe, équipes triées par score
 function groupTeams(players) {
@@ -767,6 +785,7 @@ function groupTeams(players) {
 }
 
 function renderTeamsLobby(players) {
+  state.lobbyPlayers = players;
   const on = teamsOn();
   $('teamOpts').hidden = !on;
   $('playersPanel').hidden = on; // en équipes, les colonnes listent déjà tout le monde
@@ -787,12 +806,35 @@ function renderTeamsLobby(players) {
     const col = document.createElement('div');
     col.className = 'team-col' + (mine ? ' mine' : '');
     col.style.setProperty('--tc', TEAMS[i].color);
-    col.innerHTML = `<h4><span>${teamLabel(i)}</span><span>${members.length}</span></h4>` +
+    const canEdit = mine || state.isHost;
+    const editing = state.teamEdit && state.teamEdit.i === i;
+    const head = editing
+      ? `<input type="text" class="team-name-input" maxlength="20" aria-label="Nom de l'équipe">`
+      : `<span>${teamLabel(i)}</span>${canEdit ? `<button class="team-edit" data-t="${i}" title="Renommer l'équipe">✏️</button>` : ''}`;
+    col.innerHTML = `<h4>${head}<span class="team-count">${members.length}</span></h4>` +
       (members.length ? members.map((p) => `<div class="mem${p.away ? ' away' : ''}">${p.id === state.hostId ? '👑 ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</div>`).join('') : '<div class="empty">Personne pour l\'instant</div>') +
       (mine ? '' : `<button class="join" data-t="${i}">Rejoindre</button>`);
     grid.appendChild(col);
   }
   grid.querySelectorAll('.join').forEach((b) => { b.onclick = () => socket.emit('chooseTeam', +b.dataset.t); });
+  grid.querySelectorAll('.team-edit').forEach((b) => { b.onclick = () => startTeamEdit(+b.dataset.t); });
+  const inp = grid.querySelector('.team-name-input');
+  if (inp) {
+    inp.value = state.teamEdit.value;
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+    inp.oninput = () => { state.teamEdit.value = inp.value; };
+    inp.onkeydown = (e) => {
+      if (e.key === 'Enter') submitTeamEdit();
+      if (e.key === 'Escape') { state.teamEdit = null; renderTeamsLobby(state.lobbyPlayers); }
+    };
+    // clic ailleurs = on valide ; mais un rafraîchissement du salon recrée le champ
+    // (le nouveau a alors le focus) : dans ce cas on continue la saisie
+    inp.onblur = () => setTimeout(() => {
+      const a = document.activeElement;
+      if (state.teamEdit && !(a && a.classList.contains('team-name-input'))) submitTeamEdit();
+    }, 0);
+  }
 }
 $('shuffleBtn').onclick = () => socket.emit('shuffleTeams');
 $('segMode').querySelectorAll('button').forEach((b) => {

@@ -335,6 +335,7 @@ function pointsFor(room, n, rank) {
    Chaque joueur porte player.team (index 0..count-1). Le score d'une équipe est
    toujours la somme des scores de ses membres (en 'equipe', les suivants marquent 0). */
 const TEAM_MAX = 4;
+const TEAM_NAMES = ['Rennes', 'Lutins', 'Flocons', 'Étoiles']; // noms par défaut, renommables dans le salon
 const teamsOn = (room) => !!(room.settings.teams && room.settings.teams.on);
 const teamRule = (room) => (teamsOn(room) ? room.settings.teams.rule : null);
 
@@ -436,7 +437,7 @@ io.on('connection', (socket) => {
       players: new Map(),
       // thème Noël coché par défaut s'il existe (soirée de Noël), sinon le premier thème
       settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true,
-        teams: { on: false, count: 2, rule: 'equipe' } },
+        teams: { on: false, count: 2, rule: 'equipe', names: [...TEAM_NAMES] } },
       deck: [],
       current: null,
       roundEndsAt: 0,
@@ -552,6 +553,19 @@ io.on('connection', (socket) => {
     if (!player || room.state !== 'lobby' || !teamsOn(room)) return;
     const t = parseInt(team, 10);
     if (t >= 0 && t < room.settings.teams.count) { player.team = t; syncLobby(room); }
+  });
+
+  // renommer une équipe : l'hôte, ou un membre de cette équipe (dans le salon)
+  socket.on('renameTeam', ({ team, name } = {}) => {
+    const room = rooms.get(socket.data.room);
+    const player = room && room.players.get(socket.id);
+    if (!player || room.state !== 'lobby' || !teamsOn(room)) return;
+    const t = parseInt(team, 10);
+    if (!(t >= 0 && t < TEAM_MAX)) return;
+    if (socket.id !== room.hostId && player.team !== t) return;
+    const clean = String(name || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    room.settings.teams.names[t] = clean || TEAM_NAMES[t];
+    syncLobby(room);
   });
 
   socket.on('shuffleTeams', () => {

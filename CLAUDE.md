@@ -132,9 +132,12 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   la question s'arrête quand toutes les équipes ont trouvé (`everyoneFound`) ; `somme`
   = barème solo, l'équipe additionne. Score d'équipe = somme des scores des membres
   (calculé côté client dans `groupTeams`) ; victoire quand une équipe atteint la cible.
-  Pendant une question, le chat devient un chat d'équipe. Noms/couleurs : `TEAMS` dans
-  index.html (Rennes, Lutins, Flocons, Étoiles).
-- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `shuffleTeams`, `updateSettings` (hôte),
+  Pendant une question, le chat devient un chat d'équipe. Emoji/couleurs : `TEAMS` dans
+  index.html. Noms : `settings.teams.names` (défaut `TEAM_NAMES` : Rennes, Lutins,
+  Flocons, Étoiles), renommables dans le salon via `renameTeam` par l'hôte ou un membre
+  de l'équipe (20 car. max, vide = nom par défaut). Toujours échapper ces noms à
+  l'affichage (`teamLabel`) : ils sont saisis par les joueurs.
+- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `renameTeam`, `shuffleTeams`, `updateSettings` (hôte),
   `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
 - Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
