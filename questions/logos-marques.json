@@ -237,9 +237,9 @@
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/960px-Logo_NIKE.svg.png",
       "a": "Nike",
       "zoom": {
-        "x": 88,
-        "y": 22,
-        "scale": 3.5
+        "x": 0,
+        "y": 20,
+        "scale": 2.5
       }
     },
     {
@@ -250,8 +250,8 @@
         "Coca"
       ],
       "zoom": {
-        "x": 10,
-        "y": 35,
+        "x": 60,
+        "y": 90,
         "scale": 4
       }
     },
@@ -261,8 +261,8 @@
       "a": "Starbucks",
       "zoom": {
         "x": 50,
-        "y": 48,
-        "scale": 2.6
+        "y": 50,
+        "scale": 3.5
       }
     },
     {
@@ -270,9 +270,9 @@
       "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/c/c9/Logo_Lacoste_2026.svg/960px-Logo_Lacoste_2026.svg.png",
       "a": "Lacoste",
       "zoom": {
-        "x": 30,
-        "y": 40,
-        "scale": 3.5
+        "x": 100,
+        "y": 55,
+        "scale": 5
       }
     },
     {
@@ -304,9 +304,9 @@
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/2024_Spotify_Logo.svg/960px-2024_Spotify_Logo.svg.png",
       "a": "Spotify",
       "zoom": {
-        "x": 8,
-        "y": 50,
-        "scale": 5
+        "x": 0,
+        "y": 30,
+        "scale": 7
       }
     },
     {
@@ -314,8 +314,8 @@
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/960px-Netflix_2015_logo.svg.png",
       "a": "Netflix",
       "zoom": {
-        "x": 4,
-        "y": 50,
+        "x": 50,
+        "y": 92,
         "scale": 5
       }
     },
@@ -334,9 +334,9 @@
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Google2013logo.svg/960px-Google2013logo.svg.png",
       "a": "Google",
       "zoom": {
-        "x": 6,
-        "y": 40,
-        "scale": 5
+        "x": 0,
+        "y": 50,
+        "scale": 4.5
       }
     },
     {
@@ -344,9 +344,9 @@
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Amazon.com-Logo.svg/960px-Amazon.com-Logo.svg.png",
       "a": "Amazon",
       "zoom": {
-        "x": 80,
+        "x": 35,
         "y": 85,
-        "scale": 4.5
+        "scale": 4
       }
     },
     {
@@ -358,8 +358,8 @@
       ],
       "zoom": {
         "x": 50,
-        "y": 30,
-        "scale": 3
+        "y": 45,
+        "scale": 4.5
       }
     },
     {
@@ -377,19 +377,19 @@
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Audi-Logo_2016.svg/960px-Audi-Logo_2016.svg.png",
       "a": "Audi",
       "zoom": {
-        "x": 4,
+        "x": 30,
         "y": 50,
-        "scale": 5
+        "scale": 3.5
       }
     },
     {
       "q": "Quelle est cette marque ?",
-      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/2021_Renault_Group_logo.svg/960px-2021_Renault_Group_logo.svg.png",
+      "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Renault_2021_Text.svg/960px-Renault_2021_Text.svg.png",
       "a": "Renault",
       "zoom": {
         "x": 50,
-        "y": 22,
-        "scale": 3.5
+        "y": 30,
+        "scale": 3
       }
     },
     {
@@ -399,7 +399,7 @@
       "zoom": {
         "x": 5,
         "y": 12,
-        "scale": 4.5
+        "scale": 6
       }
     },
     {
@@ -417,9 +417,9 @@
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/960px-LEGO_logo.svg.png",
       "a": "Lego",
       "zoom": {
-        "x": 10,
-        "y": 10,
-        "scale": 4.5
+        "x": 20,
+        "y": 30,
+        "scale": 4
       }
     },
     {
