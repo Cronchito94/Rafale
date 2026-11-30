@@ -179,6 +179,7 @@ function startRound(room) {
   io.to(room.code).emit('round', {
     prompt: room.current.q,
     visual: room.current.visual || null,
+    zoom: room.current.zoom || null,
     theme: room.current.theme,
     themeEmoji: room.current.themeEmoji,
     duration: room.settings.duration,
@@ -234,6 +235,8 @@ function endRound(room) {
   io.to(room.code).emit('reveal', {
     answer: room.current.a,
     detail: room.current.detail || null,
+    // image zoomée pendant la manche → on renvoie l'image pour l'afficher en entier au reveal
+    fullVisual: room.current.zoom ? room.current.visual : null,
     players,
     guesses: room.guesses, // au reveal, tout le monde voit toutes les réponses en clair
   });
@@ -292,6 +295,7 @@ io.on('connection', (socket) => {
       socket.emit('round', {
         prompt: room.current.q,
         visual: room.current.visual || null,
+        zoom: room.current.zoom || null,
         theme: room.current.theme,
         themeEmoji: room.current.themeEmoji,
         duration: room.settings.duration,
@@ -480,6 +484,17 @@ const upload = multer({
 
 const validId = (id) => typeof id === 'string' && /^[a-z0-9-]{2,40}$/.test(id);
 
+/* Zoom sur une partie de l'image (questions « devine le logo ») :
+   { x, y } = point visé en % de l'image, scale = grossissement de départ (>1).
+   Le client dézoome progressivement pendant la manche, l'image complète n'apparaît qu'au reveal. */
+function cleanZoom(z) {
+  if (!z || typeof z !== 'object') return null;
+  const x = Number(z.x), y = Number(z.y), scale = Number(z.scale);
+  if (![x, y, scale].every(Number.isFinite) || scale <= 1) return null;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  return { x: clamp(Math.round(x), 0, 100), y: clamp(Math.round(y), 0, 100), scale: clamp(Math.round(scale * 10) / 10, 1.1, 10) };
+}
+
 function cleanQuestion(body) {
   const q = {};
   q.q = String(body.q || '').trim();
@@ -489,6 +504,8 @@ function cleanQuestion(body) {
   if (visual) q.visual = visual;
   const detail = String(body.detail || '').trim();
   if (detail) q.detail = detail;
+  const zoom = cleanZoom(body.zoom);
+  if (zoom && q.visual) q.zoom = zoom;
   let accept = body.accept;
   if (typeof accept === 'string') accept = accept.split(',').map((s) => s.trim()).filter(Boolean);
   if (Array.isArray(accept) && accept.length) q.accept = accept;

@@ -43,6 +43,13 @@
   .visual-modes button.on { border-color:var(--mint); color:var(--ink); background:rgba(62,230,196,.08); }
   .preview { margin-top:10px; text-align:center; min-height:10px; }
   .preview img { max-height:130px; max-width:100%; border-radius:10px; border:1px solid var(--line); }
+  .zoom-box { display:none; margin-top:10px; padding:10px; border:1px dashed var(--line); border-radius:10px; }
+  .zoom-box.show { display:block; }
+  .zoom-box .row { display:flex; align-items:center; gap:10px; margin-top:6px; }
+  .zoom-box .row span { width:90px; color:var(--muted); font-size:.85rem; }
+  .zoom-box input[type=range] { flex:1; }
+  .zoom-frame { display:inline-block; overflow:hidden; border-radius:10px; border:1px solid var(--line); background:#fff; line-height:0; cursor:crosshair; }
+  .preview .zoom-frame img { display:block; border:0; border-radius:0; max-height:160px; }
   .preview .emoji { font-size:3.5rem; }
   .msg { padding:10px 14px; border-radius:10px; margin-bottom:12px; font-weight:600; display:none; }
   .msg.show { display:block; }
@@ -127,6 +134,15 @@
     <div id="visUpload" style="display:none">
       <input type="file" id="fVisFile" accept="image/*" style="color:var(--muted)">
       <p class="hint">Le fichier sera envoyé sur le serveur (max 6 Mo).</p>
+    </div>
+    <div class="zoom-box" id="zoomBox">
+      <label style="margin:0"><input type="checkbox" id="fZoomOn"> 🔍 N'afficher qu'une partie de l'image (zoom, dézoom progressif pendant la manche)</label>
+      <div id="zoomCtl" style="display:none">
+        <div class="row"><span>Horizontal</span><input type="range" id="fZoomX" min="0" max="100" value="50"><b id="vZoomX">50%</b></div>
+        <div class="row"><span>Vertical</span><input type="range" id="fZoomY" min="0" max="100" value="50"><b id="vZoomY">50%</b></div>
+        <div class="row"><span>Grossissement</span><input type="range" id="fZoomS" min="1.5" max="8" step="0.5" value="3"><b id="vZoomS">×3</b></div>
+        <p class="hint">Aperçu = ce que voient les joueurs au début. Astuce : cliquez sur l'image entière (à droite) pour viser un point. L'image complète s'affiche au dévoilement.</p>
+      </div>
     </div>
     <div class="preview" id="preview"></div>
 
@@ -277,17 +293,47 @@ function currentVisual() {
   return '';
 }
 
+function isImage(v) { return v && !flagUrl(v) && (/^https?:\/\//.test(v) || v.startsWith('/img/')); }
+
+function currentZoom() {
+  if (!isImage(currentVisual()) || !$('fZoomOn').checked) return null;
+  return { x: +$('fZoomX').value, y: +$('fZoomY').value, scale: +$('fZoomS').value };
+}
+
+function setZoom(z) {
+  $('fZoomOn').checked = !!z;
+  $('fZoomX').value = z ? z.x : 50; $('fZoomY').value = z ? z.y : 50; $('fZoomS').value = z ? z.scale : 3;
+}
+
 function updatePreview() {
   const v = currentVisual();
   const p = $('preview');
+  $('zoomBox').classList.toggle('show', isImage(v));
+  $('zoomCtl').style.display = $('fZoomOn').checked ? '' : 'none';
+  $('vZoomX').textContent = $('fZoomX').value + '%';
+  $('vZoomY').textContent = $('fZoomY').value + '%';
+  $('vZoomS').textContent = '×' + $('fZoomS').value;
   if (!v) { p.innerHTML = ''; return; }
   const flag = flagUrl(v);
+  const z = currentZoom();
   if (flag) p.innerHTML = `<img src="${flag}" alt="">`;
-  else if (/^https?:\/\//.test(v) || v.startsWith('/img/')) p.innerHTML = `<img src="${v}" alt="">`;
+  else if (z) {
+    p.innerHTML = `<div class="zoom-frame"><img src="${v}" alt="" style="transform-origin:${z.x}% ${z.y}%;transform:scale(${z.scale})"></div>
+      <div class="zoom-frame" id="zoomPick" style="margin-left:10px;position:relative"><img src="${v}" alt="">
+        <span style="position:absolute;left:${z.x}%;top:${z.y}%;width:14px;height:14px;margin:-7px;border:2px solid #e33;border-radius:50%"></span></div>`;
+    $('zoomPick').onclick = (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      $('fZoomX').value = Math.round((e.clientX - r.left) / r.width * 100);
+      $('fZoomY').value = Math.round((e.clientY - r.top) / r.height * 100);
+      updatePreview();
+    };
+  }
+  else if (isImage(v)) p.innerHTML = `<img src="${v}" alt="">`;
   else p.innerHTML = `<span class="emoji">${esc(v)}</span>`;
 }
 $('fVisEmoji').oninput = updatePreview;
 $('fVisUrl').oninput = updatePreview;
+['fZoomOn', 'fZoomX', 'fZoomY', 'fZoomS'].forEach((id) => $(id).oninput = updatePreview);
 
 $('fVisFile').onchange = async () => {
   const file = $('fVisFile').files[0];
@@ -309,6 +355,7 @@ function resetForm() {
   $('fQ').value = ''; $('fA').value = ''; $('fAccept').value = '';
   $('fVisEmoji').value = ''; $('fVisUrl').value = ''; $('fVisFile').value = ''; $('fDetail').value = '';
   uploadedPath = '';
+  setZoom(null);
   setVisualMode('none');
   $('saveBtn').textContent = 'Ajouter la question';
   $('editIndicator').classList.remove('show');
@@ -321,6 +368,7 @@ function startEdit(i) {
   $('fAccept').value = q.accept ? q.accept.join(', ') : '';
   $('fDetail').value = q.detail || '';
   uploadedPath = '';
+  setZoom(q.zoom);
   if (!q.visual) setVisualMode('none');
   else if (/^https?:\/\//.test(q.visual)) { setVisualMode('url'); $('fVisUrl').value = q.visual; }
   else if (q.visual.startsWith('/img/')) { setVisualMode('upload'); uploadedPath = q.visual; }
@@ -340,6 +388,7 @@ $('saveBtn').onclick = async () => {
     accept: $('fAccept').value.trim(),
     visual: currentVisual(),
     detail: $('fDetail').value.trim(),
+    zoom: currentZoom(),
   };
   if (!payload.q || !payload.a) return msg('Question et réponse sont obligatoires.', false);
 

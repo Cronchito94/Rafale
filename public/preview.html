@@ -35,6 +35,8 @@
   .theme-tag { display:inline-block; background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:.85rem; font-weight:600; color:var(--muted); margin-bottom:10px; }
   .stage { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:28px 20px; text-align:center; display:flex; flex-direction:column; gap:16px; align-items:center; min-height:220px; justify-content:center; }
   .visual { font-size:clamp(4rem,18vw,7rem); line-height:1; }
+  .zoom-frame { display:inline-block; overflow:hidden; border-radius:12px; border:1px solid var(--line); background:#fff; line-height:0; }
+  .zoom-frame img { display:block; border:0; border-radius:0; }
   .visual img { max-height:230px; max-width:100%; border-radius:12px; border:1px solid var(--line); }
   .prompt { font-size:clamp(1.2rem,4vw,1.6rem); font-weight:800; max-width:560px; }
   .hint-line { font-family:monospace; font-size:1.4rem; letter-spacing:.3em; color:var(--gold); min-height:1.6em; }
@@ -186,7 +188,11 @@ function render() {
   const vis = $('visual');
   const flag = q.visual ? flagUrl(q.visual) : null;
   if (flag) { vis.innerHTML = `<img src="${flag}" alt="">`; vis.style.display = ''; }
-  else if (q.visual && (/^https?:\/\//.test(q.visual) || q.visual.startsWith('/img/'))) {
+  else if (q.visual && q.zoom && (/^https?:\/\//.test(q.visual) || q.visual.startsWith('/img/'))) {
+    // aperçu de ce que voient les joueurs au début de la manche (zoom de départ)
+    vis.innerHTML = `<div class="zoom-frame"><img src="${q.visual}" alt="" style="transform-origin:${q.zoom.x}% ${q.zoom.y}%;transform:scale(${q.zoom.scale})"></div>`;
+    vis.style.display = '';
+  } else if (q.visual && (/^https?:\/\//.test(q.visual) || q.visual.startsWith('/img/'))) {
     vis.innerHTML = `<img src="${q.visual}" alt="" onerror="this.outerHTML='<div style=color:var(--buzzer);font-size:1rem;font-family:Outfit>⚠️ Image introuvable :<br>${q.visual}</div>'">`;
     vis.style.display = '';
   } else { vis.textContent = q.visual || ''; vis.style.display = q.visual ? '' : 'none'; }

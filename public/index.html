@@ -169,6 +169,10 @@
   @keyframes pop { from { opacity: 0; transform: scale(.95);} to { opacity: 1; transform: scale(1);} }
   .reveal-label { color: var(--muted); text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; flex-shrink: 0; }
   .reveal-answer { font-family: 'Bungee', cursive; font-size: clamp(1.3rem, 4.5vw, 2.2rem); color: var(--mint); text-align: center; padding: 0 8px; word-break: break-word; line-height: 1.15; flex-shrink: 0; }
+  /* Logo zoomé : seule une partie est visible, dézoom progressif pendant la manche */
+  .zoom-frame { display: inline-block; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: #fff; line-height: 0; }
+  .zoom-frame img { display: block; max-height: 230px; max-width: min(100%, 420px); will-change: transform; }
+  .reveal-visual { max-height: 110px; max-width: 70%; border-radius: 10px; background: #fff; padding: 6px; flex-shrink: 0; display: none; }
   .reveal-detail { color: var(--muted); font-size: .85rem; max-width: 440px; text-align: center; flex-shrink: 0; }
 
   /* ---------- PODIUM ---------- */
@@ -268,6 +272,7 @@
     <div class="reveal-banner" id="revealBanner">
       <div class="reveal-label">La réponse était</div>
       <div class="reveal-answer" id="revealAnswer"></div>
+      <img class="reveal-visual" id="revealVisual" alt="">
       <div class="reveal-detail" id="revealDetail"></div>
       <div class="reveal-ranking" id="revealRanking"></div>
     </div>
@@ -496,6 +501,24 @@ function flagUrl(s) {
   return null;
 }
 
+/* Zoom « devine le logo » : on part de zoom.scale centré sur (x%, y%) et on dézoome
+   linéairement jusqu'à 40 % du grossissement à la fin du chrono (jamais le logo entier :
+   il n'est montré en clair qu'au reveal). Un joueur arrivé en cours de manche reprend
+   au bon niveau de zoom. */
+function applyZoom(img, z, endsAt, duration) {
+  const total = duration * 1000;
+  const left = Math.max(0, Math.min(total, endsAt - Date.now()));
+  const end = 1 + (z.scale - 1) * 0.4;
+  const cur = z.scale + (end - z.scale) * (1 - left / total);
+  img.style.transformOrigin = `${z.x}% ${z.y}%`;
+  img.style.transition = 'none';
+  img.style.transform = `scale(${cur})`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    img.style.transition = `transform ${left}ms linear`;
+    img.style.transform = `scale(${end})`;
+  }));
+}
+
 socket.on('round', (r) => {
   show('game');
   state.found = false;
@@ -509,6 +532,10 @@ socket.on('round', (r) => {
   if (flag) {
     vis.innerHTML = `<img src="${flag}" alt="" style="max-height:190px;max-width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.35)">`;
     vis.style.display = '';
+  } else if (r.visual && r.zoom && (/^https?:\/\//.test(r.visual) || r.visual.startsWith('/img/'))) {
+    vis.innerHTML = `<div class="zoom-frame"><img src="${r.visual}" alt=""></div>`;
+    vis.style.display = '';
+    applyZoom(vis.querySelector('img'), r.zoom, r.endsAt, r.duration);
   } else if (r.visual && (/^https?:\/\//.test(r.visual) || r.visual.startsWith('/img/'))) {
     vis.innerHTML = `<img src="${r.visual}" alt="" style="max-height:230px;max-width:100%;border-radius:12px;border:1px solid var(--line)">`;
     vis.style.display = '';
@@ -662,6 +689,9 @@ socket.on('reveal', (r) => {
   clearInterval(state.gaugeTimer);
   $('revealAnswer').textContent = r.answer;
   $('revealDetail').textContent = r.detail || '';
+  const rv = $('revealVisual');
+  if (r.fullVisual) { rv.src = r.fullVisual; rv.style.display = 'block'; }
+  else { rv.removeAttribute('src'); rv.style.display = 'none'; }
   const rk = $('revealRanking');
   rk.innerHTML = '';
   r.players.forEach((p, i) => {

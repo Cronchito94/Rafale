@@ -8,10 +8,6 @@
       "a": "Nike"
     },
     {
-      "q": "Quelle marque a pour logo une pomme croquée ?",
-      "a": "Apple"
-    },
-    {
       "q": "Quelle enseigne de café a une sirène verte pour logo ?",
       "a": "Starbucks"
     },
@@ -239,7 +235,12 @@
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Logo_NIKE.svg/960px-Logo_NIKE.svg.png",
-      "a": "Nike"
+      "a": "Nike",
+      "zoom": {
+        "x": 88,
+        "y": 22,
+        "scale": 3.5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
@@ -247,22 +248,42 @@
       "a": "Coca-Cola",
       "accept": [
         "Coca"
-      ]
+      ],
+      "zoom": {
+        "x": 10,
+        "y": 35,
+        "scale": 4
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/3/35/Starbucks_Coffee_Logo.svg/960px-Starbucks_Coffee_Logo.svg.png",
-      "a": "Starbucks"
+      "a": "Starbucks",
+      "zoom": {
+        "x": 50,
+        "y": 48,
+        "scale": 2.6
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/c/c9/Logo_Lacoste_2026.svg/960px-Logo_Lacoste_2026.svg.png",
-      "a": "Lacoste"
+      "a": "Lacoste",
+      "zoom": {
+        "x": 30,
+        "y": 40,
+        "scale": 3.5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/4/49/Chanel_logo-sans-lettres.png/960px-Chanel_logo-sans-lettres.png",
-      "a": "Chanel"
+      "a": "Chanel",
+      "zoom": {
+        "x": 22,
+        "y": 50,
+        "scale": 3
+      }
     },
     {
       "q": "Quelle est cette marque ?",
@@ -271,32 +292,62 @@
       "accept": [
         "Vuitton",
         "LV"
-      ]
+      ],
+      "zoom": {
+        "x": 40,
+        "y": 25,
+        "scale": 4
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/2024_Spotify_Logo.svg/960px-2024_Spotify_Logo.svg.png",
-      "a": "Spotify"
+      "a": "Spotify",
+      "zoom": {
+        "x": 8,
+        "y": 50,
+        "scale": 5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/960px-Netflix_2015_logo.svg.png",
-      "a": "Netflix"
+      "a": "Netflix",
+      "zoom": {
+        "x": 4,
+        "y": 50,
+        "scale": 5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Micrologo_Nintendo.svg/960px-Micrologo_Nintendo.svg.png",
-      "a": "Nintendo"
+      "a": "Nintendo",
+      "zoom": {
+        "x": 4,
+        "y": 10,
+        "scale": 4.5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Google2013logo.svg/960px-Google2013logo.svg.png",
-      "a": "Google"
+      "a": "Google",
+      "zoom": {
+        "x": 6,
+        "y": 40,
+        "scale": 5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Amazon.com-Logo.svg/960px-Amazon.com-Logo.svg.png",
-      "a": "Amazon"
+      "a": "Amazon",
+      "zoom": {
+        "x": 80,
+        "y": 85,
+        "scale": 4.5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
@@ -304,37 +355,235 @@
       "a": "Mercedes",
       "accept": [
         "Mercedes-Benz"
-      ]
+      ],
+      "zoom": {
+        "x": 50,
+        "y": 30,
+        "scale": 3
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/BMW_1916-1933_Logo.svg/960px-BMW_1916-1933_Logo.svg.png",
-      "a": "BMW"
+      "a": "BMW",
+      "zoom": {
+        "x": 50,
+        "y": 55,
+        "scale": 3
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Audi-Logo_2016.svg/960px-Audi-Logo_2016.svg.png",
-      "a": "Audi"
+      "a": "Audi",
+      "zoom": {
+        "x": 4,
+        "y": 50,
+        "scale": 5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/2021_Renault_Group_logo.svg/960px-2021_Renault_Group_logo.svg.png",
-      "a": "Renault"
+      "a": "Renault",
+      "zoom": {
+        "x": 50,
+        "y": 22,
+        "scale": 3.5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Ikea-logo.png/960px-Ikea-logo.png",
-      "a": "Ikea"
+      "a": "Ikea",
+      "zoom": {
+        "x": 5,
+        "y": 12,
+        "scale": 4.5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/fr/thumb/3/3b/Logo_Carrefour.svg/960px-Logo_Carrefour.svg.png",
-      "a": "Carrefour"
+      "a": "Carrefour",
+      "zoom": {
+        "x": 40,
+        "y": 25,
+        "scale": 3.5
+      }
     },
     {
       "q": "Quelle est cette marque ?",
       "visual": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/960px-LEGO_logo.svg.png",
+      "a": "Lego",
+      "zoom": {
+        "x": 10,
+        "y": 10,
+        "scale": 4.5
+      }
+    },
+    {
+      "q": "Quelle marque de sodas en cannette rouge a été créée à Atlanta en 1886 ?",
+      "a": "Coca-Cola",
+      "accept": [
+        "Coca"
+      ]
+    },
+    {
+      "q": "Quelle chaîne de restauration rapide a pour logo deux arches jaunes ?",
+      "a": "McDonald's",
+      "accept": [
+        "McDo"
+      ]
+    },
+    {
+      "q": "Quelle marque automobile allemande a pour logo une hélice bleue et blanche ?",
+      "a": "BMW"
+    },
+    {
+      "q": "Quelle marque automobile allemande a pour logo une étoile à trois branches ?",
+      "a": "Mercedes",
+      "accept": [
+        "Mercedes-Benz"
+      ]
+    },
+    {
+      "q": "Quelle marque automobile italienne a pour emblème un taureau doré ?",
+      "a": "Lamborghini"
+    },
+    {
+      "q": "Quelle marque automobile française a pour emblème un lion dressé ?",
+      "a": "Peugeot"
+    },
+    {
+      "q": "Quelle marque automobile allemande a pour logo quatre anneaux entrelacés ?",
+      "a": "Audi"
+    },
+    {
+      "q": "Quelle marque de télécommunications finlandaise dominait le téléphone portable avant 2007 ?",
+      "a": "Nokia"
+    },
+    {
+      "q": "Quelle marque coréenne d'électronique est le premier fabricant mondial de téléphones ?",
+      "a": "Samsung"
+    },
+    {
+      "q": "Quel réseau de streaming américain a pour logo un N rouge et facturait autrefois des DVD par la poste ?",
+      "a": "Netflix"
+    },
+    {
+      "q": "Quelle marque danoise de briques à emboîter a été fondée en 1932 ?",
       "a": "Lego"
+    },
+    {
+      "q": "Quelle marque américaine de motos est célèbre pour le son de ses gros bicylindres ?",
+      "a": "Harley-Davidson",
+      "accept": [
+        "Harley"
+      ]
+    },
+    {
+      "q": "Quelle marque de rasoirs a pour slogan « La perfection au masculin » ?",
+      "a": "Gillette"
+    },
+    {
+      "q": "Quelle pâte à tartiner italienne aux noisettes est vendue en pot depuis 1964 ?",
+      "a": "Nutella"
+    },
+    {
+      "q": "Quelle marque suisse de café en capsules a pour égérie George Clooney ?",
+      "a": "Nespresso"
+    },
+    {
+      "q": "Quel géant suisse de l'agroalimentaire possède un nid d'oiseau dans son logo ?",
+      "a": "Nestlé"
+    },
+    {
+      "q": "Quelle marque de chips américaine a pour logo un soleil rouge, jaune et orange ?",
+      "a": "Lay's"
+    },
+    {
+      "q": "Quelle enseigne française de grande distribution a pour logo deux flèches bleue et rouge formant un C ?",
+      "a": "Carrefour"
+    },
+    {
+      "q": "Quel constructeur japonais d'automobiles a pour logo trois ellipses entrelacées ?",
+      "a": "Toyota"
+    },
+    {
+      "q": "Quelle marque de bière irlandaise brune a pour emblème une harpe ?",
+      "a": "Guinness"
+    },
+    {
+      "q": "Quelle compagnie aérienne allemande a pour logo une grue stylisée ?",
+      "a": "Lufthansa"
+    },
+    {
+      "q": "Quelle marque de luxe italienne fondée à Florence utilise deux G entrelacés ?",
+      "a": "Gucci"
+    },
+    {
+      "q": "Quelle marque de boissons énergisantes autrichienne montre deux taureaux qui se chargent ?",
+      "a": "Red Bull"
+    },
+    {
+      "q": "Quel réseau social au logo en forme d'appareil photo dégradé appartient à Meta ?",
+      "a": "Instagram",
+      "accept": [
+        "Insta"
+      ]
+    },
+    {
+      "q": "Quel service de messagerie au logo de bulle verte a été racheté par Facebook en 2014 ?",
+      "a": "WhatsApp"
+    },
+    {
+      "q": "Quelle marque automobile française a un losange pour logo ?",
+      "a": "Renault",
+      "visual": "🔶"
+    },
+    {
+      "q": "Quelle marque de tech a une pomme croquée pour logo ?",
+      "a": "Apple",
+      "visual": "🍏"
+    },
+    {
+      "q": "Quelle chaîne de cafés a une sirène verte pour logo ?",
+      "a": "Starbucks",
+      "visual": "🧜‍♀️"
+    },
+    {
+      "q": "Quel constructeur italien a un cheval cabré sur fond jaune ?",
+      "a": "Ferrari",
+      "visual": "🐎"
+    },
+    {
+      "q": "Quelle enseigne suédoise de meubles en kit ?",
+      "a": "IKEA",
+      "visual": "🪑"
+    },
+    {
+      "q": "Quelle enseigne de fast-food a pour slogan « Venez comme vous êtes » ?",
+      "a": "McDonald's",
+      "accept": [
+        "mcdo",
+        "mac do"
+      ]
+    },
+    {
+      "q": "Quelle marque française a un crocodile sur ses polos ?",
+      "a": "Lacoste",
+      "visual": "🐊"
+    },
+    {
+      "q": "Quelle boisson « donne des aiiiles » ?",
+      "a": "Red Bull",
+      "visual": "🪽"
+    },
+    {
+      "q": "Quelle marque de chocolat a une vache violette pour emblème ?",
+      "a": "Milka",
+      "visual": "🐄"
     }
   ]
 }

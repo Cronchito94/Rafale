@@ -62,9 +62,16 @@ npm install && npm start   # → http://localhost:8091
 }
 ```
 
-`accept`, `visual`, `detail` sont optionnels. `visual` = emoji/texte court, une URL
+`accept`, `visual`, `detail`, `zoom` sont optionnels. `visual` = emoji/texte court, une URL
 `https://…`, ou un chemin `/img/…`. Les emojis drapeaux sont convertis en images via
 flagcdn.com côté client (ils ne s'affichent pas sous Windows).
+
+`zoom` (questions « devine le logo/l'image ») : `{ "x": 30, "y": 40, "scale": 4 }` —
+seule une partie de l'image est montrée, grossie `scale` fois autour du point (x %, y %).
+Le client dézoome linéairement jusqu'à 40 % du grossissement à la fin du chrono ;
+l'image entière n'apparaît qu'au reveal. Réglable dans `/admin` (curseurs + aperçu,
+clic sur l'image pour viser), aperçu dans `/preview`. Viser une zone **sans le nom
+écrit** de la marque.
 
 ## Difficulté & tirage (important)
 
