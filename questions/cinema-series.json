@@ -18,22 +18,6 @@
       ]
     },
     {
-      "q": "Quel professeur de chimie devient trafiquant dans Breaking Bad ?",
-      "a": "Walter White",
-      "accept": [
-        "Walter",
-        "Heisenberg"
-      ]
-    },
-    {
-      "q": "Comment appelle-t-on le cerveau des braquages dans La Casa de Papel ?",
-      "a": "Le Professeur",
-      "accept": [
-        "Professeur",
-        "El Profesor"
-      ]
-    },
-    {
       "q": "Comment s'appelle le café où se retrouvent les héros de Friends ?",
       "a": "Central Perk"
     },
@@ -88,13 +72,6 @@
       "a": "007",
       "accept": [
         "Double zero sept"
-      ]
-    },
-    {
-      "q": "Comment s'appelle l'héroïne de Hunger Games ?",
-      "a": "Katniss",
-      "accept": [
-        "Katniss Everdeen"
       ]
     },
     {
@@ -173,10 +150,6 @@
     {
       "q": "Quelle série met en scène Eleven et le monde à l'envers ?",
       "a": "Stranger Things"
-    },
-    {
-      "q": "Quel sorcier gris guide la Communauté de l'Anneau ?",
-      "a": "Gandalf"
     },
     {
       "q": "Quelle saga automobile met en scène Dominic Toretto ?",

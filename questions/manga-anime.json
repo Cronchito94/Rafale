@@ -124,14 +124,6 @@
       ]
     },
     {
-      "q": "Qui est le rival et meilleur ami de Naruto ?",
-      "a": "Sasuke",
-      "accept": [
-        "Sasuke Uchiwa",
-        "Sasuke Uchiha"
-      ]
-    },
-    {
       "q": "Quel fruit du démon Luffy a-t-il mangé ?",
       "a": "Le fruit du Gum Gum",
       "accept": [
@@ -167,14 +159,6 @@
     {
       "q": "Quel chat-robot bleu vient du futur pour aider Nobita ?",
       "a": "Doraemon"
-    },
-    {
-      "q": "Quel professeur aux yeux bandés est le plus puissant exorciste de Jujutsu Kaisen ?",
-      "a": "Gojo",
-      "accept": [
-        "Satoru Gojo",
-        "Gojo Satoru"
-      ]
     },
     {
       "q": "Comment s'appelle la petite fille télépathe de Spy x Family ?",

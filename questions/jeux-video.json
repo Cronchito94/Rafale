@@ -45,14 +45,6 @@
       ]
     },
     {
-      "q": "Dans quelle saga incarne-t-on le Master Chief ?",
-      "a": "Halo"
-    },
-    {
-      "q": "Kratos est le héros de quelle série de jeux ?",
-      "a": "God of War"
-    },
-    {
       "q": "Quel studio a créé Fortnite ?",
       "a": "Epic Games",
       "accept": [
@@ -77,10 +69,6 @@
         "URSS",
         "Union sovietique"
       ]
-    },
-    {
-      "q": "Quel hérisson bleu est la mascotte de Sega ?",
-      "a": "Sonic"
     },
     {
       "q": "Lara Croft est l'héroïne de quelle saga ?",
@@ -139,13 +127,6 @@
       ]
     },
     {
-      "q": "Link est le héros de quelle saga ?",
-      "a": "Zelda",
-      "accept": [
-        "The Legend of Zelda"
-      ]
-    },
-    {
       "q": "Quelle créature verte explose près du joueur dans Minecraft ?",
       "a": "Creeper",
       "accept": [
@@ -160,30 +141,8 @@
       ]
     },
     {
-      "q": "Ryu et Chun-Li sont des personnages de quel jeu de combat ?",
-      "a": "Street Fighter"
-    },
-    {
       "q": "Comment s'appelle le plombier vert, frère de Mario ?",
       "a": "Luigi"
-    },
-    {
-      "q": "Quel jeu de construction suédois est le jeu le plus vendu de l'histoire ?",
-      "a": "Minecraft"
-    },
-    {
-      "q": "Dans quel jeu ramasse-t-on des anneaux dorés à toute vitesse ?",
-      "a": "Sonic",
-      "accept": [
-        "Sonic the Hedgehog"
-      ]
-    },
-    {
-      "q": "Quelle saga de Nintendo se déroule à Hyrule ?",
-      "a": "Zelda",
-      "accept": [
-        "The Legend of Zelda"
-      ]
     },
     {
       "q": "Comment s'appelle la dinosaure verte que chevauche Mario ?",

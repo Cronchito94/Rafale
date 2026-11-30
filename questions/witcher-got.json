@@ -4,35 +4,10 @@
   "emoji": "🐺",
   "questions": [
     {
-      "q": "Comment s'appelle le sorceleur aux cheveux blancs, héros de The Witcher ?",
-      "a": "Geralt",
-      "accept": [
-        "Geralt de Riv"
-      ]
-    },
-    {
       "q": "Quel est le surnom de Geralt de Riv ?",
       "a": "Le Loup Blanc",
       "accept": [
         "Loup Blanc"
-      ]
-    },
-    {
-      "q": "Comment s'appelle la magicienne de Vengerberg aimée de Geralt ?",
-      "a": "Yennefer"
-    },
-    {
-      "q": "Comment s'appelle la princesse de Cintra protégée par Geralt ?",
-      "a": "Ciri",
-      "accept": [
-        "Cirilla"
-      ]
-    },
-    {
-      "q": "Quel barde accompagne Geralt dans la série Netflix ?",
-      "a": "Jaskier",
-      "accept": [
-        "Dandelion"
       ]
     },
     {
@@ -715,23 +690,6 @@
     {
       "q": "Sur quelle île rocheuse règne la maison Greyjoy des îles de Fer ?",
       "a": "Pyke"
-    },
-    {
-      "q": "Comment s'appelle la reine Lannister, mère du roi Joffrey ?",
-      "a": "Cersei",
-      "accept": [
-        "Cersei Lannister"
-      ]
-    },
-    {
-      "q": "Quel guerrier brûlé au visage, garde des Lannister, est surnommé « le Limier » ?",
-      "a": "le Limier",
-      "accept": [
-        "Limier",
-        "Sandor Clegane",
-        "the Hound",
-        "Sandor"
-      ]
     }
   ]
 }

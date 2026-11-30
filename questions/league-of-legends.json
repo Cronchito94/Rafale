@@ -58,13 +58,6 @@
       "a": "Arcane"
     },
     {
-      "q": "Dans Arcane, quel est le prénom de la sœur de Vi ?",
-      "a": "Jinx",
-      "accept": [
-        "Powder"
-      ]
-    },
-    {
       "q": "Quelle ville riche surplombe Zaun dans Arcane ?",
       "a": "Piltover"
     },
@@ -76,22 +69,6 @@
         "Le championnat du monde",
         "World Championship"
       ]
-    },
-    {
-      "q": "Quel champion yordle empoisonne avec ses champignons et rend fou tout le monde ?",
-      "a": "Teemo"
-    },
-    {
-      "q": "Quel champion samouraï a pour ressource le Flux au lieu du mana ?",
-      "a": "Yasuo"
-    },
-    {
-      "q": "Quelle championne est une renarde à neuf queues ?",
-      "a": "Ahri"
-    },
-    {
-      "q": "Quel moine combattant de LoL est aveugle ?",
-      "a": "Lee Sin"
     },
     {
       "q": "Quelle championne est un chat magique qui s'attache à un allié ?",
@@ -178,13 +155,6 @@
       ]
     },
     {
-      "q": "Quel champion pirate lance un ultime en barrage de boulets sur toute la carte ?",
-      "a": "Gangplank",
-      "accept": [
-        "GP"
-      ]
-    },
-    {
       "q": "Quel rang se situe juste au-dessus de Diamant ?",
       "a": "Maître",
       "accept": [
@@ -193,20 +163,8 @@
       ]
     },
     {
-      "q": "Quel champion colosse gelé est le « Cœur de la Freljord » ?",
-      "a": "Braum"
-    },
-    {
       "q": "Quelle équipe européenne a atteint la finale des Worlds 2018 et gagné de nombreux titres LEC ?",
       "a": "Fnatic"
-    },
-    {
-      "q": "Quel champion démon du vide dévore ses cibles avec son ultime « Festin » ?",
-      "a": "Cho'Gath",
-      "accept": [
-        "Chogath",
-        "Cho Gath"
-      ]
     },
     {
       "q": "Comment s'appelle l'autobattler de Riot dérivé de LoL ?",
@@ -573,31 +531,8 @@
       ]
     },
     {
-      "q": "Quel champion possède l'ultime « Chronodéplacement » qui le ramène dans le temps et le soigne ?",
-      "a": "Ekko"
-    },
-    {
       "q": "Quel champion peut ressusciter grâce à son ultime « Poussière d'Étoile » / passif de résurrection ?",
       "a": "Zilean"
-    },
-    {
-      "q": "À quel champion appartient l'ultime « Jugement », une rotation de son épée qui inflige des dégâts autour de lui ?",
-      "a": "Garen"
-    },
-    {
-      "q": "Quel champion lance un crochet puis se propulse vers sa cible avec sa main mécanique ?",
-      "a": "Blitzcrank",
-      "accept": [
-        "Blitz"
-      ]
-    },
-    {
-      "q": "Quel champion assassin coréen déploie une ombre et peut échanger sa place avec elle ?",
-      "a": "Zed"
-    },
-    {
-      "q": "Quel champion tire exactement 4 balles, la 4e étant toujours critique ?",
-      "a": "Jhin"
     },
     {
       "q": "Comment s'appelle la région désertique et antique de Runeterra, patrie de Nasus, Renekton et Azir ?",
@@ -621,10 +556,6 @@
         "Shadow Isles",
         "les Iles Obscures"
       ]
-    },
-    {
-      "q": "Quel épéiste exilé d'Ionia maîtrise le vent avec son ultime « Dernier Souffle » ?",
-      "a": "Yasuo"
     },
     {
       "q": "Quel sort d'invocateur (touche par défaut) permet un court téléport instantané ?",
