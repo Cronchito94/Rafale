@@ -107,11 +107,18 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
 
 - Une **room** = `{ code (4 car.), hostId, state, players: Map, settings, deck, … }`.
   États : `lobby → countdown → question → reveal → … → over`.
-- La room est supprimée quand plus aucun joueur connecté n'y reste. **Il n'y a pas de
-  persistance des joueurs côté serveur** : un joueur = un socket, identifié par
-  `socket.id` (change à chaque reconnexion). Le pseudo, lui, est mémorisé côté client
-  dans `localStorage` (clé `rafale_pseudo`) pour préremplir l'accueil.
-- Events client→serveur : `createRoom`, `joinRoom`, `updateSettings` (hôte),
+- **Reconnexion** : chaque navigateur a un identifiant permanent (`localStorage`, clé
+  `rafale_pid`) et mémorise le dernier salon (`rafale_room`). Côté serveur, `players`
+  reste une Map indexée par `socket.id`, mais chaque joueur porte son `pid`. À la
+  déconnexion, le joueur est seulement marqué absent (`connected: false`, affiché 💤)
+  et gardé `RECO_DELAI` (5 min, env `RECO_DELAI_MS` pour les tests). À la reconnexion
+  (`rejoinRoom` automatique, ou `joinRoom` avec le même pid), son entrée est déplacée
+  sous le nouveau `socket.id` (`rekeyPlayer`) et `sendCurrentState` le remet dans
+  l'état de la partie (décompte, question, reveal ou podium). Le créateur du salon
+  (`ownerPid`) récupère le rôle d'hôte à son retour. Un 2e onglet du même navigateur
+  est un nouveau joueur sans pid. La room est supprimée quand plus aucun joueur n'y
+  reste (après expiration des absents). Le pseudo est mémorisé dans `rafale_pseudo`.
+- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `updateSettings` (hôte),
   `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
 - Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `round`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.

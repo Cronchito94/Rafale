@@ -106,17 +106,66 @@ function shuffle(arr) {
 }
 
 /* ---------- État d'une room ----------
-room = { code, hostId, state: lobby|question|reveal|over,
-  players: Map<socketId, {name, score, found, connected}>,
+room = { code, hostId, state: lobby|countdown|question|reveal|over,
+  players: Map<socketId, {pid, name, score, found, connected, purge}>,
   settings: {themes:[ids], duration, target, hints},
   deck: [], current, roundEndsAt, firstFound, timers: {hint, end, next} }
 ------------------------------------------ */
 
+// Les joueurs déconnectés restent listés (away: true) avec leur score, le temps
+// qu'ils reviennent : voir RECONNEXION plus bas.
 function publicPlayers(room) {
   return [...room.players.entries()]
-    .filter(([, p]) => p.connected)
-    .map(([id, p]) => ({ id, name: p.name, score: p.score, found: p.found, time: p.found ? p.lastTime : null }))
+    .map(([id, p]) => ({ id, name: p.name, score: p.score, found: p.found, time: p.found ? p.lastTime : null, away: !p.connected }))
     .sort((a, b) => b.score - a.score);
+}
+
+/* ---------- RECONNEXION ----------
+   Un téléphone en veille ou un Wi-Fi qui coupe ne doit pas faire perdre ses points.
+   Chaque navigateur envoie un identifiant permanent (pid, stocké en localStorage).
+   À la déconnexion, le joueur est seulement marqué absent et gardé RECO_DELAI ms ;
+   s'il revient (même pid), on lui rend sa place, son score et l'état de la partie. */
+const RECO_DELAI = +process.env.RECO_DELAI_MS || 5 * 60 * 1000; // 5 min (réglable pour les tests)
+
+function cleanPid(pid) {
+  const s = String(pid || '');
+  return /^[a-zA-Z0-9-]{8,64}$/.test(s) ? s : null;
+}
+
+function findByPid(room, pid) {
+  if (!pid) return null;
+  for (const [id, p] of room.players.entries()) if (p.pid === pid) return [id, p];
+  return null;
+}
+
+// le joueur change de socket : on déplace son entrée sous le nouvel id
+function rekeyPlayer(room, oldId, newId) {
+  const p = room.players.get(oldId);
+  room.players.delete(oldId);
+  room.players.set(newId, p);
+  if (room.hostId === oldId) room.hostId = newId;
+  for (const g of room.guesses || []) if (g.id === oldId) g.id = newId;
+  return p;
+}
+
+function deleteRoom(room) {
+  clearTimers(room);
+  for (const p of room.players.values()) clearTimeout(p.purge);
+  rooms.delete(room.code);
+}
+
+function roundPayload(room) {
+  return {
+    prompt: room.current.q,
+    visual: room.current.visual || null,
+    zoom: room.current.zoom || null,
+    theme: room.current.theme,
+    themeEmoji: room.current.themeEmoji,
+    duration: room.settings.duration,
+    endsAt: room.roundEndsAt,
+    players: publicPlayers(room),
+    scoring: { n: activeCount(room), next: nextPoints(room) },
+  };
 }
 
 function themeList() {
@@ -176,17 +225,7 @@ function startRound(room) {
   room.roundEndsAt = room.roundStart + dur;
   room.guesses = []; // réponses données pendant CE round (reset à chaque question)
 
-  io.to(room.code).emit('round', {
-    prompt: room.current.q,
-    visual: room.current.visual || null,
-    zoom: room.current.zoom || null,
-    theme: room.current.theme,
-    themeEmoji: room.current.themeEmoji,
-    duration: room.settings.duration,
-    endsAt: room.roundEndsAt,
-    players: publicPlayers(room),
-    scoring: { n: activeCount(room), next: nextPoints(room) },
-  });
+  io.to(room.code).emit('round', roundPayload(room));
 
   if (room.settings.hints) {
     room.timers.hint = setTimeout(() => {
@@ -232,14 +271,15 @@ function endRound(room) {
   clearTimers(room);
   room.state = 'reveal';
   const players = publicPlayers(room);
-  io.to(room.code).emit('reveal', {
+  room.lastReveal = {
     answer: room.current.a,
     detail: room.current.detail || null,
     // image zoomée pendant la manche → on renvoie l'image pour l'afficher en entier au reveal
     fullVisual: room.current.zoom ? room.current.visual : null,
     players,
     guesses: room.guesses, // au reveal, tout le monde voit toutes les réponses en clair
-  });
+  };
+  io.to(room.code).emit('reveal', room.lastReveal);
 
   const winner = players.find((p) => p.score >= room.settings.target);
   room.timers.next = setTimeout(() => {
@@ -258,7 +298,7 @@ io.on('connection', (socket) => {
 
   socket.emit('themes', themeList());
 
-  socket.on('createRoom', ({ name }, cb) => {
+  socket.on('createRoom', ({ name, pid }, cb) => {
     const code = makeCode();
     const room = {
       code,
@@ -273,37 +313,71 @@ io.on('connection', (socket) => {
       firstFound: false,
       timers: {},
     };
+    room.ownerPid = cleanPid(pid); // le créateur récupère le rôle d'hôte s'il revient
     rooms.set(code, room);
-    joinPlayer(socket, room, name);
+    joinPlayer(socket, room, name, pid);
     cb && cb({ ok: true, code });
   });
 
-  socket.on('joinRoom', ({ code, name }, cb) => {
+  socket.on('joinRoom', ({ code, name, pid }, cb) => {
     const room = rooms.get(String(code || '').toUpperCase().trim());
     if (!room) return cb && cb({ ok: false, error: 'Salon introuvable. Vérifie le code.' });
-    joinPlayer(socket, room, name);
+    joinPlayer(socket, room, name, pid);
     cb && cb({ ok: true, code: room.code });
   });
 
-  function joinPlayer(socket, room, name) {
+  // retour automatique d'un joueur (page rechargée, réseau revenu) : uniquement
+  // s'il était déjà dans ce salon, sinon le client repart à l'accueil
+  socket.on('rejoinRoom', ({ code, pid }, cb) => {
+    const room = rooms.get(String(code || '').toUpperCase().trim());
+    const found = room && findByPid(room, cleanPid(pid));
+    if (!found || found[1].connected) return cb && cb({ ok: false });
+    joinPlayer(socket, room, found[1].name, pid);
+    cb && cb({ ok: true, code: room.code });
+  });
+
+  function joinPlayer(socket, room, name, rawPid) {
     const cleanName = String(name || 'Joueur').trim().slice(0, 16) || 'Joueur';
+    const pid = cleanPid(rawPid);
     socket.join(room.code);
     socket.data.room = room.code;
-    room.players.set(socket.id, { name: cleanName, score: 0, found: false, connected: true });
+    const prev = findByPid(room, pid);
+    let player;
+    if (prev && !prev[1].connected) {
+      // même navigateur qui revient : il retrouve sa place et ses points
+      player = rekeyPlayer(room, prev[0], socket.id);
+      clearTimeout(player.purge);
+      player.connected = true;
+      player.name = cleanName;
+      // le créateur du salon reprend la main ; sinon, si l'hôte n'est pas là, celui qui revient la prend
+      const host = room.players.get(room.hostId);
+      if (pid === room.ownerPid || !host || !host.connected) room.hostId = socket.id;
+    } else {
+      // nouveau joueur (ou 2e onglet du même navigateur : on ne vole pas la place)
+      player = { pid: prev ? null : pid, name: cleanName, score: 0, found: false, connected: true };
+      room.players.set(socket.id, player);
+    }
     syncLobby(room);
-    // si une partie est en cours, on envoie le round courant au nouvel arrivant
-    if (room.state === 'question') {
-      socket.emit('round', {
-        prompt: room.current.q,
-        visual: room.current.visual || null,
-        zoom: room.current.zoom || null,
-        theme: room.current.theme,
-        themeEmoji: room.current.themeEmoji,
-        duration: room.settings.duration,
-        endsAt: room.roundEndsAt,
-        players: publicPlayers(room),
-        scoring: { n: activeCount(room), next: nextPoints(room) },
-      });
+    sendCurrentState(socket, room, player);
+  }
+
+  // remet le joueur dans l'état actuel de la partie (arrivée ou retour en cours de jeu)
+  function sendCurrentState(socket, room, player) {
+    if (room.state === 'countdown') {
+      socket.emit('gameStart');
+      socket.emit('countdown', { seconds: Math.max(1, Math.round((room.countdownEndsAt - Date.now()) / 1000)) });
+    } else if (room.state === 'question') {
+      socket.emit('round', roundPayload(room));
+      if (player.found) {
+        socket.emit('found', { id: socket.id, name: player.name, pts: player.lastPts || 0, time: player.lastTime,
+          players: publicPlayers(room), scoring: { n: activeCount(room), next: nextPoints(room) } });
+      }
+      broadcastGuesses(room);
+    } else if (room.state === 'reveal' && room.lastReveal) {
+      socket.emit('round', roundPayload(room));
+      socket.emit('reveal', { ...room.lastReveal, players: publicPlayers(room) });
+    } else if (room.state === 'over') {
+      socket.emit('gameOver', { players: publicPlayers(room) });
     }
   }
 
@@ -340,6 +414,7 @@ io.on('connection', (socket) => {
     clearTimers(room);
     room.state = 'countdown';
     io.to(room.code).emit('countdown', { seconds: 10 });
+    room.countdownEndsAt = Date.now() + 10000;
     room.timers.next = setTimeout(() => startRound(room), 10300);
   });
 
@@ -365,6 +440,7 @@ io.on('connection', (socket) => {
       player.found = true;
       player.score += pts;
       player.lastTime = elapsed;
+      player.lastPts = pts;
       // Point 4+5 : on enregistre la réponse (correcte) avec le temps précis
       room.guesses.push({ id: socket.id, name: player.name, text: cleaned, correct: true, time: elapsed, pts });
       io.to(room.code).emit('found', {
@@ -431,17 +507,28 @@ io.on('connection', (socket) => {
     const room = rooms.get(socket.data.room);
     if (!room) return;
     const player = room.players.get(socket.id);
-    if (player) player.connected = false;
-    room.players.delete(socket.id);
+    if (!player) return;
 
-    if ([...room.players.values()].filter((p) => p.connected).length === 0) {
-      clearTimers(room);
-      rooms.delete(room.code);
-      return;
+    // On ne supprime plus le joueur : il est marqué absent et garde son score.
+    // Sans retour sous RECO_DELAI, il est retiré (et le salon s'il est vide).
+    player.connected = false;
+    const id = socket.id;
+    if (!player.pid) {
+      room.players.delete(id); // sans identifiant (2e onglet…) : impossible de le reconnaître, départ immédiat
+    } else {
+      player.purge = setTimeout(() => {
+        const key = [...room.players.entries()].find(([, p]) => p === player)?.[0];
+        if (key && !player.connected) room.players.delete(key);
+        if (!room.players.size) return deleteRoom(room);
+        if (rooms.get(room.code) === room) syncLobby(room);
+      }, RECO_DELAI);
     }
-    if (socket.id === room.hostId) {
-      room.hostId = [...room.players.keys()][0]; // transfert d'hôte
-    }
+
+    const connected = [...room.players.entries()].filter(([, p]) => p.connected);
+    if (!room.players.size) return deleteRoom(room);
+    if (connected.length && id === room.hostId) room.hostId = connected[0][0]; // transfert d'hôte
+    // tous les joueurs encore là ont trouvé → on n'attend pas l'absent
+    if (room.state === 'question' && connected.length && connected.every(([, p]) => p.found)) endRound(room);
     syncLobby(room);
   });
 });

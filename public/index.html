@@ -115,6 +115,10 @@
   .score-item { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 1rem; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
   .score-item.found { border-color: var(--mint); background: rgba(62,230,196,.1); }
   .score-item.me { border-color: var(--gold); }
+  .score-item.away, .chip.away { opacity: .45; }
+  .net-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: none; justify-content: center; padding: 8px 12px;
+    background: var(--buzzer); color: #fff; font-weight: 800; font-size: .9rem; }
+  .net-banner.show { display: flex; }
   .score-item .rank { color: var(--muted); font-size: .85rem; width: 1.6em; }
   .score-item .sname { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .score-item .pts { color: var(--gold); font-family: 'Bungee', cursive; font-size: 1rem; }
@@ -238,6 +242,7 @@
 <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <button class="skin-toggle" id="skinToggle"></button>
+<div class="net-banner" id="netBanner" role="status">📡 Connexion perdue, reconnexion… tes points sont gardés</div>
 
 <!-- ========== ACCUEIL ========== -->
 <section id="home" class="screen active">
@@ -362,7 +367,32 @@ const socket = io();
 const $ = (id) => document.getElementById(id);
 let state = { isHost: false, myId: null, settings: null, roundEndsAt: 0, duration: 15, gaugeTimer: null, found: false };
 
-socket.on('connect', () => { state.myId = socket.id; });
+/* ---------- RECONNEXION ----------
+   Identifiant permanent du navigateur (pid) + code du dernier salon rejoint.
+   À chaque (re)connexion du socket, si on était dans un salon, on demande à y
+   reprendre sa place : le serveur garde score et position pendant 5 minutes. */
+const PID_KEY = 'rafale_pid', ROOM_KEY = 'rafale_room';
+function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function stored(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+const PID = stored(PID_KEY) || (() => {
+  const id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+  store(PID_KEY, id);
+  return id;
+})();
+
+socket.on('connect', () => {
+  state.myId = socket.id;
+  $('netBanner').classList.remove('show');
+  const code = stored(ROOM_KEY);
+  if (code) socket.emit('rejoinRoom', { code, pid: PID }, (res) => {
+    if (!res || !res.ok) { store(ROOM_KEY, null); show('home'); } // salon fermé entre-temps
+  });
+});
+socket.on('disconnect', () => { $('netBanner').classList.add('show'); });
+// retour au premier plan (téléphone déverrouillé) : on relance la connexion sans attendre
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !socket.connected) socket.connect();
+});
 
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -430,7 +460,7 @@ $('createBtn').onclick = () => {
   const name = $('nameInput').value.trim();
   if (!name) return $('homeErr').textContent = 'Choisis un pseudo d\'abord !';
   savePseudo(name);
-  socket.emit('createRoom', { name }, (res) => { if (res.ok) show('lobby'); });
+  socket.emit('createRoom', { name, pid: PID }, (res) => { if (res.ok) { store(ROOM_KEY, res.code); show('lobby'); } });
 };
 $('joinBtn').onclick = () => {
   const name = $('nameInput').value.trim();
@@ -438,9 +468,9 @@ $('joinBtn').onclick = () => {
   if (!name) return $('homeErr').textContent = 'Choisis un pseudo d\'abord !';
   if (code.length !== 4) return $('homeErr').textContent = 'Le code fait 4 caractères.';
   savePseudo(name);
-  socket.emit('joinRoom', { code, name }, (res) => {
+  socket.emit('joinRoom', { code, name, pid: PID }, (res) => {
     if (!res.ok) $('homeErr').textContent = res.error;
-    else show('lobby');
+    else { store(ROOM_KEY, res.code); if (!$('game').classList.contains('active')) show('lobby'); }
   });
 };
 $('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('joinBtn').click(); });
@@ -511,8 +541,8 @@ socket.on('lobby', (data) => {
   wrap.innerHTML = '';
   for (const p of data.players) {
     const c = document.createElement('span');
-    c.className = 'chip' + (p.id === data.hostId ? ' host' : '');
-    c.textContent = p.name;
+    c.className = 'chip' + (p.id === data.hostId ? ' host' : '') + (p.away ? ' away' : '');
+    c.textContent = (p.away ? '💤 ' : '') + p.name;
     wrap.appendChild(c);
   }
   renderThemes();
@@ -527,6 +557,7 @@ socket.on('lobby', (data) => {
   $('startBtn').textContent = data.settings.themes.length ? 'Lancer la partie' : 'Sélectionne au moins un thème';
   $('waitMsg').style.display = state.isHost ? 'none' : '';
   if (data.state === 'lobby') show('lobby');
+  else if (state.players) renderScores(data.players); // quelqu'un part ou revient en pleine partie
 });
 
 $('roomCode').onclick = () => {
@@ -655,9 +686,9 @@ function renderScores(players) {
   side.innerHTML = '';
   players.forEach((p, i) => {
     const c = document.createElement('div');
-    c.className = 'score-item' + (p.found ? ' found' : '') + (p.id === socket.id ? ' me' : '');
+    c.className = 'score-item' + (p.found ? ' found' : '') + (p.id === socket.id ? ' me' : '') + (p.away ? ' away' : '');
     const medal = ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
-    c.innerHTML = `<span class="rank">${medal}</span><span class="sname">${p.found ? '✅ ' : ''}${esc(p.name)}</span><span class="pts">${p.score}</span>`;
+    c.innerHTML = `<span class="rank">${medal}</span><span class="sname">${p.found ? '✅ ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</span><span class="pts">${p.score}</span>`;
     side.appendChild(c);
   });
   renderSidePlayers();
