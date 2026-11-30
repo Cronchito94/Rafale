@@ -118,9 +118,15 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   (`ownerPid`) récupère le rôle d'hôte à son retour. Un 2e onglet du même navigateur
   est un nouveau joueur sans pid. La room est supprimée quand plus aucun joueur n'y
   reste (après expiration des absents). Le pseudo est mémorisé dans `rafale_pseudo`.
-- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `updateSettings` (hôte),
+- **Pause** (hôte uniquement, bouton ⏸ dans l'en-tête de jeu) : `togglePause` fige
+  décompte, question ou reveal. Tous les minuteurs de jeu passent par `setTimer`, qui
+  retient leur échéance ; `pauseRoom` les suspend, `resumeRoom` les relance avec le
+  temps restant et décale `roundStart` / `roundEndsAt` / `countdownEndsAt`. Réponses
+  refusées pendant la pause. Ne jamais créer de minuteur de jeu avec un `setTimeout`
+  direct, sinon la pause ne le figera pas.
+- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `updateSettings` (hôte),
   `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
-- Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `round`,
+- Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
 
 ## Skin visuel (Noël / classique)

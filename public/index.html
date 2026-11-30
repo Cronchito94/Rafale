@@ -116,6 +116,15 @@
   .score-item.found { border-color: var(--mint); background: rgba(62,230,196,.1); }
   .score-item.me { border-color: var(--gold); }
   .score-item.away, .chip.away { opacity: .45; }
+  .pause-btn { display: none; margin-left: auto; padding: 6px 14px; font-size: .85rem; background: var(--bg2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; }
+  .pause-btn.show { display: inline-block; }
+  .pause-btn.on { background: var(--mint); color: #0d2b24; border-color: var(--mint); }
+  .pause-overlay { position: absolute; inset: 0; z-index: 3; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    background: rgba(10,10,20,.82); backdrop-filter: blur(6px); border-radius: 20px; text-align: center; padding: 16px; }
+  .pause-overlay.show { display: flex; }
+  .pause-icon { font-size: 3rem; line-height: 1; }
+  .pause-title { font-family: 'Bungee', cursive; font-size: clamp(1.4rem, 5vw, 2rem); color: var(--gold); }
+  .pause-sub { color: var(--muted); max-width: 320px; }
   .net-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: none; justify-content: center; padding: 8px 12px;
     background: var(--buzzer); color: #fff; font-weight: 800; font-size: .9rem; }
   .net-banner.show { display: flex; }
@@ -309,6 +318,7 @@
 <section id="game" class="screen">
   <div class="game-top">
     <span class="theme-tag" id="themeTag">—</span>
+    <button class="pause-btn" id="pauseBtn" title="Réservé à l'hôte">⏸ Pause</button>
     <span class="mini-code" id="miniCode"></span>
   </div>
   <div class="game-grid">
@@ -321,6 +331,11 @@
     <div class="gauge-wrap">
       <div class="gauge-head"><span>En jeu pour le prochain</span><span class="gauge-value" id="gaugeValue">100</span></div>
       <div class="gauge"><div class="gauge-fill" id="gaugeFill"></div></div>
+    </div>
+    <div class="pause-overlay" id="pauseOverlay" role="status">
+      <div class="pause-icon">⏸</div>
+      <div class="pause-title">Partie en pause</div>
+      <div class="pause-sub" id="pauseSub">L'hôte relancera la partie dans un instant.</div>
     </div>
     <div class="reveal-banner" id="revealBanner">
       <div class="reveal-label">La réponse était</div>
@@ -534,6 +549,7 @@ function syncSeg(segId, value) {
 /* ---------- LOBBY ---------- */
 socket.on('lobby', (data) => {
   state.isHost = data.hostId === socket.id;
+  refreshPauseBtn();
   state.settings = data.settings;
   $('roomCode').textContent = data.code;
   $('miniCode').textContent = 'Salon ' + data.code;
@@ -556,7 +572,7 @@ socket.on('lobby', (data) => {
   $('startBtn').disabled = !data.settings.themes.length;
   $('startBtn').textContent = data.settings.themes.length ? 'Lancer la partie' : 'Sélectionne au moins un thème';
   $('waitMsg').style.display = state.isHost ? 'none' : '';
-  if (data.state === 'lobby') show('lobby');
+  if (data.state === 'lobby') { setPaused(false); show('lobby'); }
   else if (state.players) renderScores(data.players); // quelqu'un part ou revient en pleine partie
 });
 
@@ -570,6 +586,7 @@ $('startBtn').onclick = () => socket.emit('startGame');
 socket.on('gameStart', () => { show('game'); });
 
 socket.on('countdown', ({ seconds }) => {
+  setPaused(false);
   show('game');
   clearInterval(state.gaugeTimer);
   clearInterval(state.countdownTimer);
@@ -583,6 +600,12 @@ socket.on('countdown', ({ seconds }) => {
   inp.value = ''; inp.disabled = true; inp.classList.remove('locked');
   const vis = $('visual');
   vis.style.display = '';
+  runCountdown(seconds);
+});
+
+function runCountdown(seconds) {
+  const vis = $('visual');
+  clearInterval(state.countdownTimer);
   let n = seconds;
   vis.innerHTML = `<span class="count-num">${n}</span>`;
   state.countdownTimer = setInterval(() => {
@@ -594,7 +617,7 @@ socket.on('countdown', ({ seconds }) => {
       clearInterval(state.countdownTimer);
     }
   }, 1000);
-});
+}
 
 /* ---------- ROUND ---------- */
 /* Les emojis drapeaux ne s'affichent pas sous Windows → on les convertit en images */
@@ -627,6 +650,8 @@ function applyZoom(img, z, endsAt, duration) {
 
 socket.on('round', (r) => {
   show('game');
+  state.zoom = null;
+  setPaused(false);
   state.found = false;
   state.roundEndsAt = r.endsAt;
   state.duration = r.duration;
@@ -642,6 +667,7 @@ socket.on('round', (r) => {
     vis.innerHTML = `<div class="zoom-frame"><img src="${r.visual}" alt=""></div>`;
     vis.style.display = '';
     applyZoom(vis.querySelector('img'), r.zoom, r.endsAt, r.duration);
+    state.zoom = r.zoom;
   } else if (r.visual && (/^https?:\/\//.test(r.visual) || r.visual.startsWith('/img/'))) {
     vis.innerHTML = `<img src="${r.visual}" alt="" style="max-height:230px;max-width:100%;border-radius:12px;border:1px solid var(--line)">`;
     vis.style.display = '';
@@ -677,6 +703,46 @@ function startGauge() {
     if (remaining <= 0) clearInterval(state.gaugeTimer);
   }, 150);
 }
+
+/* ---------- PAUSE ---------- */
+$('pauseBtn').onclick = () => socket.emit('togglePause');
+function refreshPauseBtn() {
+  const b = $('pauseBtn');
+  b.classList.toggle('show', !!state.isHost);
+  b.classList.toggle('on', !!state.paused);
+  b.textContent = state.paused ? '▶ Reprendre' : '⏸ Pause';
+  $('pauseSub').textContent = state.isHost
+    ? 'Clique sur « Reprendre » quand tout le monde est prêt.'
+    : 'L\'hôte relancera la partie dans un instant.';
+}
+function setPaused(on) {
+  state.paused = on;
+  $('pauseOverlay').classList.toggle('show', on);
+  refreshPauseBtn();
+}
+socket.on('paused', (info) => {
+  setPaused(info.paused);
+  const img = document.querySelector('#visual .zoom-frame img');
+  const inp = $('answerInput');
+  if (info.paused) {
+    clearInterval(state.gaugeTimer);
+    clearInterval(state.countdownTimer);
+    if (info.state === 'question') {
+      $('gaugeFill').style.width = (info.left / (state.duration * 1000) * 100) + '%';
+      inp.disabled = true;
+      if (img) { const t = getComputedStyle(img).transform; img.style.transition = 'none'; img.style.transform = t; } // zoom figé
+    }
+    if (info.state === 'countdown' && info.countdown) $('visual').innerHTML = `<span class="count-num">${info.countdown}</span>`;
+  } else {
+    if (info.state === 'question') {
+      state.roundEndsAt = info.endsAt;
+      startGauge();
+      if (!state.found) { inp.disabled = false; inp.focus(); }
+      if (img && state.zoom) applyZoom(img, state.zoom, info.endsAt, state.duration);
+    }
+    if (info.state === 'countdown' && info.countdown) runCountdown(info.countdown);
+  }
+});
 
 socket.on('hint', ({ hint }) => { $('hintLine').textContent = hint; });
 
@@ -815,6 +881,7 @@ socket.on('reveal', (r) => {
 });
 
 socket.on('gameOver', ({ players }) => {
+  setPaused(false);
   const list = $('podiumList');
   list.innerHTML = '';
   const medals = ['🥇', '🥈', '🥉'];

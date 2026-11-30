@@ -179,6 +179,64 @@ function clearTimers(room) {
     clearTimeout(room.timers[k]);
     room.timers[k] = null;
   }
+  room.due = {};
+  room.pause = null; // repartir de zéro (nouvelle partie, retour au salon) annule une pause
+}
+
+// Tous les minuteurs de jeu passent par ici : on retient leur échéance pour
+// pouvoir les figer (pause) puis les relancer avec le temps qu'il leur restait.
+function setTimer(room, key, fn, ms) {
+  clearTimeout(room.timers[key]);
+  room.due = room.due || {};
+  room.due[key] = { fn, at: Date.now() + ms };
+  room.timers[key] = setTimeout(() => {
+    delete room.due[key];
+    room.timers[key] = null;
+    fn();
+  }, ms);
+}
+
+/* ---------- PAUSE ----------
+   L'hôte peut figer la partie (décompte, question ou reveal), par exemple le temps
+   qu'un joueur déconnecté revienne. Les minuteurs sont suspendus, les réponses
+   refusées ; à la reprise, chrono et points repartent exactement où ils étaient. */
+const PAUSABLE = ['countdown', 'question', 'reveal'];
+
+function pauseRoom(room) {
+  if (room.pause || !PAUSABLE.includes(room.state)) return;
+  const now = Date.now();
+  room.pause = {
+    at: now,
+    timers: Object.entries(room.due || {}).map(([key, d]) => ({ key, fn: d.fn, left: Math.max(0, d.at - now) })),
+  };
+  for (const k of Object.keys(room.timers)) { clearTimeout(room.timers[k]); room.timers[k] = null; }
+  room.due = {};
+  io.to(room.code).emit('paused', pauseInfo(room));
+}
+
+function resumeRoom(room) {
+  if (!room.pause) return;
+  const { at, timers } = room.pause;
+  const d = Date.now() - at;
+  // on décale toutes les échéances de la durée de la pause
+  room.roundStart += d;
+  room.roundEndsAt += d;
+  if (room.countdownEndsAt) room.countdownEndsAt += d;
+  room.pause = null;
+  for (const t of timers) setTimer(room, t.key, t.fn, t.left);
+  io.to(room.code).emit('paused', pauseInfo(room));
+}
+
+// ce dont le client a besoin pour figer / relancer son affichage
+function pauseInfo(room) {
+  const now = room.pause ? room.pause.at : Date.now();
+  return {
+    paused: !!room.pause,
+    state: room.state,
+    endsAt: room.roundEndsAt,                       // question : nouvelle fin du chrono
+    left: Math.max(0, room.roundEndsAt - now),       // question : temps restant figé
+    countdown: room.state === 'countdown' ? Math.max(1, Math.round((room.countdownEndsAt - now) / 1000)) : null,
+  };
 }
 
 function buildDeck(room) {
@@ -224,18 +282,20 @@ function startRound(room) {
   room.roundStart = Date.now();
   room.roundEndsAt = room.roundStart + dur;
   room.guesses = []; // réponses données pendant CE round (reset à chaque question)
+  room.hint = null;
 
   io.to(room.code).emit('round', roundPayload(room));
 
   if (room.settings.hints) {
-    room.timers.hint = setTimeout(() => {
+    setTimer(room, 'hint', () => {
       if (room.state !== 'question') return;
       const ans = room.current.a;
       const hint = ans[0] + ans.slice(1).replace(/[^ \-']/g, '·');
+      room.hint = hint;
       io.to(room.code).emit('hint', { hint });
     }, dur * 0.55);
   }
-  room.timers.end = setTimeout(() => endRound(room), dur);
+  setTimer(room, 'end', () => endRound(room), dur);
 }
 
 function activeCount(room) {
@@ -282,7 +342,7 @@ function endRound(room) {
   io.to(room.code).emit('reveal', room.lastReveal);
 
   const winner = players.find((p) => p.score >= room.settings.target);
-  room.timers.next = setTimeout(() => {
+  setTimer(room, 'next', () => {
     if (winner) {
       room.state = 'over';
       io.to(room.code).emit('gameOver', { players });
@@ -365,9 +425,10 @@ io.on('connection', (socket) => {
   function sendCurrentState(socket, room, player) {
     if (room.state === 'countdown') {
       socket.emit('gameStart');
-      socket.emit('countdown', { seconds: Math.max(1, Math.round((room.countdownEndsAt - Date.now()) / 1000)) });
+      socket.emit('countdown', { seconds: pauseInfo(room).countdown || 1 });
     } else if (room.state === 'question') {
       socket.emit('round', roundPayload(room));
+      if (room.hint) socket.emit('hint', { hint: room.hint });
       if (player.found) {
         socket.emit('found', { id: socket.id, name: player.name, pts: player.lastPts || 0, time: player.lastTime,
           players: publicPlayers(room), scoring: { n: activeCount(room), next: nextPoints(room) } });
@@ -379,6 +440,7 @@ io.on('connection', (socket) => {
     } else if (room.state === 'over') {
       socket.emit('gameOver', { players: publicPlayers(room) });
     }
+    if (room.pause) socket.emit('paused', pauseInfo(room));
   }
 
   function syncLobby(room) {
@@ -415,12 +477,12 @@ io.on('connection', (socket) => {
     room.state = 'countdown';
     io.to(room.code).emit('countdown', { seconds: 10 });
     room.countdownEndsAt = Date.now() + 10000;
-    room.timers.next = setTimeout(() => startRound(room), 10300);
+    setTimer(room, 'next', () => startRound(room), 10300);
   });
 
   socket.on('answer', (text) => {
     const room = rooms.get(socket.data.room);
-    if (!room || room.state !== 'question') return;
+    if (!room || room.state !== 'question' || room.pause) return;
     const player = room.players.get(socket.id);
     if (!player || player.found) return;
 
@@ -492,6 +554,12 @@ io.on('connection', (socket) => {
     } else {
       io.to(room.code).emit('chat', payload);
     }
+  });
+
+  socket.on('togglePause', () => {
+    const room = rooms.get(socket.data.room);
+    if (!room || socket.id !== room.hostId) return; // réservé à l'hôte
+    room.pause ? resumeRoom(room) : pauseRoom(room);
   });
 
   socket.on('backToLobby', () => {
