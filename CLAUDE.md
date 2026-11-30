@@ -42,6 +42,7 @@ npm install && npm start   # → http://localhost:8091
 | `public/index.html` | Toute l'appli joueur (accueil, lobby, jeu, podium) : HTML + CSS + JS inline. |
 | `public/admin.html` | Éditeur de questions (`/admin`, protégé par mot de passe). |
 | `public/preview.html` | Prévisualisation (`/preview`). |
+| `public/skin.css`, `public/skin.js` | Habillage Noël / classique, partagé par les 3 pages. |
 | `public/img/` | Images locales des questions (volume Docker, persistant). |
 | `questions/*.json` | Un fichier = un thème. Volume Docker, éditable à chaud. |
 | `fetch-images.js` | Script d'import d'images (monté en direct dans le conteneur). |
@@ -144,11 +145,14 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
 
 ## Skin visuel (Noël / classique)
 
-`public/index.html` a deux habillages : `noel` (défaut : couleurs sapin/rouge, guirlande,
-neige) et `classique` (l'ancien look violet). Bouton en bas à droite (masqué pendant les
-questions), choix mémorisé par navigateur (`localStorage`, clé `rafale_skin`). Pour
-revenir au classique par défaut après les fêtes : `SKIN_DEFAUT = 'classique'` dans le
-`<script>` du `<head>`. Le CSS du skin est sous `html[data-skin="noel"]`.
+Partagé par les 3 pages (jeu, `/admin`, `/preview`) via `public/skin.css` et
+`public/skin.js`, chargés dans le `<head>` de chacune. Deux habillages : `noel` (défaut :
+couleurs sapin/rouge, guirlande, neige) et `classique` (l'ancien look violet, resté dans
+le `:root` de chaque page). `skin.js` pose `html[data-skin]` avant le rendu et ajoute
+guirlande, neige et bouton de bascule (bas à droite, masqué pendant les questions via
+`body.in-game`). Choix mémorisé par navigateur (`localStorage`, clé `rafale_skin`),
+commun aux 3 pages. Pour revenir au classique par défaut après les fêtes :
+`SKIN_DEFAUT = 'classique'` dans `public/skin.js`, puis rebuild.
 
 ## API admin (`/api/*`)
 

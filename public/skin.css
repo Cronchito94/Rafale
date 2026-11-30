@@ -1,0 +1,44 @@
+/* ============================================================
+   SKIN NOËL — partagé par le jeu (index), l'éditeur (/admin) et l'aperçu (/preview).
+   Activé par html[data-skin="noel"] (posé par skin.js). Les pages gardent leurs
+   couleurs « classique » dans :root ; ce fichier ne fait que les surcharger.
+   ============================================================ */
+  html[data-skin="noel"] {
+    --bg: #0b1d18; --bg2: #11302a; --panel: #163a32; --ink: #fffaf0; --muted: #a8cbbd;
+    --buzzer: #e5323e; --gold: #ffd35c; --mint: #8ee6a8; --line: #2b5c4d;
+  }
+  html[data-skin="noel"] body { padding-top: 34px; background: radial-gradient(1200px 700px at 50% -10%, #1d4a3d 0%, var(--bg) 60%); }
+  html[data-skin="noel"] .logo { text-shadow: 4px 4px 0 var(--buzzer), 8px 8px 0 rgba(229,50,62,.25); }
+  html[data-skin="noel"] .logo::before { content: '🎄'; display: block; font-size: .55em; text-shadow: none; margin-bottom: 6px; }
+  html[data-skin="noel"] .reveal-banner { background: rgba(9,26,21,.95); }
+  html[data-skin="noel"] #startBtn { background: var(--buzzer); color: #fff; }
+  html[data-skin="noel"] .tagline::after { content: ' 🎁 Joyeux\a0Noël\a0!'; color: var(--gold); }
+  .screen { position: relative; z-index: 1; }
+
+  /* guirlande lumineuse en haut de page */
+  .garland { display: none; position: fixed; top: 0; left: 0; right: 0; height: 26px; z-index: 2; pointer-events: none;
+    justify-content: space-around; border-top: 2px solid #2f4a3c; overflow: hidden; }
+  html[data-skin="noel"] .garland { display: flex; }
+  .garland i { width: 10px; height: 15px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; margin-top: 4px;
+    animation: bulb 1.6s ease-in-out infinite; }
+  .garland i:nth-child(4n+1) { background: #ff4757; color: #ff4757; }
+  .garland i:nth-child(4n+2) { background: #ffd35c; color: #ffd35c; animation-delay: .4s; }
+  .garland i:nth-child(4n+3) { background: #4fd1ff; color: #4fd1ff; animation-delay: .8s; }
+  .garland i:nth-child(4n)   { background: #8ee6a8; color: #8ee6a8; animation-delay: 1.2s; }
+  @media (max-width: 600px) { .garland i:nth-child(n+19) { display: none; } }
+  @keyframes bulb { 0%,100% { opacity: 1; box-shadow: 0 0 10px 2px currentColor; } 50% { opacity: .35; box-shadow: none; } }
+
+  /* neige (derrière les panneaux, ne gêne pas les clics) */
+  .snow { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  html[data-skin="noel"] .snow { display: block; }
+  .snow span { position: absolute; top: -10px; color: #fff; opacity: .7; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(var(--drift, 30px), 105vh) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .snow, .garland i { animation: none !important; } .snow { display: none !important; } }
+
+  /* bouton de bascule du skin */
+  .skin-toggle { position: fixed; right: 12px; bottom: 12px; z-index: 5; padding: 8px 14px; font-size: .85rem;
+    background: var(--panel); color: var(--ink); border: 2px solid var(--line); border-radius: 999px; }
+  body.in-game .skin-toggle { display: none; } /* pas pendant les questions : il gênerait la saisie sur mobile */
+
+/* éditeur et aperçu : le contenu passe au-dessus de la neige */
+.wrap { position: relative; z-index: 1; }
