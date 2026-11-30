@@ -336,6 +336,13 @@ function pointsFor(room, n, rank) {
    toujours la somme des scores de ses membres (en 'equipe', les suivants marquent 0). */
 const TEAM_MAX = 4;
 const TEAM_NAMES = ['Rennes', 'Lutins', 'Flocons', 'Étoiles']; // noms par défaut, renommables dans le salon
+// icônes au choix de l'hôte : uniquement dans cette palette (même liste côté client, TEAM_ICONS)
+const TEAM_ICONS = [
+  '🦌', '🧝', '❄️', '⭐', '🎅', '🤶', '⛄', '🎄', '🎁', '🔔', '🍪', '🕯️',
+  '🐻‍❄️', '🐧', '🦊', '🐺', '🦁', '🐯', '🐼', '🐸', '🐙', '🦄', '🐉', '🦖',
+  '🚀', '⚡', '🔥', '💎', '👑', '🎯', '🎸', '🍕', '🌮', '🍩', '⚽', '🏆',
+];
+const TEAM_ICONS_DEFAUT = ['🦌', '🧝', '❄️', '⭐'];
 const teamsOn = (room) => !!(room.settings.teams && room.settings.teams.on);
 const teamRule = (room) => (teamsOn(room) ? room.settings.teams.rule : null);
 
@@ -437,7 +444,7 @@ io.on('connection', (socket) => {
       players: new Map(),
       // thème Noël coché par défaut s'il existe (soirée de Noël), sinon le premier thème
       settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true,
-        teams: { on: false, count: 2, rule: 'equipe', names: [...TEAM_NAMES] } },
+        teams: { on: false, count: 2, rule: 'equipe', names: [...TEAM_NAMES], icons: [...TEAM_ICONS_DEFAUT] } },
       deck: [],
       current: null,
       roundEndsAt: 0,
@@ -565,6 +572,18 @@ io.on('connection', (socket) => {
     if (socket.id !== room.hostId && player.team !== t) return;
     const clean = String(name || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
     room.settings.teams.names[t] = clean || TEAM_NAMES[t];
+    syncLobby(room);
+  });
+
+  // icône d'une équipe : réservé à l'hôte, choisie dans la palette TEAM_ICONS
+  socket.on('setTeamIcon', ({ team, icon } = {}) => {
+    const room = rooms.get(socket.data.room);
+    if (!room || socket.id !== room.hostId || room.state !== 'lobby' || !teamsOn(room)) return;
+    const t = parseInt(team, 10);
+    if (!(t >= 0 && t < TEAM_MAX) || !TEAM_ICONS.includes(icon)) return;
+    const icons = room.settings.teams.icons;
+    if (icons.some((ic, i) => i !== t && i < room.settings.teams.count && ic === icon)) return; // déjà prise
+    icons[t] = icon;
     syncLobby(room);
   });
 

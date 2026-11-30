@@ -138,7 +138,10 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   Flocons, Étoiles), renommables dans le salon via `renameTeam` par l'hôte ou un membre
   de l'équipe (20 car. max, vide = nom par défaut). Toujours échapper ces noms à
   l'affichage (`teamLabel`) : ils sont saisis par les joueurs.
-- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `renameTeam`, `shuffleTeams`, `updateSettings` (hôte),
+  Icônes : `settings.teams.icons`, choisies par l'hôte seul (`setTeamIcon`) dans la
+  palette `TEAM_ICONS` (même liste dans server.js et index.html — les garder
+  synchronisées) ; une icône déjà prise par une autre équipe est refusée.
+- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `renameTeam`, `setTeamIcon`, `shuffleTeams`, `updateSettings` (hôte),
   `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
 - Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.

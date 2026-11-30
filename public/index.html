@@ -126,11 +126,17 @@
   .team-col { border: 2px solid var(--tc); border-radius: 14px; padding: 10px; background: var(--bg2); display: flex; flex-direction: column; gap: 6px; }
   .team-col.mine { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent); }
   .team-col h4 { font-size: 1rem; color: var(--tc); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .team-col h4 > span:first-child { flex: 1; overflow-wrap: anywhere; }
+  .team-col h4 .team-name { flex: 1; overflow-wrap: anywhere; }
   .team-col .team-count { color: var(--muted); font-size: .85rem; }
   .team-col .team-edit { background: transparent; padding: 2px 6px; font-size: .85rem; border-radius: 8px; }
   .team-col .team-edit:hover { background: var(--panel); }
   .team-name-input { flex: 1; padding: 6px 8px !important; font-size: .95rem !important; border-color: var(--tc) !important; }
+  .team-col .team-icon { background: var(--panel); border: 1px dashed var(--tc); padding: 2px 6px; font-size: 1.1rem; border-radius: 8px; line-height: 1.2; }
+  .icon-picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
+  .icon-picker button { background: transparent; padding: 4px 0; font-size: 1.15rem; border-radius: 6px; }
+  .icon-picker button:hover:not(:disabled) { background: var(--bg2); }
+  .icon-picker button.cur { background: var(--tc); }
+  .icon-picker button:disabled { opacity: .25; }
   .team-col .mem { font-weight: 600; font-size: .9rem; }
   .team-col .mem.away { opacity: .45; }
   .team-col .join { padding: 6px 10px; font-size: .8rem; background: var(--tc); color: #fff; margin-top: auto; }
@@ -693,7 +699,15 @@ const TEAMS = [
 const teamsOn = () => !!(state.settings && state.settings.teams && state.settings.teams.on);
 // nom choisi dans le salon (sinon nom par défaut), toujours échappé : il vient des joueurs
 const teamName = (i) => ((state.settings && state.settings.teams && state.settings.teams.names) || [])[i] || TEAMS[i].name;
-const teamLabel = (i) => `${TEAMS[i].emoji} ${esc(teamName(i))}`;
+const teamIcon = (i) => ((state.settings && state.settings.teams && state.settings.teams.icons) || [])[i] || TEAMS[i].emoji;
+const teamLabel = (i) => `${teamIcon(i)} ${esc(teamName(i))}`;
+// palette proposée à l'hôte (même liste que TEAM_ICONS dans server.js)
+const TEAM_ICONS = [
+  '🦌', '🧝', '❄️', '⭐', '🎅', '🤶', '⛄', '🎄', '🎁', '🔔', '🍪', '🕯️',
+  '🐻‍❄️', '🐧', '🦊', '🐺', '🦁', '🐯', '🐼', '🐸', '🐙', '🦄', '🐉', '🦖',
+  '🚀', '⚡', '🔥', '💎', '👑', '🎯', '🎸', '🍕', '🌮', '🍩', '⚽', '🏆',
+];
+state.iconPick = null; // équipe dont l'hôte choisit l'icône
 
 // renommage d'une équipe : brouillon gardé à part pour survivre aux rafraîchissements du salon
 state.teamEdit = null; // { i, value }
@@ -740,14 +754,28 @@ function renderTeamsLobby(players) {
     const editing = state.teamEdit && state.teamEdit.i === i;
     const head = editing
       ? `<input type="text" class="team-name-input" maxlength="20" aria-label="Nom de l'équipe">`
-      : `<span>${teamLabel(i)}</span>${canEdit ? `<button class="team-edit" data-t="${i}" title="Renommer l'équipe">✏️</button>` : ''}`;
-    col.innerHTML = `<h4>${head}<span class="team-count">${members.length}</span></h4>` +
+      : (state.isHost
+          ? `<button class="team-icon" data-t="${i}" title="Changer l'icône">${teamIcon(i)}</button><span class="team-name">${esc(teamName(i))}</span>`
+          : `<span class="team-name">${teamLabel(i)}</span>`) +
+        (canEdit ? `<button class="team-edit" data-t="${i}" title="Renommer l'équipe">✏️</button>` : '');
+    // palette d'icônes (hôte) : celles déjà prises par une autre équipe sont grisées
+    const taken = Array.from({ length: t.count }, (_, k) => k !== i && teamIcon(k));
+    const picker = state.isHost && state.iconPick === i
+      ? `<div class="icon-picker">${TEAM_ICONS.map((ic) => `<button data-t="${i}" data-ic="${ic}"${taken.includes(ic) ? ' disabled' : ''}${ic === teamIcon(i) ? ' class="cur"' : ''}>${ic}</button>`).join('')}</div>`
+      : '';
+    col.innerHTML = `<h4>${head}<span class="team-count">${members.length}</span></h4>` + picker +
       (members.length ? members.map((p) => `<div class="mem${p.away ? ' away' : ''}">${p.id === state.hostId ? '👑 ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</div>`).join('') : '<div class="empty">Personne pour l\'instant</div>') +
       (mine ? '' : `<button class="join" data-t="${i}">Rejoindre</button>`);
     grid.appendChild(col);
   }
   grid.querySelectorAll('.join').forEach((b) => { b.onclick = () => socket.emit('chooseTeam', +b.dataset.t); });
   grid.querySelectorAll('.team-edit').forEach((b) => { b.onclick = () => startTeamEdit(+b.dataset.t); });
+  grid.querySelectorAll('.team-icon').forEach((b) => {
+    b.onclick = () => { state.iconPick = state.iconPick === +b.dataset.t ? null : +b.dataset.t; renderTeamsLobby(state.lobbyPlayers); };
+  });
+  grid.querySelectorAll('.icon-picker button').forEach((b) => {
+    b.onclick = () => { socket.emit('setTeamIcon', { team: +b.dataset.t, icon: b.dataset.ic }); state.iconPick = null; renderTeamsLobby(state.lobbyPlayers); };
+  });
   const inp = grid.querySelector('.team-name-input');
   if (inp) {
     inp.value = state.teamEdit.value;
