@@ -573,10 +573,6 @@
       ]
     },
     {
-      "q": "Quelle est la plus grande ville de France par sa population ?",
-      "a": "Paris"
-    },
-    {
       "q": "Quel fleuve traverse Londres ?",
       "a": "Tamise",
       "accept": [
@@ -600,10 +596,6 @@
       "accept": [
         "l'Australie"
       ]
-    },
-    {
-      "q": "En quelle année a eu lieu la prise de la Bastille ?",
-      "a": "1789"
     },
     {
       "q": "Qui était l'empereur des Français vaincu à Waterloo ?",
@@ -945,13 +937,6 @@
       "a": "tigre",
       "accept": [
         "le tigre"
-      ]
-    },
-    {
-      "q": "Quelle étoile est la plus proche de la Terre ?",
-      "a": "Soleil",
-      "accept": [
-        "le Soleil"
       ]
     },
     {
@@ -1352,13 +1337,6 @@
       ]
     },
     {
-      "q": "Quel sport se joue à Wimbledon ?",
-      "a": "tennis",
-      "accept": [
-        "le tennis"
-      ]
-    },
-    {
       "q": "Dans quel sport marque-t-on un « strike » ?",
       "a": "bowling",
       "accept": [
@@ -1625,13 +1603,6 @@
       ]
     },
     {
-      "q": "Quel océan de sable recouvre une grande partie de l'Algérie et de la Libye ?",
-      "a": "Sahara",
-      "accept": [
-        "le Sahara"
-      ]
-    },
-    {
       "q": "Quel est l'hymne national de la France ?",
       "a": "La Marseillaise",
       "accept": [
@@ -1766,13 +1737,6 @@
       "a": "Lion",
       "accept": [
         "le Lion"
-      ]
-    },
-    {
-      "q": "Combien de minutes y a-t-il dans une heure ?",
-      "a": "60",
-      "accept": [
-        "soixante"
       ]
     },
     {

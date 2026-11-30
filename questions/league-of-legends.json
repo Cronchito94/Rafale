@@ -450,14 +450,6 @@
       ]
     },
     {
-      "q": "Quel monstre épique bleu et violet donne un buff d'attaque et de dégâts à toute l'équipe ?",
-      "a": "Baron Nashor",
-      "accept": [
-        "Baron",
-        "Nashor"
-      ]
-    },
-    {
       "q": "Quel dragon élémentaire, obtenu après 4 dragons, donne un énorme bonus de statistiques ?",
       "a": "Dragon ancestral",
       "accept": [
