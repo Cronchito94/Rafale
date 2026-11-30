@@ -11,6 +11,8 @@ services:
     volumes:
       # questions et images persistent hors du conteneur ET restent modifiables via /admin
       - ./questions:/app/questions
+      # questions du mode « Grand Sondage » (éditables à chaud, comme les thèmes)
+      - ./sondages:/app/sondages
       - ./public/img:/app/public/img
       # script d'import monté en direct : plus besoin de rebuild pour le mettre à jour
       - ./fetch-images.js:/app/fetch-images.js:ro

@@ -1,0 +1,279 @@
+{
+  "id": "sondages",
+  "name": "Grand Sondage — Noël & vie quotidienne",
+  "emoji": "📊",
+  "note": "Scores = estimations de popularité sur 100, pas un vrai sondage.",
+  "questions": [
+    { "q": "Citez un plat qu'on mange au réveillon de Noël.", "answers": [
+      { "a": "Dinde", "pts": 30, "accept": ["la dinde", "dinde aux marrons"] },
+      { "a": "Foie gras", "pts": 24, "accept": ["foie-gras", "le foie gras"] },
+      { "a": "Huîtres", "pts": 15, "accept": ["huitre", "huitres", "les huitres"] },
+      { "a": "Saumon", "pts": 10, "accept": ["saumon fumé", "le saumon"] },
+      { "a": "Chapon", "pts": 7, "accept": ["le chapon"] },
+      { "a": "Escargots", "pts": 5, "accept": ["escargot", "les escargots"] },
+      { "a": "Bûche", "pts": 4, "accept": ["buche", "buche de noel", "la buche"] },
+      { "a": "Fruits de mer", "pts": 3, "accept": ["fruit de mer", "crevettes", "homard"] }
+    ]},
+    { "q": "Citez quelque chose qu'on accroche au sapin de Noël.", "answers": [
+      { "a": "Boules", "pts": 38, "accept": ["boule", "les boules", "boules de noel"] },
+      { "a": "Guirlande", "pts": 25, "accept": ["guirlandes", "guirlande lumineuse", "lumières", "lumiere"] },
+      { "a": "Étoile", "pts": 15, "accept": ["etoile", "une etoile", "l'etoile"] },
+      { "a": "Cheveux d'ange", "pts": 7, "accept": ["cheveu d'ange", "cheveux d ange"] },
+      { "a": "Sucres d'orge", "pts": 6, "accept": ["sucre d'orge", "sucre d orge", "sucres d orge", "canne en sucre"] },
+      { "a": "Ange", "pts": 5, "accept": ["anges", "un ange"] },
+      { "a": "Chocolats", "pts": 4, "accept": ["chocolat", "papillotes", "papillote"] }
+    ]},
+    { "q": "Citez un cadeau qu'on offre souvent à Noël.", "answers": [
+      { "a": "Jouet", "pts": 26, "accept": ["jouets", "jeux", "jeu"] },
+      { "a": "Livre", "pts": 18, "accept": ["livres", "bouquin", "BD"] },
+      { "a": "Parfum", "pts": 15, "accept": ["parfums", "eau de toilette"] },
+      { "a": "Vêtements", "pts": 12, "accept": ["vetement", "vetements", "habits", "pull", "pyjama"] },
+      { "a": "Chocolats", "pts": 10, "accept": ["chocolat", "boite de chocolats"] },
+      { "a": "Jeu vidéo", "pts": 9, "accept": ["jeux video", "console", "jeu video"] },
+      { "a": "Bijou", "pts": 6, "accept": ["bijoux", "collier", "bague"] }
+    ]},
+    { "q": "Citez un film qu'on regarde à Noël.", "answers": [
+      { "a": "Maman j'ai raté l'avion", "pts": 35, "accept": ["maman jai rate lavion", "home alone", "maman j'ai rate l'avion"] },
+      { "a": "Le Père Noël est une ordure", "pts": 20, "accept": ["pere noel est une ordure", "le pere noel est une ordure"] },
+      { "a": "Le Grinch", "pts": 14, "accept": ["grinch"] },
+      { "a": "Love Actually", "pts": 8, "accept": ["love actualy"] },
+      { "a": "L'Étrange Noël de monsieur Jack", "pts": 7, "accept": ["l'etrange noel de monsieur jack", "etrange noel de monsieur jack", "monsieur jack", "l etrange noel de mr jack"] },
+      { "a": "Le Pôle Express", "pts": 6, "accept": ["pole express", "le pole express"] },
+      { "a": "La Reine des neiges", "pts": 5, "accept": ["reine des neiges", "frozen"] }
+    ]},
+    { "q": "Citez un personnage ou une figure de Noël.", "answers": [
+      { "a": "Père Noël", "pts": 45, "accept": ["pere noel", "le pere noel", "santa claus", "santa"] },
+      { "a": "Lutin", "pts": 15, "accept": ["lutins", "elfe", "elfes"] },
+      { "a": "Renne", "pts": 12, "accept": ["rennes", "rudolph", "rodolphe"] },
+      { "a": "Mère Noël", "pts": 8, "accept": ["mere noel", "la mere noel"] },
+      { "a": "Jésus", "pts": 7, "accept": ["jesus", "petit jesus", "l'enfant jesus"] },
+      { "a": "Bonhomme de neige", "pts": 6, "accept": ["bonhomme", "bonhomme de neige"] },
+      { "a": "Rois mages", "pts": 4, "accept": ["roi mage", "les rois mages", "mages"] }
+    ]},
+    { "q": "Citez quelque chose qu'on fait le soir du 24 décembre.", "answers": [
+      { "a": "Ouvrir les cadeaux", "pts": 30, "accept": ["cadeaux", "ouvrir cadeaux", "deballer les cadeaux", "ouvrir les cadeaux"] },
+      { "a": "Manger", "pts": 25, "accept": ["repas", "diner", "reveillon", "faire un repas", "le repas"] },
+      { "a": "Aller à la messe", "pts": 12, "accept": ["messe", "messe de minuit", "aller a la messe"] },
+      { "a": "Voir la famille", "pts": 12, "accept": ["famille", "reunion de famille", "voir sa famille"] },
+      { "a": "Boire", "pts": 8, "accept": ["champagne", "trinquer", "boire du champagne"] },
+      { "a": "Chanter", "pts": 5, "accept": ["chants de noel", "chanter des chants"] },
+      { "a": "Regarder un film", "pts": 4, "accept": ["film", "regarder la tele", "tele"] }
+    ]},
+    { "q": "Citez une chanson de Noël.", "answers": [
+      { "a": "Petit Papa Noël", "pts": 30, "accept": ["petit papa noel"] },
+      { "a": "Vive le vent", "pts": 22, "accept": ["vive le vent d'hiver", "jingle bells"] },
+      { "a": "All I Want for Christmas", "pts": 15, "accept": ["all i want for christmas is you", "mariah carey"] },
+      { "a": "Last Christmas", "pts": 10, "accept": ["wham"] },
+      { "a": "Douce nuit", "pts": 7, "accept": ["silent night", "stille nacht"] },
+      { "a": "Mon beau sapin", "pts": 7 },
+      { "a": "Il est né le divin enfant", "pts": 4, "accept": ["il est ne le divin enfant", "le divin enfant"] }
+    ]},
+    { "q": "Citez un dessert de Noël ou des fêtes.", "answers": [
+      { "a": "Bûche", "pts": 48, "accept": ["buche", "buche de noel", "la buche"] },
+      { "a": "Chocolats", "pts": 12, "accept": ["chocolat", "truffes", "truffe"] },
+      { "a": "Pain d'épices", "pts": 10, "accept": ["pain d'epice", "pain d epices"] },
+      { "a": "Galette des rois", "pts": 8, "accept": ["galette"] },
+      { "a": "Panettone", "pts": 6, "accept": ["panetone"] },
+      { "a": "Marrons glacés", "pts": 5, "accept": ["marron glace", "marrons glaces"] },
+      { "a": "Clémentines", "pts": 5, "accept": ["clementine", "clementines", "mandarines", "mandarine"] }
+    ]},
+    { "q": "Citez quelque chose qu'on fait quand il neige.", "answers": [
+      { "a": "Bonhomme de neige", "pts": 35, "accept": ["faire un bonhomme de neige", "bonhomme"] },
+      { "a": "Bataille de boules de neige", "pts": 25, "accept": ["boules de neige", "bataille de neige", "boule de neige"] },
+      { "a": "Luge", "pts": 15, "accept": ["faire de la luge"] },
+      { "a": "Ski", "pts": 10, "accept": ["skier", "faire du ski"] },
+      { "a": "Photos", "pts": 6, "accept": ["prendre des photos", "photo"] },
+      { "a": "Rester au chaud", "pts": 5, "accept": ["rester a la maison", "rester chez soi"] },
+      { "a": "Ange dans la neige", "pts": 4, "accept": ["faire l'ange", "anges dans la neige"] }
+    ]},
+    { "q": "Citez un vêtement qu'on porte en hiver.", "answers": [
+      { "a": "Écharpe", "pts": 26, "accept": ["echarpe", "echarpes", "cache-nez", "cache nez"] },
+      { "a": "Bonnet", "pts": 22, "accept": ["bonnets"] },
+      { "a": "Manteau", "pts": 18, "accept": ["manteaux", "doudoune", "parka", "blouson"] },
+      { "a": "Gants", "pts": 15, "accept": ["gant", "moufles", "moufle"] },
+      { "a": "Pull", "pts": 12, "accept": ["pulls", "pull-over", "sweat", "pull de noel"] },
+      { "a": "Bottes", "pts": 7, "accept": ["botte", "boots", "après-ski", "apres ski"] }
+    ]},
+    { "q": "Citez un animal qu'on associe à l'hiver ou au pôle Nord.", "answers": [
+      { "a": "Ours polaire", "pts": 30, "accept": ["ours blanc", "ours", "ours polaires"] },
+      { "a": "Pingouin", "pts": 22, "accept": ["pingouins", "manchot", "manchots"] },
+      { "a": "Renne", "pts": 20, "accept": ["rennes", "caribou"] },
+      { "a": "Phoque", "pts": 10, "accept": ["phoques", "otarie"] },
+      { "a": "Renard polaire", "pts": 7, "accept": ["renard", "renard arctique"] },
+      { "a": "Loup", "pts": 6, "accept": ["loups"] },
+      { "a": "Chouette", "pts": 5, "accept": ["harfang", "hibou", "chouette des neiges"] }
+    ]},
+    { "q": "Citez une boisson qu'on boit pendant les fêtes.", "answers": [
+      { "a": "Champagne", "pts": 40, "accept": ["champ", "le champagne"] },
+      { "a": "Vin", "pts": 20, "accept": ["vin rouge", "vin blanc"] },
+      { "a": "Vin chaud", "pts": 15 },
+      { "a": "Chocolat chaud", "pts": 10, "accept": ["chocolat", "cacao"] },
+      { "a": "Jus de fruits", "pts": 6, "accept": ["jus", "jus d'orange"] },
+      { "a": "Lait de poule", "pts": 5, "accept": ["eggnog"] },
+      { "a": "Soda", "pts": 4, "accept": ["coca", "coca-cola", "sodas"] }
+    ]},
+    { "q": "Citez une décoration qu'on met dans la maison à Noël (hors sapin).", "answers": [
+      { "a": "Guirlandes lumineuses", "pts": 28, "accept": ["guirlande", "guirlandes", "lumieres", "lumiere"] },
+      { "a": "Crèche", "pts": 20, "accept": ["creche", "santons"] },
+      { "a": "Couronne", "pts": 16, "accept": ["couronne de noel", "couronne de porte"] },
+      { "a": "Bougies", "pts": 12, "accept": ["bougie", "chandelles"] },
+      { "a": "Chaussettes", "pts": 10, "accept": ["chaussette", "bas de noel"] },
+      { "a": "Gui", "pts": 8, "accept": ["le gui", "houx"] },
+      { "a": "Calendrier de l'Avent", "pts": 6, "accept": ["calendrier", "calendrier de l avent"] }
+    ]},
+    { "q": "Citez un pays où il fait très froid.", "answers": [
+      { "a": "Russie", "pts": 30, "accept": ["la russie"] },
+      { "a": "Canada", "pts": 25, "accept": ["le canada"] },
+      { "a": "Norvège", "pts": 12, "accept": ["norvege"] },
+      { "a": "Islande", "pts": 10 },
+      { "a": "Finlande", "pts": 8 },
+      { "a": "Suède", "pts": 7, "accept": ["suede"] },
+      { "a": "Groenland", "pts": 5 }
+    ]},
+    { "q": "Citez une bonne résolution du Nouvel An.", "answers": [
+      { "a": "Faire du sport", "pts": 32, "accept": ["sport", "aller a la salle", "courir"] },
+      { "a": "Arrêter de fumer", "pts": 20, "accept": ["arreter de fumer", "arreter la cigarette", "ne plus fumer"] },
+      { "a": "Manger mieux", "pts": 15, "accept": ["manger sain", "regime", "manger equilibre"] },
+      { "a": "Maigrir", "pts": 12, "accept": ["perdre du poids"] },
+      { "a": "Économiser", "pts": 8, "accept": ["economiser", "faire des economies"] },
+      { "a": "Moins boire", "pts": 7, "accept": ["arreter l'alcool", "boire moins", "dry january"] },
+      { "a": "Lire plus", "pts": 6, "accept": ["lire", "lire davantage"] }
+    ]},
+    { "q": "Citez quelque chose qu'on emporte à la plage.", "answers": [
+      { "a": "Serviette", "pts": 32, "accept": ["serviette de plage", "drap de bain"] },
+      { "a": "Crème solaire", "pts": 24, "accept": ["creme solaire", "creme", "protection solaire"] },
+      { "a": "Maillot de bain", "pts": 14, "accept": ["maillot"] },
+      { "a": "Parasol", "pts": 10 },
+      { "a": "Lunettes de soleil", "pts": 8, "accept": ["lunettes"] },
+      { "a": "Livre", "pts": 6, "accept": ["bouquin", "magazine"] },
+      { "a": "Eau", "pts": 6, "accept": ["bouteille d'eau", "boisson"] }
+    ]},
+    { "q": "Citez un objet qu'on trouve dans une cuisine.", "answers": [
+      { "a": "Réfrigérateur", "pts": 28, "accept": ["frigo", "refrigerateur", "frigidaire"] },
+      { "a": "Four", "pts": 20, "accept": ["micro-ondes", "micro onde", "micro-onde"] },
+      { "a": "Casserole", "pts": 16, "accept": ["casseroles", "poele", "poêle"] },
+      { "a": "Couteau", "pts": 12, "accept": ["couteaux", "couverts", "fourchette"] },
+      { "a": "Plaques", "pts": 10, "accept": ["plaque de cuisson", "gaziniere", "cuisiniere"] },
+      { "a": "Évier", "pts": 8, "accept": ["evier", "lavabo"] },
+      { "a": "Lave-vaisselle", "pts": 6, "accept": ["lave vaisselle"] }
+    ]},
+    { "q": "Citez une raison d'être en retard au travail.", "answers": [
+      { "a": "Embouteillages", "pts": 30, "accept": ["bouchons", "bouchon", "trafic", "circulation", "embouteillage"] },
+      { "a": "Réveil", "pts": 24, "accept": ["reveil", "panne de reveil", "pas entendu le reveil", "panne d'oreiller"] },
+      { "a": "Grève", "pts": 14, "accept": ["greve", "greves", "train en retard", "transports"] },
+      { "a": "Enfants", "pts": 12, "accept": ["les enfants", "ecole"] },
+      { "a": "Panne de voiture", "pts": 10, "accept": ["panne", "voiture en panne", "crevaison"] },
+      { "a": "Météo", "pts": 5, "accept": ["meteo", "neige", "pluie"] },
+      { "a": "Rendez-vous", "pts": 5, "accept": ["medecin", "rendez vous"] }
+    ]},
+    { "q": "Citez un animal de compagnie.", "answers": [
+      { "a": "Chien", "pts": 38, "accept": ["chiens"] },
+      { "a": "Chat", "pts": 34, "accept": ["chats"] },
+      { "a": "Poisson rouge", "pts": 9, "accept": ["poisson", "poissons"] },
+      { "a": "Lapin", "pts": 8, "accept": ["lapins"] },
+      { "a": "Hamster", "pts": 6, "accept": ["hamsters", "cochon d'inde", "souris"] },
+      { "a": "Oiseau", "pts": 5, "accept": ["perroquet", "perruche", "canari", "oiseaux"] }
+    ]},
+    { "q": "Citez un métier qu'on rêve de faire enfant.", "answers": [
+      { "a": "Pompier", "pts": 22, "accept": ["pompiers"] },
+      { "a": "Vétérinaire", "pts": 18, "accept": ["veterinaire", "veto"] },
+      { "a": "Footballeur", "pts": 16, "accept": ["foot", "joueur de foot", "sportif"] },
+      { "a": "Astronaute", "pts": 12, "accept": ["cosmonaute", "spationaute"] },
+      { "a": "Policier", "pts": 10, "accept": ["police", "gendarme", "policiere"] },
+      { "a": "Maîtresse", "pts": 8, "accept": ["maitresse", "maitre", "professeur", "prof", "instituteur"] },
+      { "a": "Chanteur", "pts": 7, "accept": ["chanteuse", "star"] },
+      { "a": "Médecin", "pts": 7, "accept": ["medecin", "docteur"] }
+    ]},
+    { "q": "Citez quelque chose qu'on fait le dimanche.", "answers": [
+      { "a": "Dormir", "pts": 28, "accept": ["grasse matinee", "faire la grasse matinee", "se reposer", "repos"] },
+      { "a": "Repas de famille", "pts": 20, "accept": ["famille", "dejeuner en famille", "voir la famille"] },
+      { "a": "Balade", "pts": 15, "accept": ["promenade", "se promener", "marcher"] },
+      { "a": "Regarder la télé", "pts": 12, "accept": ["tele", "regarder la tele", "series", "netflix"] },
+      { "a": "Sport", "pts": 10, "accept": ["faire du sport", "courir", "footing"] },
+      { "a": "Ménage", "pts": 8, "accept": ["menage", "faire le menage", "courses"] },
+      { "a": "Messe", "pts": 4, "accept": ["aller a la messe", "eglise"] }
+    ]},
+    { "q": "Citez un sport qu'on regarde à la télé.", "answers": [
+      { "a": "Football", "pts": 45, "accept": ["foot"] },
+      { "a": "Rugby", "pts": 18 },
+      { "a": "Tennis", "pts": 12 },
+      { "a": "Formule 1", "pts": 8, "accept": ["f1", "formule un"] },
+      { "a": "Cyclisme", "pts": 7, "accept": ["velo", "tour de france"] },
+      { "a": "Basket", "pts": 6, "accept": ["basketball", "basket-ball", "nba"] },
+      { "a": "Handball", "pts": 4, "accept": ["hand"] }
+    ]},
+    { "q": "Citez quelque chose qu'on trouve dans un sac à main.", "answers": [
+      { "a": "Portefeuille", "pts": 25, "accept": ["porte-monnaie", "porte monnaie", "porte-feuille"] },
+      { "a": "Téléphone", "pts": 20, "accept": ["telephone", "portable", "smartphone"] },
+      { "a": "Clés", "pts": 18, "accept": ["cles", "clefs", "cle"] },
+      { "a": "Maquillage", "pts": 14, "accept": ["rouge a levres", "trousse de maquillage", "mascara"] },
+      { "a": "Mouchoirs", "pts": 10, "accept": ["mouchoir", "kleenex"] },
+      { "a": "Lunettes", "pts": 7, "accept": ["lunettes de soleil"] },
+      { "a": "Chewing-gum", "pts": 6, "accept": ["chewing gum", "bonbons", "chewing-gums"] }
+    ]},
+    { "q": "Citez une chose qui fait peur à beaucoup de gens.", "answers": [
+      { "a": "Araignées", "pts": 30, "accept": ["araignee", "araignees"] },
+      { "a": "Le vide", "pts": 20, "accept": ["vide", "vertige", "hauteur", "les hauteurs"] },
+      { "a": "Serpents", "pts": 15, "accept": ["serpent"] },
+      { "a": "Le noir", "pts": 12, "accept": ["noir", "obscurite"] },
+      { "a": "La mort", "pts": 9, "accept": ["mort", "mourir"] },
+      { "a": "L'avion", "pts": 8, "accept": ["avion", "prendre l'avion"] },
+      { "a": "Les clowns", "pts": 6, "accept": ["clown", "clowns"] }
+    ]},
+    { "q": "Citez un fruit.", "answers": [
+      { "a": "Pomme", "pts": 30, "accept": ["pommes"] },
+      { "a": "Banane", "pts": 22, "accept": ["bananes"] },
+      { "a": "Fraise", "pts": 14, "accept": ["fraises"] },
+      { "a": "Orange", "pts": 12, "accept": ["oranges", "clementine", "mandarine"] },
+      { "a": "Poire", "pts": 8, "accept": ["poires"] },
+      { "a": "Cerise", "pts": 7, "accept": ["cerises"] },
+      { "a": "Kiwi", "pts": 7, "accept": ["kiwis"] }
+    ]},
+    { "q": "Citez une application qu'on a sur son téléphone.", "answers": [
+      { "a": "WhatsApp", "pts": 26, "accept": ["whats app", "watsap", "whatsap"] },
+      { "a": "Instagram", "pts": 18, "accept": ["insta"] },
+      { "a": "Facebook", "pts": 15, "accept": ["fb", "messenger"] },
+      { "a": "TikTok", "pts": 12, "accept": ["tik tok"] },
+      { "a": "YouTube", "pts": 10, "accept": ["you tube"] },
+      { "a": "Snapchat", "pts": 10, "accept": ["snap"] },
+      { "a": "Google Maps", "pts": 5, "accept": ["maps", "waze", "gps"] }
+    ]},
+    { "q": "Citez un super-héros.", "answers": [
+      { "a": "Spider-Man", "pts": 28, "accept": ["spiderman", "spider man", "l'homme araignee"] },
+      { "a": "Superman", "pts": 25, "accept": ["super man"] },
+      { "a": "Batman", "pts": 22, "accept": ["bat man"] },
+      { "a": "Iron Man", "pts": 9, "accept": ["ironman"] },
+      { "a": "Wonder Woman", "pts": 6, "accept": ["wonderwoman"] },
+      { "a": "Hulk", "pts": 5 },
+      { "a": "Captain America", "pts": 5, "accept": ["capitaine america"] }
+    ]},
+    { "q": "Citez quelque chose qu'on fait avant de se coucher.", "answers": [
+      { "a": "Se brosser les dents", "pts": 35, "accept": ["brosser les dents", "dents", "se laver les dents"] },
+      { "a": "Lire", "pts": 18, "accept": ["lire un livre", "lecture"] },
+      { "a": "Regarder son téléphone", "pts": 15, "accept": ["telephone", "portable", "reseaux sociaux"] },
+      { "a": "Se doucher", "pts": 10, "accept": ["douche", "prendre une douche", "bain"] },
+      { "a": "Mettre son pyjama", "pts": 8, "accept": ["pyjama", "se changer"] },
+      { "a": "Mettre le réveil", "pts": 8, "accept": ["reveil", "regler le reveil"] },
+      { "a": "Faire pipi", "pts": 6, "accept": ["toilettes", "aller aux toilettes"] }
+    ]},
+    { "q": "Citez un jeu de société.", "answers": [
+      { "a": "Monopoly", "pts": 35 },
+      { "a": "Uno", "pts": 18 },
+      { "a": "Scrabble", "pts": 12 },
+      { "a": "Échecs", "pts": 10, "accept": ["echecs", "jeu d'echecs"] },
+      { "a": "Trivial Pursuit", "pts": 8, "accept": ["trivial", "trivial poursuit"] },
+      { "a": "Cluedo", "pts": 8 },
+      { "a": "Dames", "pts": 5, "accept": ["jeu de dames"] },
+      { "a": "Puissance 4", "pts": 4, "accept": ["puissance quatre"] }
+    ]},
+    { "q": "Citez une ville française qu'on visite pour son marché de Noël.", "answers": [
+      { "a": "Strasbourg", "pts": 48 },
+      { "a": "Colmar", "pts": 18 },
+      { "a": "Paris", "pts": 12 },
+      { "a": "Lille", "pts": 7 },
+      { "a": "Lyon", "pts": 6 },
+      { "a": "Metz", "pts": 5 },
+      { "a": "Reims", "pts": 4 }
+    ]}
+  ]
+}

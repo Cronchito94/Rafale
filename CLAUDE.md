@@ -45,6 +45,7 @@ npm install && npm start   # → http://localhost:8091
 | `public/skin.css`, `public/skin.js` | Habillage Noël / classique, partagé par les 3 pages. |
 | `public/img/` | Images locales des questions (volume Docker, persistant). |
 | `questions/*.json` | Un fichier = un thème. Volume Docker, éditable à chaud. |
+| `sondages/*.json` | Questions du mode « Grand Sondage ». Volume Docker, éditable à chaud (restart). |
 | `fetch-images.js` | Script d'import d'images (monté en direct dans le conteneur). |
 | `gen-drapeaux.js` | Générateur du thème Drapeaux. |
 
@@ -95,6 +96,30 @@ clic sur l'image pour viser), aperçu dans `/preview`. Viser une zone **sans le 
   variantes FR/EN, formes avec/sans article, nombres en chiffres + toutes lettres,
   réponses courtes toujours couvertes. Éviter les réponses ambiguës.
 
+## Mode « Grand Sondage » (2 équipes)
+
+Jeu à part, choisi dans le salon (`settings.game = 'quiz' | 'sondage'`, manches :
+`settings.sdRounds` 3/5/7). Il reprend le principe classique du jeu de sondage télévisé
+(deviner les réponses les plus populaires) mais **pas** le nom, le générique ni
+l'habillage d'une émission : garder notre nom et le look Rafale.
+
+- Format `sondages/*.json` : `{ id, name, emoji, questions: [{ q, answers: [{ a, pts,
+  accept? }] }] }`. `pts` = popularité **estimée** sur 100 (pas un vrai sondage) ;
+  8 réponses max affichées, 3 min. `SONDAGES_DIR` (env) pour les tests.
+- Déroulé (section « MODE GRAND SONDAGE » de server.js, état dans `room.sd`) :
+  `sd-faceoff` (un joueur par équipe, à tour de rôle ; 1re bonne réponse = la main) →
+  `sd-play` (l'équipe répond chacun son tour, `sdNextMember` ; absent du tableau ou temps
+  écoulé = croix ; « déjà au tableau » = pas de croix) → 3 croix → `sd-steal` (l'autre
+  équipe a UNE réponse pour voler la banque) → `sd-reveal` (tableau révélé, points ×
+  `mult` : ×2 et ×3 sur les deux dernières manches) → manche suivante ou `over`.
+- Points d'équipe dans `room.sd.scores` (envoyés en `teamScores` au `gameOver`) ;
+  `player.score` = contribution individuelle. Matching : correspondance exacte d'abord
+  (`sdMatch`), puis tolérance aux fautes (sinon « Mère Noël » = « Père Noël »).
+- Le serveur envoie l'état complet à chaque changement (`sondage`, via `sdPublic` qui
+  ne révèle jamais les réponses cachées) ; le client redessine tout. Reconnexion,
+  pause (chrono = `roundEndsAt`), chat d'équipe et départ d'un joueur (`sdOnLeave`)
+  sont gérés.
+
 ## Images (`fetch-images.js`)
 
 Récupère l'image principale de personnages via l'API MediaWiki de wikis Fandom et
@@ -143,7 +168,7 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   synchronisées) ; une icône déjà prise par une autre équipe est refusée.
 - Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `renameTeam`, `setTeamIcon`, `shuffleTeams`, `updateSettings` (hôte),
   `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
-- Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`,
+- Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`, `sondage`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
 
 ## Skin visuel (Noël / classique)
