@@ -98,7 +98,8 @@ clic sur l'image pour viser), aperçu dans `/preview`. Viser une zone **sans le 
 
 ## Mode « Grand Sondage » (2 équipes)
 
-Jeu à part, choisi dans le salon (`settings.game = 'quiz' | 'sondage'`, manches :
+Jeu à part, choisi dans le salon sous « Mode de jeu » : « ⚡ Rafale » (le quiz de rapidité)
+ou « 📊 Grand Sondage » (`settings.game = 'quiz' | 'sondage'`, manches :
 `settings.sdRounds` 3/5/7). Il reprend le principe classique du jeu de sondage télévisé
 (deviner les réponses les plus populaires) mais **pas** le nom, le générique ni
 l'habillage d'une émission : garder notre nom et le look Rafale.
