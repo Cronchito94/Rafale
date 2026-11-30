@@ -8,16 +8,8 @@
       "a": "Nike"
     },
     {
-      "q": "Quelle enseigne de café a une sirène verte pour logo ?",
-      "a": "Starbucks"
-    },
-    {
       "q": "Quelle marque de sport est reconnaissable à ses trois bandes ?",
       "a": "Adidas"
-    },
-    {
-      "q": "Quel constructeur automobile français a un losange pour logo ?",
-      "a": "Renault"
     },
     {
       "q": "Quel constructeur automobile français a un lion pour logo ?",
@@ -31,24 +23,8 @@
       ]
     },
     {
-      "q": "Quel constructeur allemand a un logo rond bleu et blanc en quartiers ?",
-      "a": "BMW"
-    },
-    {
       "q": "Quelle marque italienne a un cheval cabré pour emblème ?",
       "a": "Ferrari"
-    },
-    {
-      "q": "Quel constructeur allemand a une étoile à trois branches pour logo ?",
-      "a": "Mercedes",
-      "accept": [
-        "Mercedes-Benz",
-        "Mercedes Benz"
-      ]
-    },
-    {
-      "q": "Quelle marque de vêtements a un crocodile pour logo ?",
-      "a": "Lacoste"
     },
     {
       "q": "Quelle marque a pour slogan « Parce que vous le valez bien » ?",
@@ -127,28 +103,12 @@
       "a": "Shell"
     },
     {
-      "q": "Quelle marque suédoise de meubles a un logo bleu et jaune ?",
-      "a": "IKEA"
-    },
-    {
       "q": "Quelle marque de jouets danoise fabrique des briques emboîtables ?",
       "a": "LEGO"
     },
     {
-      "q": "Quelle plateforme de streaming a un grand N rouge pour logo ?",
-      "a": "Netflix"
-    },
-    {
       "q": "Quelle application de messagerie a un téléphone blanc dans une bulle verte ?",
       "a": "WhatsApp"
-    },
-    {
-      "q": "Quelle marque de soda a pour slogan historique « Open Happiness » et un logo rouge ?",
-      "a": "Coca-Cola",
-      "accept": [
-        "Coca",
-        "Coca Cola"
-      ]
     },
     {
       "q": "Quelle enseigne française a pour slogan « Les prix bas, la confiance en plus » ?",
@@ -159,20 +119,8 @@
       ]
     },
     {
-      "q": "Quelle marque automobile japonaise a deux ellipses entrelacées dans un ovale ?",
-      "a": "Toyota"
-    },
-    {
       "q": "Quelle plateforme vidéo a un triangle de lecture blanc sur fond rouge ?",
       "a": "YouTube"
-    },
-    {
-      "q": "Quelle marque de luxe française a un monogramme LV ?",
-      "a": "Louis Vuitton",
-      "accept": [
-        "Vuitton",
-        "LV"
-      ]
     },
     {
       "q": "Quelle enseigne de bricolage française a un slogan sur « les idées » ? (« Et vos envies prennent vie »)",
@@ -209,20 +157,12 @@
       "a": "Microsoft"
     },
     {
-      "q": "Quelle plateforme de streaming musical a un logo vert avec trois ondes ?",
-      "a": "Spotify"
-    },
-    {
       "q": "Quelle marque horlogère suisse de luxe a une couronne pour emblème ?",
       "a": "Rolex"
     },
     {
       "q": "Quelle marque de voitures électriques dirigée par Elon Musk a un « T » stylisé ?",
       "a": "Tesla"
-    },
-    {
-      "q": "Quelle maison de couture française a deux « C » entrelacés pour logo ?",
-      "a": "Chanel"
     },
     {
       "q": "Quel réseau social professionnel a un logo bleu avec « in » ?",
@@ -430,50 +370,16 @@
       ]
     },
     {
-      "q": "Quelle chaîne de restauration rapide a pour logo deux arches jaunes ?",
-      "a": "McDonald's",
-      "accept": [
-        "McDo"
-      ]
-    },
-    {
-      "q": "Quelle marque automobile allemande a pour logo une hélice bleue et blanche ?",
-      "a": "BMW"
-    },
-    {
-      "q": "Quelle marque automobile allemande a pour logo une étoile à trois branches ?",
-      "a": "Mercedes",
-      "accept": [
-        "Mercedes-Benz"
-      ]
-    },
-    {
       "q": "Quelle marque automobile italienne a pour emblème un taureau doré ?",
       "a": "Lamborghini"
-    },
-    {
-      "q": "Quelle marque automobile française a pour emblème un lion dressé ?",
-      "a": "Peugeot"
-    },
-    {
-      "q": "Quelle marque automobile allemande a pour logo quatre anneaux entrelacés ?",
-      "a": "Audi"
     },
     {
       "q": "Quelle marque de télécommunications finlandaise dominait le téléphone portable avant 2007 ?",
       "a": "Nokia"
     },
     {
-      "q": "Quelle marque coréenne d'électronique est le premier fabricant mondial de téléphones ?",
-      "a": "Samsung"
-    },
-    {
       "q": "Quel réseau de streaming américain a pour logo un N rouge et facturait autrefois des DVD par la poste ?",
       "a": "Netflix"
-    },
-    {
-      "q": "Quelle marque danoise de briques à emboîter a été fondée en 1932 ?",
-      "a": "Lego"
     },
     {
       "q": "Quelle marque américaine de motos est célèbre pour le son de ses gros bicylindres ?",
@@ -487,24 +393,12 @@
       "a": "Gillette"
     },
     {
-      "q": "Quelle pâte à tartiner italienne aux noisettes est vendue en pot depuis 1964 ?",
-      "a": "Nutella"
-    },
-    {
-      "q": "Quelle marque suisse de café en capsules a pour égérie George Clooney ?",
-      "a": "Nespresso"
-    },
-    {
       "q": "Quel géant suisse de l'agroalimentaire possède un nid d'oiseau dans son logo ?",
       "a": "Nestlé"
     },
     {
       "q": "Quelle marque de chips américaine a pour logo un soleil rouge, jaune et orange ?",
       "a": "Lay's"
-    },
-    {
-      "q": "Quelle enseigne française de grande distribution a pour logo deux flèches bleue et rouge formant un C ?",
-      "a": "Carrefour"
     },
     {
       "q": "Quel constructeur japonais d'automobiles a pour logo trois ellipses entrelacées ?",
@@ -534,33 +428,9 @@
       ]
     },
     {
-      "q": "Quel service de messagerie au logo de bulle verte a été racheté par Facebook en 2014 ?",
-      "a": "WhatsApp"
-    },
-    {
-      "q": "Quelle marque automobile française a un losange pour logo ?",
-      "a": "Renault",
-      "visual": "🔶"
-    },
-    {
       "q": "Quelle marque de tech a une pomme croquée pour logo ?",
       "a": "Apple",
       "visual": "🍏"
-    },
-    {
-      "q": "Quelle chaîne de cafés a une sirène verte pour logo ?",
-      "a": "Starbucks",
-      "visual": "🧜‍♀️"
-    },
-    {
-      "q": "Quel constructeur italien a un cheval cabré sur fond jaune ?",
-      "a": "Ferrari",
-      "visual": "🐎"
-    },
-    {
-      "q": "Quelle enseigne suédoise de meubles en kit ?",
-      "a": "IKEA",
-      "visual": "🪑"
     },
     {
       "q": "Quelle enseigne de fast-food a pour slogan « Venez comme vous êtes » ?",
@@ -569,16 +439,6 @@
         "mcdo",
         "mac do"
       ]
-    },
-    {
-      "q": "Quelle marque française a un crocodile sur ses polos ?",
-      "a": "Lacoste",
-      "visual": "🐊"
-    },
-    {
-      "q": "Quelle boisson « donne des aiiiles » ?",
-      "a": "Red Bull",
-      "visual": "🪽"
     },
     {
       "q": "Quelle marque de chocolat a une vache violette pour emblème ?",
