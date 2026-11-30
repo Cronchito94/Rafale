@@ -81,6 +81,9 @@ clic sur l'image pour viser), aperçu dans `/preview`. Viser une zone **sans le 
   culture générale, « tout le monde a la réponse », ça joue à la vitesse (~250 q).
 - **Thèmes spécifiques** = moyen/difficile, il faut connaître le sujet. Une question
   trop facile pour un thème spé se **descend** vers Grand Public.
+- **Noël** (`noel.json`) : culture G de Noël (chansons, films grand public — pas de
+  téléfilms —, traditions). Coché par défaut à la création d'un salon s'il existe
+  (`createRoom` dans server.js) ; retirer ce défaut après les fêtes si besoin.
 - **Drapeaux** (194) est laissé tel quel (mélange naturel facile/moyen/difficile).
 - **Tirage pondéré** (`buildDeck`) : round-robin qui émet `weight` questions par thème
   et par tour (défaut 1). Un `weight` plus élevé = thème plus présent dans la partie —

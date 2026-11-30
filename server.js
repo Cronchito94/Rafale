@@ -265,7 +265,8 @@ io.on('connection', (socket) => {
       hostId: socket.id,
       state: 'lobby',
       players: new Map(),
-      settings: { themes: Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true },
+      // thème Noël coché par défaut s'il existe (soirée de Noël), sinon le premier thème
+      settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true },
       deck: [],
       current: null,
       roundEndsAt: 0,
