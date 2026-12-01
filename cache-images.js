@@ -41,7 +41,9 @@ async function download(url) {
         signal: AbortSignal.timeout(45000),
       });
     } catch (e) {
-      if (attempt === 4) throw new Error('réseau : ' + (e.cause?.code || e.message));
+      const code = e.cause?.code || e.message;
+      // un problème de certificat ne se règle pas en réessayant
+      if (attempt === 4 || /CERT|UNABLE_TO_VERIFY|UNABLE_TO_GET_ISSUER/.test(code)) throw new Error('réseau : ' + code);
       await sleep(2000 * attempt);
       continue;
     }
@@ -84,6 +86,9 @@ async function download(url) {
 
   const failures = [];
   let done = 0;
+  // proxy qui inspecte le TLS (certificat « auto-signé ») : inutile de continuer, tout échouerait
+  const CERT_ERR = /SELF_SIGNED_CERT|UNABLE_TO_VERIFY|UNABLE_TO_GET_ISSUER|DEPTH_ZERO_SELF_SIGNED/;
+  let certIssue = false;
   const worker = async () => {
     while (todo.length) {
       const url = todo.shift();
@@ -94,6 +99,11 @@ async function download(url) {
         index[url] = name;
         fs.writeFileSync(INDEX, JSON.stringify(index, null, 1)); // au fil de l'eau : un arrêt en cours ne perd rien
       } catch (e) {
+        if (CERT_ERR.test(e.message) && process.env.NODE_TLS_REJECT_UNAUTHORIZED !== '0') {
+          certIssue = true;
+          todo.length = 0; // on arrête tout de suite
+          continue;
+        }
         failures.push({ url, err: e.message, where: wanted.get(url) });
         if (CHECK && index[url]) console.log(`   ⚠️ lien d'origine mort, copie locale gardée : ${url}`);
       }
@@ -113,6 +123,15 @@ async function download(url) {
     let n = 0;
     for (const f of fs.readdirSync(CDIR)) if (!keep.has(f)) { fs.unlinkSync(path.join(CDIR, f)); n++; }
     console.log(`🧹 ${n} fichier(s) inutilisé(s) supprimé(s).`);
+  }
+
+  if (certIssue) {
+    console.log('\n🔒 Arrêt : le réseau passe par un proxy qui inspecte les connexions sécurisées');
+    console.log('   (certificat « SELF_SIGNED_CERT_IN_CHAIN »), Node refuse donc de télécharger.');
+    console.log('   Relance en autorisant ce certificat :\n');
+    console.log('   docker compose exec -T -e NODE_TLS_REJECT_UNAUTHORIZED=0 rafale node cache-images.js\n');
+    process.exitCode = 1;
+    return;
   }
 
   const cached = Object.keys(index).length;
