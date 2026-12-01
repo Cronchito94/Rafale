@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFALE — Profil & classement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#17112e; --bg2:#211a41; --panel:#2a2153; --ink:#f6f3ff; --muted:#a99fd6;
+    --buzzer:#ff3d67; --gold:#ffc93c; --mint:#3ee6c4; --line:#3b3170;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; min-width:0; }
+  [hidden] { display:none !important; }
+  body { font-family:'Outfit',sans-serif; background:radial-gradient(1200px 700px at 50% -10%, #2e2463 0%, var(--bg) 60%); color:var(--ink); min-height:100vh; padding:20px 16px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { font-family:'Bungee',cursive; font-weight:400; font-size:1.8rem; }
+  h1 .accent { color:var(--buzzer); }
+  .sub { color:var(--muted); margin:4px 0 18px; font-size:.95rem; }
+  .sub a { color:var(--mint); }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .tabs button { font-family:'Outfit',sans-serif; font-weight:800; font-size:.95rem; border:2px solid var(--line); border-radius:999px; padding:9px 18px; background:transparent; color:var(--muted); cursor:pointer; }
+  .tabs button.on { border-color:var(--gold); color:var(--ink); background:var(--panel); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  .panel h2 { font-size:.85rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:12px; }
+  .who { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .who .name { font-family:'Bungee',cursive; font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.05; overflow-wrap:anywhere; }
+  .who .since { color:var(--muted); font-size:.9rem; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:14px; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .kpi .v { font-family:'Bungee',cursive; font-size:1.7rem; color:var(--gold); line-height:1.1; white-space:nowrap; }
+  .kpi .l { color:var(--muted); font-size:.85rem; margin-top:2px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .facts { display:flex; flex-direction:column; gap:8px; }
+  .fact { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--line); padding-bottom:6px; }
+  .fact:last-child { border-bottom:0; }
+  .fact span:first-child { color:var(--muted); }
+  .fact b { text-align:right; overflow-wrap:anywhere; }
+  .theme-row { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto; gap:10px; align-items:center; margin-bottom:6px; font-size:.9rem; }
+  .bar { height:10px; background:var(--bg2); border-radius:999px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--buzzer),var(--gold)); border-radius:999px; }
+  .badges { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .badge { background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; gap:10px; align-items:center; }
+  .badge .i { font-size:1.7rem; }
+  .badge .n { font-weight:800; font-size:.9rem; }
+  .badge .d { color:var(--muted); font-size:.75rem; }
+  .badge.off { opacity:.35; filter:grayscale(1); }
+  .badge.on { border-color:var(--gold); }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { padding:8px 6px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; font-size:.8rem; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td a { color:var(--ink); font-weight:800; text-decoration:none; }
+  td a:hover { color:var(--gold); }
+  tr.me td { background:rgba(255,201,60,.08); }
+  .empty { color:var(--muted); text-align:center; padding:24px 8px; }
+  .search { display:flex; gap:8px; margin-bottom:14px; }
+  .search input { flex:1; font-family:'Outfit',sans-serif; font-size:1rem; background:var(--bg2); color:var(--ink); border:2px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .search button { font-family:'Outfit',sans-serif; font-weight:800; border:none; border-radius:10px; padding:10px 16px; background:var(--buzzer); color:#fff; cursor:pointer; }
+  .note { color:var(--muted); font-size:.8rem; margin-top:8px; }
+  @media (max-width:640px) {
+    .grid2 { grid-template-columns:minmax(0,1fr); }
+    th, td { padding:6px 4px; font-size:.82rem; }
+    .hide-sm { display:none; }
+  }
+</style>
+<link rel="stylesheet" href="/skin.css">
+<script src="/skin.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>RAFALE<span class="accent">·</span>STATS</h1>
+  <p class="sub">Les statistiques des joueurs connectés. <a href="/">← Retour au jeu</a></p>
+
+  <div class="tabs">
+    <button data-tab="profil" class="on" id="tabProfil">📊 Profil</button>
+    <button data-tab="classement">🏆 Classement</button>
+  </div>
+
+  <section id="viewProfil">
+    <form class="search" id="searchForm">
+      <input type="text" id="searchName" maxlength="16" placeholder="Voir le profil d'un joueur…" autocomplete="off">
+      <button type="submit">Voir</button>
+    </form>
+    <div id="profil"></div>
+  </section>
+
+  <section id="viewClassement" hidden>
+    <div class="panel">
+      <h2>Classement général</h2>
+      <div class="scroll"><table id="board"></table></div>
+      <p class="note">Classé par victoires, puis taux de victoire, puis points. Une victoire ne compte qu'à 3 joueurs ou plus.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sec = (t) => (t == null ? '—' : t.toLocaleString('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' s');
+const pct = (n) => (n == null ? '—' : n + ' %');
+const date = (ts) => new Date(ts).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+const MODES = { quiz: '⚡ Rafale', sondage: '📊 Grand Sondage' };
+const ENDS = { score: 'score', questions: 'questions', vies: 'mort subite' };
+let me = null;
+
+function tab(name) {
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
+  $('viewProfil').hidden = name !== 'profil';
+  $('viewClassement').hidden = name !== 'classement';
+  if (name === 'classement') loadBoard();
+}
+document.querySelectorAll('.tabs button').forEach((b) => { b.onclick = () => tab(b.dataset.tab); });
+
+async function loadProfile(name) {
+  const box = $('profil');
+  if (!name) {
+    box.innerHTML = `<div class="panel empty">Connecte-toi depuis l'accueil du jeu pour avoir ton profil,<br>ou cherche un joueur ci-dessus.</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="panel empty">Chargement…</div>`;
+  const res = await fetch('/stats/joueur/' + encodeURIComponent(name));
+  if (!res.ok) { box.innerHTML = `<div class="panel empty">Aucun joueur « ${esc(name)} ».</div>`; return; }
+  const p = await res.json();
+  const s = p.stats;
+  history.replaceState(null, '', '/profil?nom=' + encodeURIComponent(p.name));
+  if (!s.games) {
+    box.innerHTML = `<div class="who"><div class="name">${esc(p.name)}</div><div class="since">Membre depuis le ${date(p.since)}</div></div>
+      <div class="panel empty">Pas encore de partie terminée. Les stats arrivent à la fin de la première partie jouée connecté !</div>`;
+    return;
+  }
+  const fact = (l, v) => `<div class="fact"><span>${l}</span><b>${v}</b></div>`;
+  const themeLine = (t) => t ? `${esc(t.theme)} <span style="color:var(--muted);font-weight:400">(${t.rate} %, ${t.seen} q.)</span>` : '—';
+  box.innerHTML = `
+    <div class="who"><div class="name">${esc(p.name)}</div><div class="since">Membre depuis le ${date(p.since)}</div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">${s.games}</div><div class="l">parties jouées</div></div>
+      <div class="kpi"><div class="v">${s.wins}</div><div class="l">victoires · ${pct(s.winrate)}</div></div>
+      <div class="kpi"><div class="v">${s.podiums}</div><div class="l">podiums (top 3)</div></div>
+      <div class="kpi"><div class="v">${s.points.toLocaleString('fr-FR')}</div><div class="l">points au total</div></div>
+      <div class="kpi"><div class="v">${s.fastest == null ? '—' : s.fastest.toLocaleString('fr-FR', { maximumFractionDigits: 3 }) + 's'}</div><div class="l">réponse la plus rapide</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h2>⚡ Rapidité & précision</h2><div class="facts">
+        ${fact('Réponse la plus rapide', sec(s.fastest))}
+        ${fact('Temps moyen pour trouver', sec(s.avg_time))}
+        ${fact('Premier à trouver', s.first_finds + ' fois')}
+        ${fact('Questions trouvées', pct(s.accuracy) + (s.seen ? ` <span style="color:var(--muted);font-weight:400">(${s.seen} q.)</span>` : ''))}
+        ${fact('Meilleure série 🔥', s.best_streak)}
+        ${fact('Meilleur score (Rafale solo)', s.best_score)}
+      </div></div>
+      <div class="panel"><h2>😈 Rivalités</h2><div class="facts">
+        ${fact('Bête noire', p.nemesis ? `${esc(p.nemesis.name)} <span style="color:var(--muted);font-weight:400">(devant toi ${p.nemesis.n}×)</span>` : '—')}
+        ${fact('Victime favorite', p.victim ? `${esc(p.victim.name)} <span style="color:var(--muted);font-weight:400">(derrière toi ${p.victim.n}×)</span>` : '—')}
+        ${fact('Adversaires connectés affrontés', s.opponents)}
+      </div><p class="note">Rivalités calculées entre joueurs connectés (les invités ne sont pas suivis).</p></div>
+      <div class="panel"><h2>👥 Équipes & modes</h2><div class="facts">
+        ${fact('Victoires en équipe', s.team_wins)}
+        ${fact('MVP de son équipe', s.mvp + ' fois')}
+        ${fact('Grand Sondage : réponses trouvées', s.sd_found)}
+        ${fact('Grand Sondage : vols réussis 🦹', s.sd_steals)}
+        ${fact('Mort subite : dernier survivant', s.survivor + ' fois')}
+      </div></div>
+      <div class="panel"><h2>📚 Thèmes</h2><div class="facts" style="margin-bottom:12px">
+        ${fact('Favori', themeLine(p.favorite))}
+        ${fact('Point fort', themeLine(p.best))}
+        ${fact('Point faible', themeLine(p.worst))}
+      </div>
+      ${p.themes.slice(0, 8).map((t) => `<div class="theme-row"><span>${esc(t.theme)}</span><div class="bar"><i style="width:${t.rate}%"></i></div><b>${t.rate} %</b></div>`).join('')}
+      <p class="note">Fort / faible : thèmes avec au moins 5 questions jouées.</p></div>
+    </div>
+    <div class="panel"><h2>🏅 Badges · ${p.badges.filter((b) => b.got).length}/${p.badges.length}</h2><div class="badges">
+      ${p.badges.map((b) => `<div class="badge ${b.got ? 'on' : 'off'}"><span class="i">${b.icon}</span><span><div class="n">${esc(b.name)}</div><div class="d">${esc(b.desc)}</div></span></div>`).join('')}
+    </div></div>
+    <div class="panel"><h2>📜 Dernières parties</h2><div class="scroll"><table>
+      <tr><th>Date</th><th>Mode</th><th class="num">Joueurs</th><th class="num">Rang</th><th class="num">Points</th></tr>
+      ${p.recent.map((g) => `<tr><td>${date(g.ended_at)}</td><td>${MODES[g.mode] || g.mode}${g.teams ? ' · équipes' : g.end_mode && g.end_mode !== 'score' ? ' · ' + ENDS[g.end_mode] : ''}</td>
+        <td class="num">${g.players}</td><td class="num">${g.won ? '🏆 ' : ''}${g.rank}</td><td class="num">${g.score}</td></tr>`).join('')}
+    </table></div></div>`;
+}
+
+async function loadBoard() {
+  const rows = await (await fetch('/stats/classement')).json();
+  const t = $('board');
+  if (!rows.length) { t.innerHTML = `<tr><td class="empty">Pas encore de partie terminée par des joueurs connectés.</td></tr>`; return; }
+  t.innerHTML = `<tr><th class="num">#</th><th>Joueur</th><th class="num">Parties</th><th class="num">Victoires</th><th class="num hide-sm">Taux</th><th class="num">Points</th><th class="num hide-sm">Record</th></tr>` +
+    rows.map((r, i) => `<tr${me && r.name.toLowerCase() === me.name.toLowerCase() ? ' class="me"' : ''}>
+      <td class="num">${['🥇', '🥈', '🥉'][i] || i + 1}</td>
+      <td><a href="/profil?nom=${encodeURIComponent(r.name)}" data-name="${esc(r.name)}">${esc(r.name)}</a></td>
+      <td class="num">${r.games}</td><td class="num">${r.wins}</td><td class="num hide-sm">${pct(r.winrate)}</td>
+      <td class="num">${r.points.toLocaleString('fr-FR')}</td><td class="num hide-sm">${r.fastest == null ? '—' : r.fastest.toFixed(3) + ' s'}</td></tr>`).join('');
+  t.querySelectorAll('a[data-name]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); tab('profil'); loadProfile(a.dataset.name); }; });
+}
+
+$('searchForm').onsubmit = (e) => { e.preventDefault(); const n = $('searchName').value.trim(); if (n) loadProfile(n); };
+
+(async () => {
+  try { me = (await (await fetch('/auth/me')).json()).user; } catch (e) {}
+  const params = new URLSearchParams(location.search);
+  if (params.get('vue') === 'classement') tab('classement');
+  loadProfile(params.get('nom') || (me && me.name));
+})();
+}
+</script>
+</body>
+</html>

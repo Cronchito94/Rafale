@@ -187,6 +187,9 @@
   .account-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
   .account-bar b { color: var(--ink); }
   .account-bar button { padding: 6px 12px; font-size: .85rem; }
+  .acc-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .acc-link { color: var(--ink); text-decoration: none; font-weight: 800; font-size: .85rem; border: 2px solid var(--line); border-radius: 12px; padding: 5px 10px; }
+  .acc-link:hover { border-color: var(--gold); }
   .auth-panel { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--bg2); }
   .auth-panel[hidden] { display: none; }
   .auth-panel input { background: var(--panel); }
@@ -487,6 +490,8 @@
     <button id="homeBtn" class="ghost">Quitter</button>
   </div>
   <p class="wait-msg" id="podiumWait" style="display:none">L'hôte peut relancer une partie.</p>
+  <!-- nouvel onglet : on garde sa place dans le salon -->
+  <a class="acc-link" id="podiumStats" href="/profil" target="_blank" rel="noopener" hidden>📊 Voir mes stats</a>
 </section>
 
 <script src="/socket.io/socket.io.js"></script>
@@ -567,7 +572,7 @@ let authMode = 'login';
 function renderAccount() {
   const bar = $('accountBar');
   if (state.user) {
-    bar.innerHTML = `<span>🔐 Connecté : <b></b></span><span><button type="button" class="ghost" id="logoutBtn">Se déconnecter</button></span>`;
+    bar.innerHTML = `<span>🔐 Connecté : <b></b></span><span class="acc-links"><a class="acc-link" href="/profil">📊 Mon profil</a><a class="acc-link" href="/profil?vue=classement">🏆</a><button type="button" class="ghost" id="logoutBtn">Se déconnecter</button></span>`;
     bar.querySelector('b').textContent = state.user.name;
     $('logoutBtn').onclick = logout;
     $('nameInput').value = state.user.name;
@@ -575,7 +580,7 @@ function renderAccount() {
     $('welcomeBack').style.display = 'none';
     $('authPanel').hidden = true;
   } else {
-    bar.innerHTML = `<span>Tu joues en invité</span><button type="button" class="ghost" id="loginOpen">🔐 Se connecter</button>`;
+    bar.innerHTML = `<span>Tu joues en invité</span><span class="acc-links"><a class="acc-link" href="/profil?vue=classement" title="Classement">🏆</a><button type="button" class="ghost" id="loginOpen">🔐 Se connecter</button></span>`;
     $('loginOpen').onclick = () => { setAuthMode('login'); $('authPanel').hidden = false; $('authName').value = $('authName').value || $('nameInput').value; $('authName').focus(); };
     $('nameInput').disabled = false;
   }
@@ -1342,11 +1347,13 @@ socket.on('gameOver', ({ players, teamScores, endMode }) => {
   });
   $('replayBtn').style.display = state.isHost ? '' : 'none';
   $('podiumWait').style.display = state.isHost ? 'none' : '';
+  $('podiumStats').hidden = !state.user;
   show('podium');
 });
 
 $('replayBtn').onclick = () => socket.emit('backToLobby');
-$('homeBtn').onclick = () => location.reload();
+// « Quitter » : on oublie le salon, sinon la reconnexion automatique y ramènerait aussitôt
+$('homeBtn').onclick = () => { store(ROOM_KEY, null); location.reload(); };
 </script>
 </body>
 </html>

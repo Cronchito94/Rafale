@@ -157,4 +157,140 @@ function logout(token) {
   if (token) q.deleteSession.run(token);
 }
 
-module.exports = { db, register, login, createSession, userFromToken, logout, nameTaken, cleanName };
+/* ---------- Enregistrement d'une partie terminée ----------
+   g = { mode, teams, endMode, players, rows: [{ userId, team, score, rank, won, bestStreak,
+         firstFinds, sdFound, sdSteals, survivor, mvp, answers: [{ theme, found, time, first }] }] }
+   Uniquement les joueurs connectés (rows) ; tout ou rien (transaction). */
+const ins = {
+  game: db.prepare('INSERT INTO games (mode, teams, end_mode, players, ended_at) VALUES (?, ?, ?, ?, ?)'),
+  gp: db.prepare(`INSERT INTO game_players (game_id, user_id, team, score, rank, won, best_streak, first_finds, sd_found, sd_steals, survivor, mvp)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`),
+  ans: db.prepare('INSERT INTO answers (game_id, user_id, theme, found, time, first) VALUES (?, ?, ?, ?, ?, ?)'),
+};
+function recordGame(g) {
+  if (!g.rows.length) return null;
+  db.exec('BEGIN');
+  try {
+    const gameId = Number(ins.game.run(g.mode, g.teams ? 1 : 0, g.endMode || null, g.players, Date.now()).lastInsertRowid);
+    for (const r of g.rows) {
+      ins.gp.run(gameId, r.userId, r.team ?? null, r.score, r.rank, r.won ? 1 : 0, r.bestStreak || 0, r.firstFinds || 0,
+        r.sdFound || 0, r.sdSteals || 0, r.survivor ? 1 : 0, r.mvp ? 1 : 0);
+      for (const a of r.answers || []) ins.ans.run(gameId, r.userId, a.theme, a.found ? 1 : 0, a.found ? a.time : null, a.first ? 1 : 0);
+    }
+    db.exec('COMMIT');
+    return gameId;
+  } catch (e) {
+    db.exec('ROLLBACK');
+    console.error('⚠️ Stats non enregistrées :', e.message);
+    return null;
+  }
+}
+
+/* ---------- Lecture : profil, classement, badges ---------- */
+const MIN_THEME = 5; // réponses minimum sur un thème pour parler de « thème fort / faible »
+
+const rd = {
+  general: db.prepare(`
+    SELECT COUNT(*) games,
+           COALESCE(SUM(gp.won), 0) wins,
+           COALESCE(SUM(CASE WHEN g.players >= 3 THEN 1 ELSE 0 END), 0) ranked,
+           COALESCE(SUM(CASE WHEN g.players >= 3 AND gp.rank <= 3 THEN 1 ELSE 0 END), 0) podiums,
+           COALESCE(SUM(gp.score), 0) points,
+           COALESCE(MAX(CASE WHEN g.mode = 'quiz' AND g.teams = 0 THEN gp.score END), 0) best_score,
+           COALESCE(MAX(gp.best_streak), 0) best_streak,
+           COALESCE(SUM(gp.first_finds), 0) first_finds,
+           COALESCE(SUM(CASE WHEN g.teams = 1 THEN gp.won ELSE 0 END), 0) team_wins,
+           COALESCE(SUM(gp.mvp), 0) mvp,
+           COALESCE(SUM(gp.sd_found), 0) sd_found,
+           COALESCE(SUM(gp.sd_steals), 0) sd_steals,
+           COALESCE(SUM(gp.survivor), 0) survivor
+    FROM game_players gp JOIN games g ON g.id = gp.game_id WHERE gp.user_id = ?`),
+  answers: db.prepare(`SELECT COUNT(*) seen, COALESCE(SUM(found), 0) found, MIN(time) fastest, AVG(time) avg_time
+                       FROM answers WHERE user_id = ?`),
+  themes: db.prepare(`SELECT theme, COUNT(*) seen, SUM(found) found FROM answers WHERE user_id = ? GROUP BY theme ORDER BY seen DESC`),
+  opponents: db.prepare(`SELECT COUNT(DISTINCT b.user_id) n FROM game_players a JOIN game_players b
+                         ON a.game_id = b.game_id AND b.user_id != a.user_id WHERE a.user_id = ?`),
+  // bête noire : celui qui a fini devant moi le plus souvent (équipes : rang d'équipe, coéquipiers exclus)
+  nemesis: db.prepare(`SELECT u.name, COUNT(*) n FROM game_players a JOIN game_players b ON a.game_id = b.game_id AND b.user_id != a.user_id
+                       JOIN users u ON u.id = b.user_id WHERE a.user_id = ? AND b.rank < a.rank GROUP BY b.user_id ORDER BY n DESC, u.name LIMIT 1`),
+  victim: db.prepare(`SELECT u.name, COUNT(*) n FROM game_players a JOIN game_players b ON a.game_id = b.game_id AND b.user_id != a.user_id
+                      JOIN users u ON u.id = b.user_id WHERE a.user_id = ? AND b.rank > a.rank GROUP BY b.user_id ORDER BY n DESC, u.name LIMIT 1`),
+  recent: db.prepare(`SELECT g.mode, g.teams, g.end_mode, g.players, g.ended_at, gp.rank, gp.score, gp.won
+                      FROM game_players gp JOIN games g ON g.id = gp.game_id WHERE gp.user_id = ? ORDER BY g.ended_at DESC LIMIT 10`),
+  dates: db.prepare(`SELECT g.ended_at FROM game_players gp JOIN games g ON g.id = gp.game_id WHERE gp.user_id = ?`),
+  board: db.prepare(`
+    SELECT u.name, COUNT(gp.game_id) games, COALESCE(SUM(gp.won), 0) wins,
+           COALESCE(SUM(CASE WHEN g.players >= 3 THEN 1 ELSE 0 END), 0) ranked,
+           COALESCE(SUM(gp.score), 0) points,
+           (SELECT MIN(time) FROM answers a WHERE a.user_id = u.id) fastest
+    FROM users u LEFT JOIN game_players gp ON gp.user_id = u.id LEFT JOIN games g ON g.id = gp.game_id
+    GROUP BY u.id HAVING games > 0`),
+};
+
+// jour de Noël, heure de Paris (le conteneur tourne en UTC)
+function isChristmas(ts) {
+  const d = new Date(ts).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'numeric' });
+  return d === '24/12' || d === '25/12';
+}
+
+function badgesFor(st) {
+  const B = (icon, name, desc, got) => ({ icon, name, desc, got: !!got });
+  return [
+    B('🎮', 'Habitué', '10 parties jouées', st.games >= 10),
+    B('💯', 'Centurion', '100 parties jouées', st.games >= 100),
+    B('🥇', 'Première victoire', 'Gagner une partie (3 joueurs ou plus)', st.wins >= 1),
+    B('🏆', 'Champion', '10 victoires', st.wins >= 10),
+    B('⚡', 'Éclair', 'Trouver une réponse en moins d\'une seconde', st.fastest != null && st.fastest < 1),
+    B('🎯', 'Tireur d\'élite', '80 % de bonnes réponses (sur 50 questions minimum)', st.seen >= 50 && st.accuracy >= 80),
+    B('🔥', 'En feu', 'Série de 10 bonnes réponses d\'affilée', st.best_streak >= 10),
+    B('🥷', 'Premier partout', 'Trouver le premier 50 fois', st.first_finds >= 50),
+    B('🤝', 'Esprit d\'équipe', '5 victoires en équipe', st.team_wins >= 5),
+    B('⭐', 'MVP', 'Meilleur joueur de son équipe 5 fois', st.mvp >= 5),
+    B('🦹', 'Voleur', '5 vols réussis au Grand Sondage', st.sd_steals >= 5),
+    B('💀', 'Survivant', 'Dernier survivant 3 fois en mort subite', st.survivor >= 3),
+    B('🎄', 'Esprit de Noël', 'Jouer une partie le 24 ou le 25 décembre', st.christmas),
+  ];
+}
+
+function getProfile(name) {
+  const u = q.userByName.get(cleanName(name));
+  if (!u) return null;
+  const g = rd.general.get(u.id);
+  const a = rd.answers.get(u.id);
+  const themes = rd.themes.all(u.id).map((t) => ({ theme: t.theme, seen: t.seen, rate: Math.round((100 * t.found) / t.seen) }));
+  const rated = themes.filter((t) => t.seen >= MIN_THEME);
+  const best = rated.length ? rated.reduce((x, y) => (y.rate > x.rate ? y : x)) : null;
+  const worst = rated.length >= 2 ? rated.reduce((x, y) => (y.rate < x.rate ? y : x)) : null;
+  const stats = {
+    ...g,
+    winrate: g.ranked ? Math.round((100 * g.wins) / g.ranked) : null,
+    seen: a.seen,
+    accuracy: a.seen ? Math.round((100 * a.found) / a.seen) : null,
+    fastest: a.fastest, avg_time: a.avg_time,
+    opponents: rd.opponents.get(u.id).n,
+    christmas: rd.dates.all(u.id).some((r) => isChristmas(r.ended_at)),
+  };
+  return {
+    name: u.name,
+    since: q.userById.get(u.id).created_at,
+    stats,
+    favorite: themes[0] || null,
+    best,
+    worst: worst !== best ? worst : null,
+    themes,
+    nemesis: rd.nemesis.get(u.id) || null,
+    victim: rd.victim.get(u.id) || null,
+    recent: rd.recent.all(u.id),
+    badges: badgesFor(stats),
+  };
+}
+
+// classement : victoires, puis taux de victoire, puis points
+function getLeaderboard() {
+  return rd.board.all()
+    .map((r) => ({ ...r, winrate: r.ranked ? Math.round((100 * r.wins) / r.ranked) : null }))
+    .sort((x, y) => y.wins - x.wins || (y.winrate ?? -1) - (x.winrate ?? -1) || y.points - x.points)
+    .slice(0, 100);
+}
+
+module.exports = { db, register, login, createSession, userFromToken, logout, nameTaken, cleanName, recordGame, getProfile, getLeaderboard };

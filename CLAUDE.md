@@ -12,8 +12,10 @@ accents tolérés.
 - **Backend** : Node.js + Express + Socket.IO (un seul fichier, `server.js`).
 - **Frontend** : HTML/CSS/JS vanilla, une seule page (`public/index.html`), pas de
   build, pas de framework. Socket.IO servi par `/socket.io/socket.io.js`.
-- **Données** : les thèmes sont des fichiers JSON dans `questions/`. Pas de base de
-  données. L'état des parties (rooms) vit **en mémoire** et disparaît au restart.
+- **Données** : les thèmes sont des fichiers JSON dans `questions/`. L'état des parties
+  (rooms) vit **en mémoire** et disparaît au restart. Seuls les **comptes joueurs et
+  leurs stats** sont en base : SQLite (`node:sqlite`, intégré à Node 22) dans
+  `data/rafale.db` (volume Docker, exclu de git — à sauvegarder).
 - **Déploiement** : Docker Compose. Image buildée localement depuis le `Dockerfile`
   (pas de registre distant → pas de `docker push/pull`).
 
@@ -39,6 +41,9 @@ npm install && npm start   # → http://localhost:8091
 | Chemin | Rôle |
 |---|---|
 | `server.js` | Serveur complet : Socket.IO (jeu temps réel) **et** API REST `/api/*` (admin). |
+| `db.js` | Comptes joueurs (pseudo + code 6 chiffres) et statistiques (SQLite). |
+| `public/profil.html` | Page `/profil` : profil d'un joueur, badges, classement général. |
+| `data/rafale.db` | Base des comptes/stats (volume Docker, **jamais dans git**). |
 | `public/index.html` | Toute l'appli joueur (accueil, lobby, jeu, podium) : HTML + CSS + JS inline. |
 | `public/admin.html` | Éditeur de questions (`/admin`, protégé par mot de passe). |
 | `public/preview.html` | Prévisualisation (`/preview`). |
@@ -120,6 +125,27 @@ l'habillage d'une émission : garder notre nom et le look Rafale.
   ne révèle jamais les réponses cachées) ; le client redessine tout. Reconnexion,
   pause (chrono = `roundEndsAt`), chat d'équipe et départ d'un joueur (`sdOnLeave`)
   sont gérés.
+
+## Comptes joueurs & statistiques (`db.js`)
+
+- **Connexion facultative** : on peut toujours jouer en invité (rien n'est enregistré).
+  Compte = pseudo (unique, insensible à la casse) + **code à 6 chiffres**, haché
+  (scrypt + sel). Routes `/auth/register|login|logout|me` (hors `/api`, qui est réservé à
+  l'admin). Session = jeton aléatoire en cookie HttpOnly `rafale_session` (1 an), lu aussi
+  par Socket.IO (`io.use` → `socket.data.user`). Limite : 5 codes faux par pseudo ou 20 par
+  IP → 10 min de blocage. Le site est en HTTP : d'où un code propre à Rafale, pas un vrai
+  mot de passe. Connecté → on joue sous le pseudo du compte ; un invité ne peut pas
+  prendre le pseudo d'un compte (`resolveName`).
+- **Enregistrement** (`saveStats` dans server.js, à la fin d'une partie seulement — une
+  partie abandonnée ne compte pas) : `games`, `game_players` (rang, victoire, série,
+  premiers, sondage, survivant, MVP) et `answers` (une ligne par question vue : thème,
+  trouvée, temps, premier). Compteurs en cours de partie dans `player.st`.
+- **Règles** : victoire = 1er (ou 1re équipe) **avec 3 joueurs minimum** (invités compris)
+  ; podium et taux de victoire aussi sur les parties à 3+. Rivalités (bête noire / victime
+  favorite) entre joueurs connectés seulement.
+- **Lecture** : `getProfile` / `getLeaderboard` / `badgesFor` (13 badges, calculés à la
+  volée) → `/stats/joueur/:nom`, `/stats/classement`, page `/profil` (`?nom=…`,
+  `?vue=classement`). Tests : `DATA_DIR` (env) pour une base jetable.
 
 ## Images (`fetch-images.js`)
 

@@ -149,6 +149,45 @@ const soloRules = (room) => !teamsOn(room) && !isSondage(room);
 const endMode = (room) => (soloRules(room) ? room.settings.end : 'score');
 
 // classement final : en mort subite, les survivants d'abord, puis les éliminés les plus tardifs
+/* ---------- STATISTIQUES (joueurs connectés à un compte) ----------
+   Pendant la partie : compteurs dans player.st ; à la fin (podium) : saveStats → db.js.
+   Partie abandonnée (retour au salon avant la fin) = rien d'enregistré. */
+function st(p) {
+  return p.st || (p.st = { bestStreak: 0, firstFinds: 0, sdFound: 0, sdSteals: 0, answers: [] });
+}
+function saveStats(room) {
+  if (room.recorded) return;
+  room.recorded = true;
+  const entries = [...room.players.entries()];
+  if (!entries.some(([, p]) => p.userId)) return; // que des invités : rien à garder
+  const nPlayers = entries.length;
+  const teams = teamsOn(room), sondage = isSondage(room), mode = endMode(room);
+  let rankOf;
+  if (teams) {
+    const scores = sondage ? room.sd.scores : teamScores(room);
+    rankOf = (p) => 1 + scores.filter((sc) => sc > (scores[p.team] ?? 0)).length;
+  } else if (mode === 'vies') {
+    const order = rankedPlayers(room).map((x) => x.id);
+    rankOf = (p, id) => order.indexOf(id) + 1;
+  } else {
+    rankOf = (p) => 1 + entries.filter(([, o]) => o.score > p.score).length;
+  }
+  const rows = entries.filter(([, p]) => p.userId).map(([id, p]) => {
+    const rank = rankOf(p, id);
+    const mates = teams ? entries.filter(([, o]) => o.team === p.team).map(([, o]) => o) : [];
+    const s = st(p);
+    return {
+      userId: p.userId, team: teams ? p.team : null, score: p.score, rank,
+      won: rank === 1 && nPlayers >= 3,                               // victoire : 3 joueurs minimum
+      bestStreak: s.bestStreak, firstFinds: s.firstFinds, sdFound: s.sdFound, sdSteals: s.sdSteals,
+      survivor: !teams && mode === 'vies' && !p.out && nPlayers >= 3,
+      mvp: mates.length >= 2 && p.score > 0 && mates.every((o) => o.score <= p.score),
+      answers: s.answers,
+    };
+  });
+  accounts.recordGame({ mode: sondage ? 'sondage' : 'quiz', teams, endMode: teams ? null : mode, players: nPlayers, rows });
+}
+
 function rankedPlayers(room) {
   const ps = publicPlayers(room);
   if (endMode(room) !== 'vies') return ps;
@@ -319,6 +358,7 @@ function startRound(room) {
   if (!room.deck.length) return;
   room.current = room.deck.pop();
   room.firstFound = false;
+  room.firstFinder = null;
   room.state = 'question';
   room.qIndex = (room.qIndex || 0) + 1;
   room.turbo = soloRules(room) && room.settings.turbo && room.qIndex % 5 === 0; // ⚡ 1 question sur 5
@@ -451,6 +491,10 @@ function endRound(room) {
   if (room.state !== 'question') return;
   clearTimers(room);
   room.state = 'reveal';
+  for (const p of room.players.values()) {
+    if (!p.userId || p.out || (!p.connected && !p.found)) continue;
+    st(p).answers.push({ theme: room.current.theme, found: p.found, time: p.lastTime, first: room.firstFinder === p });
+  }
   const lostLife = [];
   for (const p of room.players.values()) {
     if (p.found || p.out || !p.connected) continue;
@@ -481,6 +525,7 @@ function endRound(room) {
   setTimer(room, 'next', () => {
     if (winner) {
       room.state = 'over';
+      saveStats(room);
       io.to(room.code).emit('gameOver', { players: rankedPlayers(room), endMode: endMode(room) });
     } else {
       startRound(room);
@@ -543,7 +588,7 @@ function sdReveal(room, idx, player) {
   ans.shown = true;
   ans.by = player ? player.team : null;
   room.sd.bank += ans.pts;
-  if (player) player.score += ans.pts; // contribution individuelle (affichée au podium)
+  if (player) { player.score += ans.pts; st(player).sdFound++; } // contribution individuelle (affichée au podium)
   return ans;
 }
 
@@ -651,6 +696,7 @@ function sdEndRound(room, winner, msg) {
 
 function sdGameOver(room) {
   room.state = 'over';
+  saveStats(room);
   io.to(room.code).emit('gameOver', { players: publicPlayers(room), teamScores: room.sd.scores });
 }
 
@@ -685,6 +731,7 @@ function sdAnswer(room, socket, player, text) {
     clearTimers(room);
     if (m && !m.shown) {
       const ans = sdReveal(room, m.idx, player);
+      st(player).sdSteals++;
       return sdEndRound(room, player.team, `🦹 Vol réussi ! ${player.name} trouve « ${ans.a} »`);
     }
     socket.emit('wrong');
@@ -939,6 +986,8 @@ io.on('connection', (socket) => {
     room.qIndex = 0;
     room.turbo = false;
     room.startCount = room.players.size;
+    room.recorded = false;
+    for (const p of room.players.values()) p.st = null;
     fillTeams(room);
     room.sd = isSondage(room) ? {
       deck: shuffle(SONDAGES), round: 0, rounds: room.settings.sdRounds, rot: [0, 0], scores: [0, 0],
@@ -982,6 +1031,8 @@ io.on('connection', (socket) => {
       pts += bonus;
       const wasFirst = !room.firstFound;
       room.firstFound = true;
+      if (wasFirst) { room.firstFinder = player; st(player).firstFinds++; }
+      st(player).bestStreak = Math.max(st(player).bestStreak, player.streak || 0);
       player.found = true;
       player.score += pts;
       player.lastTime = elapsed;
@@ -1124,6 +1175,15 @@ app.post('/auth/logout', (req, res) => {
   res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
   res.json({ ok: true });
 });
+// statistiques publiques (profil d'un joueur, classement général) + page /profil
+app.get('/stats/joueur/:name', (req, res) => {
+  const p = accounts.getProfile(req.params.name);
+  if (!p) return res.status(404).json({ error: 'Joueur introuvable.' });
+  res.json(p);
+});
+app.get('/stats/classement', (req, res) => res.json(accounts.getLeaderboard()));
+app.get('/profil', (req, res) => res.sendFile(path.join(__dirname, 'public', 'profil.html')));
+
 app.get('/auth/me', (req, res) => {
   res.json({ user: accounts.userFromToken(parseCookies(req.headers.cookie)[SESSION_COOKIE]) });
 });
