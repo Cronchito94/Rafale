@@ -4,6 +4,7 @@ const http = require('http');
 const path = require('path');
 const fs = require('fs');
 const { Server } = require('socket.io');
+const accounts = require('./db'); // comptes joueurs + stats (SQLite)
 
 const app = express();
 const server = http.createServer(app);
@@ -135,7 +136,7 @@ room = { code, hostId, state: lobby|countdown|question|reveal|over,
 function publicPlayers(room) {
   return [...room.players.entries()]
     .map(([id, p]) => ({ id, name: p.name, score: p.score, found: p.found, time: p.found ? p.lastTime : null, away: !p.connected, team: p.team ?? null,
-      lives: p.lives ?? null, out: !!p.out, outRound: p.outRound ?? null, streak: p.streak || 0 }))
+      lives: p.lives ?? null, out: !!p.out, outRound: p.outRound ?? null, streak: p.streak || 0, account: !!p.userId }))
     .sort((a, b) => b.score - a.score);
 }
 
@@ -706,6 +707,29 @@ function sdOnLeave(room, id) {
   }
 }
 
+/* ---------- Comptes : session lue dans le cookie ---------- */
+const SESSION_COOKIE = 'rafale_session';
+function parseCookies(header) {
+  const out = {};
+  for (const part of String(header || '').split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return out;
+}
+// joueur connecté → son pseudo de compte ; invité → pseudo libre, sauf celui d'un compte
+function resolveName(socket, name) {
+  if (socket.data.user) return { name: socket.data.user.name };
+  const clean = String(name || 'Joueur').trim().slice(0, 16) || 'Joueur';
+  if (accounts.nameTaken(clean)) return { error: `« ${clean} » est le pseudo d'un compte : connecte-toi, ou choisis un autre pseudo.` };
+  return { name: clean };
+}
+
+io.use((socket, next) => {
+  socket.data.user = accounts.userFromToken(parseCookies(socket.handshake.headers.cookie)[SESSION_COOKIE]);
+  next();
+});
+
 /* ---------- Socket.IO ---------- */
 io.on('connection', (socket) => {
   socket.data.room = null;
@@ -713,6 +737,9 @@ io.on('connection', (socket) => {
   socket.emit('themes', themeList());
 
   socket.on('createRoom', ({ name, pid }, cb) => {
+    const who = resolveName(socket, name);
+    if (who.error) return cb && cb({ ok: false, error: who.error });
+    name = who.name;
     const code = makeCode();
     const room = {
       code,
@@ -739,7 +766,9 @@ io.on('connection', (socket) => {
   socket.on('joinRoom', ({ code, name, pid }, cb) => {
     const room = rooms.get(String(code || '').toUpperCase().trim());
     if (!room) return cb && cb({ ok: false, error: 'Salon introuvable. Vérifie le code.' });
-    joinPlayer(socket, room, name, pid);
+    const who = resolveName(socket, name);
+    if (who.error) return cb && cb({ ok: false, error: who.error });
+    joinPlayer(socket, room, who.name, pid);
     cb && cb({ ok: true, code: room.code });
   });
 
@@ -766,12 +795,14 @@ io.on('connection', (socket) => {
       clearTimeout(player.purge);
       player.connected = true;
       player.name = cleanName;
+      player.userId = socket.data.user ? socket.data.user.id : null;
       // le créateur du salon reprend la main ; sinon, si l'hôte n'est pas là, celui qui revient la prend
       const host = room.players.get(room.hostId);
       if (pid === room.ownerPid || !host || !host.connected) room.hostId = socket.id;
     } else {
       // nouveau joueur (ou 2e onglet du même navigateur : on ne vole pas la place)
-      player = { pid: prev ? null : pid, name: cleanName, score: 0, found: false, connected: true, team: null, streak: 0,
+      player = { pid: prev ? null : pid, userId: socket.data.user ? socket.data.user.id : null,
+        name: cleanName, score: 0, found: false, connected: true, team: null, streak: 0,
         lives: room.state !== 'lobby' && endMode(room) === 'vies' ? room.settings.lives : null, out: false };
       room.players.set(socket.id, player);
       if (room.state !== 'lobby') fillTeams(room); // arrivée en cours de partie : on lui donne une équipe
@@ -1065,6 +1096,37 @@ io.on('connection', (socket) => {
    ============================================================ */
 const multer = require('multer');
 app.use(express.json({ limit: '2mb' }));
+
+/* ============================================================
+   COMPTES JOUEURS  (/auth/*) — pseudo + code à 6 chiffres
+   Session = jeton aléatoire dans un cookie HttpOnly (1 an). Le jeu reste jouable
+   en invité ; les stats ne concernent que les joueurs connectés.
+   ============================================================ */
+function setSession(res, token) {
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${365 * 24 * 3600}`);
+}
+app.post('/auth/register', (req, res) => {
+  const { name, pin } = req.body || {};
+  const r = accounts.register(name, pin);
+  if (r.error) return res.status(400).json({ error: r.error });
+  setSession(res, accounts.createSession(r.user.id));
+  res.json({ ok: true, user: r.user });
+});
+app.post('/auth/login', (req, res) => {
+  const { name, pin } = req.body || {};
+  const r = accounts.login(name, pin, req.ip);
+  if (r.error) return res.status(r.status || 400).json({ error: r.error });
+  setSession(res, accounts.createSession(r.user.id));
+  res.json({ ok: true, user: r.user });
+});
+app.post('/auth/logout', (req, res) => {
+  accounts.logout(parseCookies(req.headers.cookie)[SESSION_COOKIE]);
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+  res.json({ ok: true });
+});
+app.get('/auth/me', (req, res) => {
+  res.json({ user: accounts.userFromToken(parseCookies(req.headers.cookie)[SESSION_COOKIE]) });
+});
 
 /* --- Authentification admin --- */
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'rafale';

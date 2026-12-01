@@ -183,6 +183,14 @@
   .score-item .extra { font-size: .8rem; color: var(--muted); white-space: nowrap; }
   .score-item.out { opacity: .5; }
   .score-item.out .sname { text-decoration: line-through; }
+  /* comptes */
+  .account-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+  .account-bar b { color: var(--ink); }
+  .account-bar button { padding: 6px 12px; font-size: .85rem; }
+  .auth-panel { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--bg2); }
+  .auth-panel[hidden] { display: none; }
+  .auth-panel input { background: var(--panel); }
+  .auth-note { font-size: .8rem; color: var(--muted); }
   .net-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: none; justify-content: center; padding: 8px 12px;
     background: var(--buzzer); color: #fff; font-weight: 800; font-size: .9rem; }
   .net-banner.show { display: flex; }
@@ -278,6 +286,17 @@
   <div class="logo">RAFALE</div>
   <p class="tagline">Le premier qui trouve prend 10 points, le dernier repart avec 1. À toi de dégainer.</p>
   <div class="home-card">
+    <div class="account-bar" id="accountBar"></div>
+    <form class="auth-panel" id="authPanel" hidden autocomplete="on" novalidate>
+      <div class="seg" id="segAuth"><button type="button" data-v="login" class="on">Se connecter</button><button type="button" data-v="register">Créer un compte</button></div>
+      <input type="text" id="authName" maxlength="16" placeholder="Pseudo" autocomplete="username">
+      <input type="password" id="authPin" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="Code à 6 chiffres" autocomplete="current-password">
+      <button type="submit" id="authSubmit">Se connecter</button>
+      <div class="err" id="authErr"></div>
+      <p class="auth-note" id="authNote">Ton compte garde tes statistiques (parties, victoires, records…).
+        Code propre à Rafale : n'utilise ni le code de ta carte bancaire, ni un mot de passe d'un autre site.</p>
+      <button type="button" class="ghost" id="authCancel">Plus tard, je joue en invité</button>
+    </form>
     <div class="welcome-back" id="welcomeBack" style="display:none"></div>
     <input type="text" id="nameInput" maxlength="16" placeholder="Ton pseudo">
     <button id="createBtn">Créer un salon</button>
@@ -540,11 +559,72 @@ function loadPseudo() {
 }
 loadPseudo();
 
+/* ---------- COMPTE (connexion / invité) ----------
+   Connecté : le pseudo est celui du compte et les stats sont enregistrées.
+   Invité : comme avant, pseudo libre (sauf le pseudo d'un compte existant). */
+state.user = null;
+let authMode = 'login';
+function renderAccount() {
+  const bar = $('accountBar');
+  if (state.user) {
+    bar.innerHTML = `<span>🔐 Connecté : <b></b></span><span><button type="button" class="ghost" id="logoutBtn">Se déconnecter</button></span>`;
+    bar.querySelector('b').textContent = state.user.name;
+    $('logoutBtn').onclick = logout;
+    $('nameInput').value = state.user.name;
+    $('nameInput').disabled = true;
+    $('welcomeBack').style.display = 'none';
+    $('authPanel').hidden = true;
+  } else {
+    bar.innerHTML = `<span>Tu joues en invité</span><button type="button" class="ghost" id="loginOpen">🔐 Se connecter</button>`;
+    $('loginOpen').onclick = () => { setAuthMode('login'); $('authPanel').hidden = false; $('authName').value = $('authName').value || $('nameInput').value; $('authName').focus(); };
+    $('nameInput').disabled = false;
+  }
+}
+function setAuthMode(m) {
+  authMode = m;
+  $('segAuth').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === m));
+  $('authSubmit').textContent = m === 'login' ? 'Se connecter' : 'Créer mon compte';
+  $('authPin').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  $('authErr').textContent = '';
+}
+$('segAuth').querySelectorAll('button').forEach((b) => { b.onclick = () => setAuthMode(b.dataset.v); });
+$('authCancel').onclick = () => { $('authPanel').hidden = true; };
+$('authPin').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
+$('authPanel').onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $('authName').value.trim(), pin = $('authPin').value;
+  if (!name) return $('authErr').textContent = 'Indique ton pseudo.';
+  if (!/^\d{6}$/.test(pin)) return $('authErr').textContent = 'Le code fait exactement 6 chiffres.';
+  try {
+    const res = await fetch(authMode === 'login' ? '/auth/login' : '/auth/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, pin }),
+    });
+    const data = await res.json();
+    if (!data.ok) return $('authErr').textContent = data.error || 'Erreur';
+    $('authPin').value = '';
+    state.user = data.user;
+    savePseudo(data.user.name);
+    renderAccount();
+    socket.disconnect().connect(); // nouvelle connexion temps réel, avec le cookie de session
+  } catch (err) { $('authErr').textContent = 'Erreur réseau, réessaie.'; }
+};
+async function logout() {
+  try { await fetch('/auth/logout', { method: 'POST' }); } catch (e) {}
+  state.user = null;
+  renderAccount();
+  socket.disconnect().connect();
+}
+fetch('/auth/me').then((r) => r.json()).then((d) => { state.user = d.user; renderAccount(); }).catch(() => renderAccount());
+renderAccount();
+
 $('createBtn').onclick = () => {
   const name = $('nameInput').value.trim();
   if (!name) return $('homeErr').textContent = 'Choisis un pseudo d\'abord !';
   savePseudo(name);
-  socket.emit('createRoom', { name, pid: PID }, (res) => { if (res.ok) { store(ROOM_KEY, res.code); show('lobby'); } });
+  socket.emit('createRoom', { name, pid: PID }, (res) => {
+    if (!res.ok) return $('homeErr').textContent = res.error;
+    store(ROOM_KEY, res.code); show('lobby');
+  });
 };
 $('joinBtn').onclick = () => {
   const name = $('nameInput').value.trim();

@@ -1,1 +1,3 @@
 node_modules/
+# base des comptes et stats (données des joueurs, jamais dans git)
+data/
