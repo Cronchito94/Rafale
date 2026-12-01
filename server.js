@@ -233,10 +233,30 @@ function deleteRoom(room) {
   rooms.delete(room.code);
 }
 
+/* ---------- Cache local des images (rempli par cache-images.js) ----------
+   URL externe → copie dans public/img/cache/ si elle existe, sinon l'URL d'origine.
+   L'index est relu tout seul quand le script l'a mis à jour (pas de redémarrage). */
+const IMG_CACHE_DIR = process.env.CACHE_DIR || path.join(__dirname, 'public', 'img', 'cache');
+const imgCache = { map: {}, mtime: 0, checked: 0 };
+function localVisual(v) {
+  if (!v || !/^https?:\/\//.test(v)) return v || null;
+  const now = Date.now();
+  if (now - imgCache.checked > 10000) {
+    imgCache.checked = now;
+    try {
+      const idx = path.join(IMG_CACHE_DIR, 'index.json');
+      const m = fs.statSync(idx).mtimeMs;
+      if (m !== imgCache.mtime) { imgCache.map = JSON.parse(fs.readFileSync(idx, 'utf8')); imgCache.mtime = m; }
+    } catch (e) { /* pas encore de cache : on garde les liens d'origine */ }
+  }
+  const f = imgCache.map[v];
+  return f ? '/img/cache/' + f : v;
+}
+
 function roundPayload(room) {
   return {
     prompt: room.current.q,
-    visual: room.current.visual || null,
+    visual: localVisual(room.current.visual),
     zoom: room.current.zoom || null,
     theme: room.current.theme,
     themeEmoji: room.current.themeEmoji,
@@ -511,7 +531,7 @@ function endRound(room) {
     answer: room.current.a,
     detail: room.current.detail || null,
     // image zoomée pendant la manche → on renvoie l'image pour l'afficher en entier au reveal
-    fullVisual: room.current.zoom ? room.current.visual : null,
+    fullVisual: room.current.zoom ? localVisual(room.current.visual) : null,
     players,
     guesses: room.guesses, // au reveal, tout le monde voit toutes les réponses en clair
   };

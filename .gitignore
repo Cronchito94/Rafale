@@ -1,3 +1,5 @@
 node_modules/
 # base des comptes et stats (données des joueurs, jamais dans git)
 data/
+# cache local des images (images sous droits : jamais dans le dépôt public)
+public/img/cache/

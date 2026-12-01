@@ -1,0 +1,639 @@
+{
+  "id": "disney",
+  "name": "Disney",
+  "emoji": "🏰",
+  "questions": [
+    {
+      "q": "En quelle année sort « Blanche-Neige et les Sept Nains », premier long-métrage d'animation de Disney ?",
+      "a": "1937",
+      "accept": [
+        "mille neuf cent trente-sept"
+      ],
+      "detail": "Un pari risqué surnommé « la folie de Disney »… devenu un triomphe."
+    },
+    {
+      "q": "Comment s'appelle le grillon qui sert de conscience à Pinocchio ?",
+      "a": "Jiminy Cricket",
+      "accept": [
+        "Jiminy"
+      ]
+    },
+    {
+      "q": "Dans « Dumbo », comment s'appelle la souris qui devient l'amie de l'éléphanteau ?",
+      "a": "Timothée",
+      "accept": [
+        "Timothy",
+        "Timothee"
+      ]
+    },
+    {
+      "q": "Dans « Bambi », comment s'appelle le lapin ami de Bambi ?",
+      "a": "Panpan",
+      "accept": [
+        "Thumper",
+        "Pan Pan"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la princesse de « La Belle au bois dormant » ?",
+      "a": "Aurore",
+      "accept": [
+        "Aurora"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le corbeau qui accompagne la méchante fée de « La Belle au bois dormant » ?",
+      "a": "Diablo"
+    },
+    {
+      "q": "Comment s'appelle la belle-mère de Cendrillon ?",
+      "a": "Madame de Trémaine",
+      "accept": [
+        "Tremaine",
+        "Trémaine",
+        "Lady Tremaine",
+        "Madame de Tremaine"
+      ]
+    },
+    {
+      "q": "Dans « Le Livre de la jungle », comment s'appelle la panthère noire qui protège Mowgli ?",
+      "a": "Bagheera"
+    },
+    {
+      "q": "Dans « Le Livre de la jungle », quel serpent tente d'hypnotiser Mowgli ?",
+      "a": "Kaa"
+    },
+    {
+      "q": "Dans « Les Aristochats », comment s'appelle le chat de gouttière ?",
+      "a": "Thomas O'Malley",
+      "accept": [
+        "O'Malley",
+        "Thomas",
+        "OMalley"
+      ]
+    },
+    {
+      "q": "Dans le « Robin des Bois » de Disney (1973), quel animal est Robin ?",
+      "a": "Un renard",
+      "accept": [
+        "Renard"
+      ]
+    },
+    {
+      "q": "Dans « Rox et Rouky », quel animal est Rouky ?",
+      "a": "Un chien",
+      "accept": [
+        "Chien"
+      ],
+      "detail": "Rox, lui, est un renard."
+    },
+    {
+      "q": "Dans « La Petite Sirène », comment s'appelle la mouette qui croit tout savoir sur les humains ?",
+      "a": "Eurêka",
+      "accept": [
+        "Eureka",
+        "Scuttle"
+      ]
+    },
+    {
+      "q": "Dans « La Petite Sirène », comment s'appelle le poisson jaune et bleu ami d'Ariel ?",
+      "a": "Polochon",
+      "accept": [
+        "Flounder"
+      ]
+    },
+    {
+      "q": "Dans « La Belle et la Bête », comment s'appelle la petite tasse ébréchée ?",
+      "a": "Zip",
+      "accept": [
+        "Chip"
+      ]
+    },
+    {
+      "q": "Dans « La Belle et la Bête », comment s'appelle la théière ?",
+      "a": "Madame Samovar",
+      "accept": [
+        "Samovar",
+        "Mrs Potts",
+        "Mme Samovar"
+      ]
+    },
+    {
+      "q": "Dans « Aladdin », comment s'appelle le singe d'Aladdin ?",
+      "a": "Abu"
+    },
+    {
+      "q": "Dans « Aladdin », comment s'appelle le tigre de Jasmine ?",
+      "a": "Rajah"
+    },
+    {
+      "q": "Dans « Le Roi lion », comment s'appelle la mère de Simba ?",
+      "a": "Sarabi"
+    },
+    {
+      "q": "Dans « Le Roi lion », comment s'appelle le calao conseiller de Mufasa ?",
+      "a": "Zazu"
+    },
+    {
+      "q": "Quelle expression swahili, chantée dans « Le Roi lion », signifie « pas de soucis » ?",
+      "a": "Hakuna Matata",
+      "accept": [
+        "Hakuna Matata"
+      ]
+    },
+    {
+      "q": "Dans « Pocahontas », comment s'appelle le raton laveur ?",
+      "a": "Meeko"
+    },
+    {
+      "q": "Dans « Hercule », comment s'appelle le cheval ailé ?",
+      "a": "Pégase",
+      "accept": [
+        "Pegase",
+        "Pegasus"
+      ]
+    },
+    {
+      "q": "Dans « Mulan », comment s'appelle le grillon porte-bonheur ?",
+      "a": "Cri-Kee",
+      "accept": [
+        "Cri Kee",
+        "Crikee"
+      ]
+    },
+    {
+      "q": "Quel chanteur a écrit et interprété les chansons de « Tarzan » (1999) ?",
+      "a": "Phil Collins",
+      "accept": [
+        "Collins"
+      ],
+      "detail": "Il les a enregistrées en anglais, français, allemand, italien et espagnol."
+    },
+    {
+      "q": "Dans « Lilo & Stitch », quel est le numéro d'expérience de Stitch ?",
+      "a": "626",
+      "accept": [
+        "six cent vingt-six",
+        "six cent vingt six"
+      ]
+    },
+    {
+      "q": "Dans « Kuzco, l'empereur mégalo », en quel animal l'empereur est-il transformé ?",
+      "a": "Un lama",
+      "accept": [
+        "Lama",
+        "Llama"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se déroule « La Princesse et la Grenouille » ?",
+      "a": "La Nouvelle-Orléans",
+      "accept": [
+        "Nouvelle-Orléans",
+        "Nouvelle Orleans",
+        "New Orleans"
+      ]
+    },
+    {
+      "q": "Dans « Raiponce », comment s'appelle le caméléon de l'héroïne ?",
+      "a": "Pascal"
+    },
+    {
+      "q": "Dans « Raiponce », comment s'appelle le cheval de la garde royale ?",
+      "a": "Maximus"
+    },
+    {
+      "q": "Comment s'appelle le royaume de « La Reine des neiges » ?",
+      "a": "Arendelle"
+    },
+    {
+      "q": "Comment s'appelle le renne de « La Reine des neiges » ?",
+      "a": "Sven"
+    },
+    {
+      "q": "Comment s'appelle la sœur d'Elsa ?",
+      "a": "Anna"
+    },
+    {
+      "q": "Quel est le titre français de la chanson « Let It Go » de « La Reine des neiges » ?",
+      "a": "Libérée, délivrée",
+      "accept": [
+        "Liberee delivree",
+        "Libérée délivrée"
+      ]
+    },
+    {
+      "q": "Dans « Vaiana », comment s'appelle le coq un peu bête qui accompagne l'héroïne ?",
+      "a": "Heihei",
+      "accept": [
+        "Hei Hei",
+        "Hei-Hei"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la famille au cœur d'« Encanto » ?",
+      "a": "Madrigal",
+      "accept": [
+        "Les Madrigal",
+        "famille Madrigal"
+      ]
+    },
+    {
+      "q": "Dans quelle ville se déroulent « Les Nouveaux Héros » ?",
+      "a": "San Fransokyo",
+      "accept": [
+        "SanFransokyo"
+      ]
+    },
+    {
+      "q": "Dans « Les Mondes de Ralph », comment s'appelle le jeu de course en bonbons ?",
+      "a": "Sugar Rush"
+    },
+    {
+      "q": "Quel métier exerce l'héroïne lapine de « Zootopie » ?",
+      "a": "Policière",
+      "accept": [
+        "Policier",
+        "Police",
+        "Agent de police",
+        "Flic"
+      ]
+    },
+    {
+      "q": "Comment s'appelle le court-métrage de 1928 où Mickey apparaît pour la première fois avec du son ?",
+      "a": "Steamboat Willie"
+    },
+    {
+      "q": "Comment s'appelle la petite amie de Donald Duck ?",
+      "a": "Daisy",
+      "accept": [
+        "Daisy Duck"
+      ]
+    },
+    {
+      "q": "Dans « Les 101 Dalmatiens », comment s'appelle le papa dalmatien ?",
+      "a": "Pongo"
+    },
+    {
+      "q": "Dans « La Belle et le Clochard », quel plat les deux chiens partagent-ils dans la scène culte ?",
+      "a": "Des spaghettis",
+      "accept": [
+        "Spaghetti",
+        "Spaghettis",
+        "Pâtes",
+        "Pates"
+      ]
+    },
+    {
+      "q": "Dans « Merlin l'enchanteur », comment s'appelle le hibou de Merlin ?",
+      "a": "Archimède",
+      "accept": [
+        "Archimede",
+        "Archimedes"
+      ]
+    },
+    {
+      "q": "Comment s'appelle la petite fée qui accompagne Peter Pan ?",
+      "a": "Fée Clochette",
+      "accept": [
+        "Clochette",
+        "Tinker Bell",
+        "Fee Clochette"
+      ]
+    },
+    {
+      "q": "Quel pirate est l'ennemi juré de Peter Pan ?",
+      "a": "Capitaine Crochet",
+      "accept": [
+        "Crochet",
+        "Hook",
+        "Captain Hook"
+      ]
+    },
+    {
+      "q": "Dans « Alice au pays des merveilles », quel chat disparaît en ne laissant que son sourire ?",
+      "a": "Le Chat du Cheshire",
+      "accept": [
+        "Chat du Cheshire",
+        "Cheshire",
+        "Chat de Cheshire"
+      ]
+    },
+    {
+      "q": "Quel compositeur français a écrit « L'Apprenti sorcier », mis en images avec Mickey dans « Fantasia » ?",
+      "a": "Paul Dukas",
+      "accept": [
+        "Dukas"
+      ]
+    },
+    {
+      "q": "Dans « Le Bossu de Notre-Dame », comment s'appelle la chèvre de la bohémienne ?",
+      "a": "Djali",
+      "detail": "Le nom vient du roman de Victor Hugo, où la chèvre s'appelle déjà Djali."
+    },
+    {
+      "q": "Dans quelle commune se trouve Disneyland Paris ?",
+      "a": "Chessy",
+      "accept": [
+        "Marne-la-Vallée",
+        "Marne la Vallee"
+      ],
+      "detail": "Le parc est souvent désigné par Marne-la-Vallée, la ville nouvelle dont fait partie Chessy."
+    },
+    {
+      "q": "En quelle année Disneyland Paris a-t-il ouvert ses portes ?",
+      "a": "1992",
+      "accept": [
+        "mille neuf cent quatre-vingt-douze"
+      ],
+      "detail": "Le 12 avril 1992, sous le nom d'Euro Disney."
+    },
+    {
+      "q": "Quel studio, créateur de « Toy Story », Disney a-t-il racheté en 2006 ?",
+      "a": "Pixar",
+      "accept": [
+        "Pixar Animation Studios"
+      ]
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Scar",
+      "visual": "https://static.wikia.nocookie.net/disney/images/6/66/Profile_-_Scar.jpeg/revision/latest/scale-to-width-down/600?cb=20260309065514",
+      "detail": "Le Roi lion (1994)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Rafiki",
+      "visual": "https://static.wikia.nocookie.net/disney/images/3/32/Profile_-_Rafiki.jpeg/revision/latest/scale-to-width-down/600?cb=20241230142702",
+      "detail": "Le Roi lion (1994)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Ursula",
+      "visual": "https://static.wikia.nocookie.net/disney/images/7/72/Profile_-_Ursula.jpeg/revision/latest/scale-to-width-down/600?cb=20201204230949",
+      "detail": "La Petite Sirène (1989)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Sébastien",
+      "accept": [
+        "Sebastian"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/c/ca/Profile_-_Sebastian.jpeg/revision/latest/scale-to-width-down/600?cb=20190312033135",
+      "detail": "La Petite Sirène (1989)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Hadès",
+      "accept": [
+        "Hades"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/2/2c/Profile_-_Hades.jpeg/revision/latest/scale-to-width-down/600?cb=20190312030411",
+      "detail": "Hercule (1997)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Peine et Panique",
+      "accept": [
+        "Peine",
+        "Panique",
+        "Pain et Panic",
+        "Pain and Panic"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/7/75/Profile_-_Pain_and_Panic.jpg/revision/latest/scale-to-width-down/600?cb=20210611133618",
+      "detail": "Hercule (1997)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Mégara",
+      "accept": [
+        "Megara",
+        "Meg"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/9/91/Profile_-_Megara.jpeg/revision/latest/scale-to-width-down/593?cb=20190312030229",
+      "detail": "Hercule (1997)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Jafar",
+      "visual": "https://static.wikia.nocookie.net/disney/images/6/60/Profile_-_Jafar.jpeg/revision/latest/scale-to-width-down/600?cb=20190312023726",
+      "detail": "Aladdin (1992)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Iago",
+      "visual": "https://static.wikia.nocookie.net/disney/images/6/69/Profile_-_Iago.jpeg/revision/latest/scale-to-width-down/600?cb=20190312023536",
+      "detail": "Aladdin (1992)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Maléfique",
+      "accept": [
+        "Maleficent"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/0/05/Profile_-_Maleficent.jpeg/revision/latest/scale-to-width-down/472?cb=20250118085922",
+      "detail": "La Belle au bois dormant (1959)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Cruella",
+      "accept": [
+        "Cruella d'Enfer",
+        "Cruella de Vil",
+        "Cruella d Enfer"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/9/92/Profile_-_Cruella.png/revision/latest/scale-to-width-down/533?cb=20190312122644",
+      "detail": "Les 101 Dalmatiens (1961)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Mère Gothel",
+      "accept": [
+        "Gothel",
+        "Mother Gothel"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/f/f9/Profile_-_Mother_Gothel.jpeg/revision/latest/scale-to-width-down/416?cb=20190312065459",
+      "detail": "Raiponce (2010)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Flynn Rider",
+      "accept": [
+        "Flynn",
+        "Eugene",
+        "Eugène",
+        "Eugene Fitzherbert"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/8/84/Profile_-_Flynn_Rider.jpeg/revision/latest/scale-to-width-down/415?cb=20260612124729",
+      "detail": "Raiponce (2010)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Gaston",
+      "visual": "https://static.wikia.nocookie.net/disney/images/d/d4/Profile_-_Gaston.jpeg/revision/latest/scale-to-width-down/569?cb=20261010151726",
+      "detail": "La Belle et la Bête (1991)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Big Ben",
+      "accept": [
+        "Cogsworth"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/b/bd/Profile_-_Cogsworth.png/revision/latest/scale-to-width-down/513?cb=20190317100043",
+      "detail": "La Belle et la Bête (1991)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Mushu",
+      "visual": "https://static.wikia.nocookie.net/disney/images/1/17/Profile_-_Mushu.jpeg/revision/latest/scale-to-width-down/600?cb=20190425004614",
+      "detail": "Mulan (1998)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Shan Yu",
+      "accept": [
+        "ShanYu"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/d/da/Profile_-_Shan_Yu.jpeg/revision/latest/scale-to-width-down/600?cb=20190312141624",
+      "detail": "Mulan (1998)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Kronk",
+      "visual": "https://static.wikia.nocookie.net/disney/images/6/64/Kronk_.jpg/revision/latest/scale-to-width-down/600?cb=20160720194635",
+      "detail": "Kuzco, l'empereur mégalo (2000)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Yzma",
+      "visual": "https://static.wikia.nocookie.net/disney/images/f/f2/Profile_-_Yzma.jpeg/revision/latest/scale-to-width-down/421?cb=20250118090109",
+      "detail": "Kuzco, l'empereur mégalo (2000)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Tiana",
+      "visual": "https://static.wikia.nocookie.net/disney/images/f/fa/Profile_-_Tiana.jpeg/revision/latest/scale-to-width-down/541?cb=20260322182729",
+      "detail": "La Princesse et la Grenouille (2009)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Docteur Facilier",
+      "accept": [
+        "Dr Facilier",
+        "Facilier",
+        "Docteur Facilier",
+        "L'Homme de l'ombre"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/3/3f/Profile_-_Dr._Facilier.jpeg/revision/latest/scale-to-width-down/434?cb=20190312024000",
+      "detail": "La Princesse et la Grenouille (2009)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Maui",
+      "visual": "https://static.wikia.nocookie.net/disney/images/6/6f/Profile_-_Maui.jpeg/revision/latest/scale-to-width-down/600?cb=20250309150414",
+      "detail": "Vaiana (2016)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Mirabel",
+      "accept": [
+        "Mirabel Madrigal"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/2/2e/Profile_-_Mirabel_Madrigal.png/revision/latest/scale-to-width-down/600?cb=20220213075457",
+      "detail": "Encanto (2021)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Baymax",
+      "visual": "https://static.wikia.nocookie.net/disney/images/d/d4/Profile_-_Baymax.jpeg/revision/latest/scale-to-width-down/600?cb=20190312041817",
+      "detail": "Les Nouveaux Héros (2014)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Vanellope",
+      "accept": [
+        "Vanellope von Schweetz"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/2/25/Profile_-_Vanellope_Von_schweetz.jpeg/revision/latest/scale-to-width-down/501?cb=20190312023329",
+      "detail": "Les Mondes de Ralph (2012)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Judy Hopps",
+      "accept": [
+        "Judy"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/d/da/Profile_-_Judy_Hopps.jpeg/revision/latest/scale-to-width-down/450?cb=20260427193834",
+      "detail": "Zootopie (2016)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Nick Wilde",
+      "accept": [
+        "Nick"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/5/50/Profile_-_Nick_Wilde.jpeg/revision/latest/scale-to-width-down/401?cb=20260427193945",
+      "detail": "Zootopie (2016)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Esmeralda",
+      "visual": "https://static.wikia.nocookie.net/disney/images/e/e4/Profile_-_Esmeralda.png/revision/latest/scale-to-width-down/576?cb=20231001061207",
+      "detail": "Le Bossu de Notre-Dame (1996)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Frollo",
+      "accept": [
+        "Claude Frollo",
+        "Juge Frollo"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/6/64/Judge_Frollo.jpg/revision/latest/scale-to-width-down/464?cb=20190822041417",
+      "detail": "Le Bossu de Notre-Dame (1996)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Quasimodo",
+      "visual": "https://static.wikia.nocookie.net/disney/images/7/7f/Quasimodo.jpeg/revision/latest/scale-to-width-down/587?cb=20190301095734",
+      "detail": "Le Bossu de Notre-Dame (1996)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Kristoff",
+      "visual": "https://static.wikia.nocookie.net/disney/images/b/b4/Profile_-_Kristoff.jpeg/revision/latest/scale-to-width-down/600?cb=20201122004647",
+      "detail": "La Reine des neiges (2013)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Hans",
+      "accept": [
+        "Prince Hans"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/e/ee/Profile_-_Hans.jpeg/revision/latest/scale-to-width-down/464?cb=20190423110943",
+      "detail": "La Reine des neiges (2013)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Monsieur Mouche",
+      "accept": [
+        "M. Mouche",
+        "M Mouche",
+        "Mouche",
+        "Mr Smee",
+        "Smee"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/6/6f/Mr._Smee_Profile.jpg/revision/latest?cb=20160618052439",
+      "detail": "Peter Pan (1953)"
+    },
+    {
+      "q": "Qui est ce personnage Disney ?",
+      "a": "Ratcliffe",
+      "accept": [
+        "Gouverneur Ratcliffe",
+        "John Ratcliffe"
+      ],
+      "visual": "https://static.wikia.nocookie.net/disney/images/7/79/Profile_-_Governor_Ratcliffe.png/revision/latest/scale-to-width-down/585?cb=20190312151804",
+      "detail": "Pocahontas (1995)"
+    }
+  ]
+}

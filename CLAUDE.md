@@ -52,6 +52,7 @@ npm install && npm start   # → http://localhost:8091
 | `questions/*.json` | Un fichier = un thème. Volume Docker, éditable à chaud. |
 | `sondages/*.json` | Questions du mode « Grand Sondage ». Volume Docker, éditable à chaud (restart). |
 | `fetch-images.js` | Script d'import d'images (monté en direct dans le conteneur). |
+| `cache-images.js` | Télécharge les images externes des thèmes dans `public/img/cache/` (voir « Images »). |
 | `gen-drapeaux.js` | Générateur du thème Drapeaux. |
 
 ## Modèle de données d'un thème
@@ -91,6 +92,9 @@ clic sur l'image pour viser), aperçu dans `/preview`. Viser une zone **sans le 
 - **Noël** (`noel.json`) : culture G de Noël (chansons, films grand public — pas de
   téléfilms —, traditions). Coché par défaut à la création d'un salon s'il existe
   (`createRoom` dans server.js) ; retirer ce défaut après les fêtes si besoin.
+- **Disney** (`disney.json`) : 52 questions texte + 34 images de personnages (portraits
+  « Profile » du wiki disney.fandom.com, version animée uniquement). Aucune question
+  texte ne nomme un personnage qui est la réponse d'une question image.
 - **Drapeaux** (194) est laissé tel quel (mélange naturel facile/moyen/difficile).
 - **Tirage pondéré** (`buildDeck`) : round-robin qui émet `weight` questions par thème
   et par tour (défaut 1). Un `weight` plus élevé = thème plus présent dans la partie —
@@ -147,7 +151,20 @@ l'habillage d'une émission : garder notre nom et le look Rafale.
   volée) → `/stats/joueur/:nom`, `/stats/classement`, page `/profil` (`?nom=…`,
   `?vue=classement`). Tests : `DATA_DIR` (env) pour une base jetable.
 
-## Images (`fetch-images.js`)
+## Images : cache local (`cache-images.js`) — à lancer après tout ajout d'images
+
+Les `visual` en `https://…` restent tels quels dans les JSON, mais le serveur envoie aux
+joueurs la **copie locale** si elle existe (`localVisual` dans server.js, qui relit tout
+seul `public/img/cache/index.json`). Plus rapide, et plus d'image cassée quand un wiki
+change. Le cache est dans le volume `public/img` et **exclu de git** (dépôt public,
+images sous droits).
+- Lancer : `docker compose exec -T rafale node cache-images.js` (sur le réseau HomeSRV :
+  ajouter `-e NODE_TLS_REJECT_UNAUTHORIZED=0`). Idempotent ; `--check` revérifie les
+  liens d'origine, `--prune` supprime les fichiers plus utilisés. Il liste les liens
+  morts à remplacer dans /admin. Pas de redémarrage nécessaire.
+- En environnement avec proxy HTTP (cloud) : `NODE_USE_ENV_PROXY=1`.
+
+## Images de personnages (`fetch-images.js`)
 
 Récupère l'image principale de personnages via l'API MediaWiki de wikis Fandom et
 **ajoute** les questions dans les JSON (idempotent ; le manifeste `M` liste les entrées).

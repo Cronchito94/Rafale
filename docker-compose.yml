@@ -18,3 +18,4 @@ services:
       - ./public/img:/app/public/img
       # script d'import monté en direct : plus besoin de rebuild pour le mettre à jour
       - ./fetch-images.js:/app/fetch-images.js:ro
+      - ./cache-images.js:/app/cache-images.js:ro
