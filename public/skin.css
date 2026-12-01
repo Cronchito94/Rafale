@@ -42,3 +42,9 @@
 
 /* éditeur et aperçu : le contenu passe au-dessus de la neige */
 .wrap { position: relative; z-index: 1; }
+
+/* Fond : le dégradé n'est peint qu'une fois (en haut), le reste de la page prend la
+   couleur unie --bg (le dégradé finit sur cette couleur → pas de raccord visible).
+   Sans ça, sur une page plus haute que l'écran, le dégradé se répétait et laissait
+   une ligne horizontale à la hauteur de l'écran. Vaut pour les 2 skins et les 3 pages. */
+html body { background-repeat: no-repeat !important; background-color: var(--bg) !important; }
