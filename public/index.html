@@ -68,7 +68,7 @@
 
   /* ---------- LOBBY ---------- */
   #lobby { gap: 18px; padding-top: 12px; }
-  .room-code-box { text-align: center; }
+  .room-code-box { text-align: center; padding: 0 50px; } /* place pour le bouton profil (haut droite) */
   .room-code-label { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .15em; }
   .room-code { font-family: 'Bungee', cursive; font-size: 3rem; color: var(--gold); letter-spacing: .25em; cursor: pointer; }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
@@ -190,6 +190,11 @@
   .acc-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .acc-link { color: var(--ink); text-decoration: none; font-weight: 800; font-size: .85rem; border: 2px solid var(--line); border-radius: 12px; padding: 5px 10px; }
   .acc-link:hover { border-color: var(--gold); }
+  .profile-link { display: inline-flex; align-items: center; padding: 4px 8px; }
+  .profile-btn { position: absolute; top: 0; right: 0; z-index: 3; display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 50%; color: var(--ink); background: var(--panel); border: 2px solid var(--line); text-decoration: none; }
+  .profile-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .profile-btn[hidden] { display: none; }
   .auth-panel { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--bg2); }
   .auth-panel[hidden] { display: none; }
   .auth-panel input { background: var(--panel); }
@@ -313,6 +318,8 @@
 
 <!-- ========== LOBBY ========== -->
 <section id="lobby" class="screen">
+  <!-- profil (joueur connecté) : nouvel onglet pour garder sa place dans le salon -->
+  <a class="profile-btn" id="lobbyProfile" href="/profil" target="_blank" rel="noopener" title="Mon profil" aria-label="Mon profil" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c0-4.4 3.8-7.6 8.5-7.6s8.5 3.2 8.5 7.6" fill="currentColor"/></svg></a>
   <div class="room-code-box">
     <div class="room-code-label">Code du salon — clique pour copier</div>
     <div class="room-code" id="roomCode" title="Copier">····</div>
@@ -569,10 +576,12 @@ loadPseudo();
    Invité : comme avant, pseudo libre (sauf le pseudo d'un compte existant). */
 state.user = null;
 let authMode = 'login';
+const PROFILE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c0-4.4 3.8-7.6 8.5-7.6s8.5 3.2 8.5 7.6" fill="currentColor"/></svg>';
 function renderAccount() {
+  $('lobbyProfile').hidden = !state.user;
   const bar = $('accountBar');
   if (state.user) {
-    bar.innerHTML = `<span>🔐 Connecté : <b></b></span><span class="acc-links"><a class="acc-link" href="/profil">📊 Mon profil</a><a class="acc-link" href="/profil?vue=classement">🏆</a><button type="button" class="ghost" id="logoutBtn">Se déconnecter</button></span>`;
+    bar.innerHTML = `<span>🔐 Connecté : <b></b></span><span class="acc-links"><a class="acc-link profile-link" href="/profil" title="Mon profil" aria-label="Mon profil">${PROFILE_ICON}</a><a class="acc-link" href="/profil?vue=classement">🏆</a><button type="button" class="ghost" id="logoutBtn">Se déconnecter</button></span>`;
     bar.querySelector('b').textContent = state.user.name;
     $('logoutBtn').onclick = logout;
     $('nameInput').value = state.user.name;
