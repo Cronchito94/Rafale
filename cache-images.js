@@ -31,9 +31,23 @@ const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Espacement minimal entre deux requêtes vers un même site. Wikimedia refuse vite
+// (HTTP 429) les clients qui enchaînent : une requête à la fois, toutes les 3 s.
+const GAP = { 'upload.wikimedia.org': 3000 };
+const nextSlot = new Map(); // site → heure à partir de laquelle on peut l'appeler
+async function waitTurn(url) {
+  const host = new URL(url).host;
+  const gap = GAP[host] ?? 300;
+  const now = Date.now();
+  const at = Math.max(now, nextSlot.get(host) || 0);
+  nextSlot.set(host, at + gap); // réserve le créneau (les 2 téléchargements en parallèle se suivent)
+  if (at > now) await sleep(at - now);
+}
+
 async function download(url) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     let res;
+    await waitTurn(url);
     try {
       res = await fetch(url, {
         headers: { 'User-Agent': 'RafaleQuiz/1.0 (cache d\'images, usage privé)' },
@@ -49,8 +63,9 @@ async function download(url) {
     }
     if (res.status === 429 || res.status >= 500) { // trop de requêtes / serveur occupé : on patiente
       if (attempt === 4) throw new Error('HTTP ' + res.status + (res.status === 429 ? ' (trop de requêtes : relancer plus tard)' : ''));
-      const wait = Number(res.headers.get('retry-after')) * 1000 || 10000 * 2 ** (attempt - 1); // 10 s, 20 s, 40 s
-      await sleep(Math.min(wait, 60000));
+      const wait = Math.min(Number(res.headers.get('retry-after')) * 1000 || 15000 * 2 ** (attempt - 1), 90000); // 15 s, 30 s, 60 s
+      nextSlot.set(new URL(url).host, Date.now() + wait); // tout le site est en pause, pas seulement cette image
+      await sleep(wait);
       continue;
     }
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -109,10 +124,30 @@ async function download(url) {
       }
       done++;
       if (done % 25 === 0) console.log(`   … ${done} traitées`);
-      await sleep(600); // on reste poli avec les sites d'origine
     }
   };
   await Promise.all([worker(), worker()]); // 2 en parallèle : Wikimedia refuse vite les rafales
+
+  // Seconde chance : les refus temporaires (trop de requêtes, délai dépassé) sont
+  // retentés après une pause d'une minute, une image à la fois, très lentement.
+  const retry = failures.filter((f) => /429|5\d\d|ETIMEDOUT|ECONNRESET|timeout|aborted/i.test(f.err));
+  if (retry.length && !certIssue) {
+    console.log(`⏳ ${retry.length} refus temporaire(s) : nouvelle tentative dans 1 minute…`);
+    await sleep(60000);
+    GAP['upload.wikimedia.org'] = 6000;
+    for (const f of retry) {
+      try {
+        const { buf, ext } = await download(f.url);
+        const name = crypto.createHash('sha1').update(f.url).digest('hex').slice(0, 20) + ext;
+        fs.writeFileSync(path.join(CDIR, name), buf);
+        index[f.url] = name;
+        fs.writeFileSync(INDEX, JSON.stringify(index, null, 1));
+        failures.splice(failures.indexOf(f), 1);
+      } catch (e) {
+        f.err = e.message;
+      }
+    }
+  }
 
   // index : uniquement les URLs encore utilisées
   for (const u of Object.keys(index)) if (!wanted.has(u)) delete index[u];

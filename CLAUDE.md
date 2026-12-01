@@ -162,6 +162,9 @@ images sous droits).
   ajouter `-e NODE_TLS_REJECT_UNAUTHORIZED=0`). Idempotent ; `--check` revérifie les
   liens d'origine, `--prune` supprime les fichiers plus utilisés. Il liste les liens
   morts à remplacer dans /admin. Pas de redémarrage nécessaire.
+- Wikimedia limite fort (HTTP 429) : une requête toutes les 3 s vers ce site (`GAP`),
+  pause globale du site sur un refus, puis « seconde chance » automatique après 1 min
+  pour les refus temporaires. Erreur de certificat → arrêt immédiat + commande à lancer.
 - En environnement avec proxy HTTP (cloud) : `NODE_USE_ENV_PROXY=1`.
 
 ## Images de personnages (`fetch-images.js`)
