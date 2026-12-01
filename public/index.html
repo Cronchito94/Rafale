@@ -41,12 +41,12 @@
   button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   button.ghost { background: transparent; border: 2px solid var(--line); color: var(--muted); }
   button:disabled { opacity: .45; cursor: not-allowed; }
-  input[type=text] {
+  input[type=text], input[type=password] {
     font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 600;
     background: var(--bg2); color: var(--ink);
     border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; width: 100%;
   }
-  input[type=text]::placeholder { color: var(--muted); }
+  input[type=text]::placeholder, input[type=password]::placeholder { color: var(--muted); }
 
   /* ---------- ACCUEIL ---------- */
   #home { justify-content: center; align-items: center; text-align: center; gap: 24px; }
