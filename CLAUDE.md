@@ -197,6 +197,18 @@ Protégée par `ADMIN_PASSWORD` (env, défaut `rafale`). `POST /api/login` puis 
 - **Équipes, règle « le plus rapide »** : même barème, mais entre équipes (n = nombre
   d'équipes présentes) ; les coéquipiers suivants marquent 0.
 
+## Règles solo (Rafale + « Chacun pour soi »)
+
+Bloc « Règles » du salon, ignoré en équipes et au Grand Sondage (`soloRules`, `endMode`).
+- **Fin de partie** `settings.end` : `score` (cible `target`, défaut) · `questions`
+  (`nbQuestions` 10/20/30, compteur `room.qIndex`) · `vies` = mort subite (`lives` 1/3/5 ;
+  une question non trouvée = une vie en moins dans `endRound` ; à 0 → `out`, spectateur,
+  exclu du barème et de `everyoneFound` ; fin quand il reste ≤ 1 survivant, ou 0 en solo
+  à un joueur ; podium via `rankedPlayers` : survivants puis éliminés les plus tardifs).
+- **Options cumulables** : `turbo` (1 question sur 5 compte double, `room.turbo`,
+  bannière côté client) · `serie` (+2 dès 3 bonnes réponses d'affilée, `player.streak`
+  remis à 0 à la première question ratée).
+
 ## Conventions
 
 - Commentaires et UI en **français**. Garder ce ton.

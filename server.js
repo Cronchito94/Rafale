@@ -134,8 +134,24 @@ room = { code, hostId, state: lobby|countdown|question|reveal|over,
 // qu'ils reviennent : voir RECONNEXION plus bas.
 function publicPlayers(room) {
   return [...room.players.entries()]
-    .map(([id, p]) => ({ id, name: p.name, score: p.score, found: p.found, time: p.found ? p.lastTime : null, away: !p.connected, team: p.team ?? null }))
+    .map(([id, p]) => ({ id, name: p.name, score: p.score, found: p.found, time: p.found ? p.lastTime : null, away: !p.connected, team: p.team ?? null,
+      lives: p.lives ?? null, out: !!p.out, outRound: p.outRound ?? null, streak: p.streak || 0 }))
     .sort((a, b) => b.score - a.score);
+}
+
+/* ---------- RÈGLES SOLO (Rafale, « Chacun pour soi ») ----------
+   settings.end : 'score' (premier au score cible) | 'questions' (nbQuestions puis podium)
+                | 'vies' (mort subite : une vie perdue par question non trouvée)
+   settings.turbo : 1 question sur 5 compte double ; settings.serie : +2 dès 3 bonnes
+   réponses d'affilée. Ces règles ne s'appliquent ni en équipes ni au Grand Sondage. */
+const soloRules = (room) => !teamsOn(room) && !isSondage(room);
+const endMode = (room) => (soloRules(room) ? room.settings.end : 'score');
+
+// classement final : en mort subite, les survivants d'abord, puis les éliminés les plus tardifs
+function rankedPlayers(room) {
+  const ps = publicPlayers(room);
+  if (endMode(room) !== 'vies') return ps;
+  return ps.sort((a, b) => (b.out ? b.outRound : Infinity) - (a.out ? a.outRound : Infinity) || b.score - a.score);
 }
 
 /* ---------- RECONNEXION ----------
@@ -188,6 +204,9 @@ function roundPayload(room) {
     endsAt: room.roundEndsAt,
     players: publicPlayers(room),
     scoring: { n: activeCount(room), next: nextPoints(room) },
+    turbo: !!room.turbo,
+    qIndex: room.qIndex || 0,
+    qTotal: endMode(room) === 'questions' ? room.settings.nbQuestions : null,
   };
 }
 
@@ -300,6 +319,8 @@ function startRound(room) {
   room.current = room.deck.pop();
   room.firstFound = false;
   room.state = 'question';
+  room.qIndex = (room.qIndex || 0) + 1;
+  room.turbo = soloRules(room) && room.settings.turbo && room.qIndex % 5 === 0; // ⚡ 1 question sur 5
   for (const p of room.players.values()) { p.found = false; p.lastTime = null; }
 
   const dur = room.settings.duration * 1000;
@@ -323,7 +344,7 @@ function startRound(room) {
 }
 
 function activeCount(room) {
-  return [...room.players.values()].filter((p) => p.connected).length;
+  return [...room.players.values()].filter((p) => p.connected && !p.out).length;
 }
 
 /* Barème :
@@ -402,7 +423,7 @@ function shuffleTeams(room) {
 }
 // la question peut s'arrêter : tous les joueurs (ou toutes les équipes) présents ont trouvé
 function everyoneFound(room) {
-  const active = [...room.players.values()].filter((p) => p.connected);
+  const active = [...room.players.values()].filter((p) => p.connected && !p.out);
   if (!active.length) return false;
   if (teamRule(room) === 'equipe') return activeTeams(room).every((t) => teamFound(room, t));
   return active.every((p) => p.found);
@@ -429,8 +450,19 @@ function endRound(room) {
   if (room.state !== 'question') return;
   clearTimers(room);
   room.state = 'reveal';
+  const lostLife = [];
+  for (const p of room.players.values()) {
+    if (p.found || p.out || !p.connected) continue;
+    p.streak = 0; // série cassée
+    if (endMode(room) === 'vies') {
+      p.lives = Math.max(0, (p.lives ?? 0) - 1);
+      lostLife.push(p.name);
+      if (!p.lives) { p.out = true; p.outRound = room.qIndex; }
+    }
+  }
   const players = publicPlayers(room);
   room.lastReveal = {
+    lostLife,
     answer: room.current.a,
     detail: room.current.detail || null,
     // image zoomée pendant la manche → on renvoie l'image pour l'afficher en entier au reveal
@@ -440,13 +472,15 @@ function endRound(room) {
   };
   io.to(room.code).emit('reveal', room.lastReveal);
 
-  const winner = teamsOn(room)
-    ? teamScores(room).some((sc) => sc >= room.settings.target)
+  const alive = [...room.players.values()].filter((p) => !p.out).length;
+  const winner = teamsOn(room) ? teamScores(room).some((sc) => sc >= room.settings.target)
+    : endMode(room) === 'questions' ? room.qIndex >= room.settings.nbQuestions
+    : endMode(room) === 'vies' ? (room.startCount > 1 ? alive <= 1 : alive === 0)
     : players.find((p) => p.score >= room.settings.target);
   setTimer(room, 'next', () => {
     if (winner) {
       room.state = 'over';
-      io.to(room.code).emit('gameOver', { players });
+      io.to(room.code).emit('gameOver', { players: rankedPlayers(room), endMode: endMode(room) });
     } else {
       startRound(room);
     }
@@ -688,7 +722,8 @@ io.on('connection', (socket) => {
       // thème Noël coché par défaut s'il existe (soirée de Noël), sinon le premier thème
       settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true,
         teams: { on: false, count: 2, rule: 'equipe', names: [...TEAM_NAMES], icons: [...TEAM_ICONS_DEFAUT] },
-        game: 'quiz', sdRounds: 5 },
+        game: 'quiz', sdRounds: 5,
+        end: 'score', nbQuestions: 20, lives: 3, turbo: false, serie: false },
       deck: [],
       current: null,
       roundEndsAt: 0,
@@ -736,7 +771,8 @@ io.on('connection', (socket) => {
       if (pid === room.ownerPid || !host || !host.connected) room.hostId = socket.id;
     } else {
       // nouveau joueur (ou 2e onglet du même navigateur : on ne vole pas la place)
-      player = { pid: prev ? null : pid, name: cleanName, score: 0, found: false, connected: true, team: null };
+      player = { pid: prev ? null : pid, name: cleanName, score: 0, found: false, connected: true, team: null, streak: 0,
+        lives: room.state !== 'lobby' && endMode(room) === 'vies' ? room.settings.lives : null, out: false };
       room.players.set(socket.id, player);
       if (room.state !== 'lobby') fillTeams(room); // arrivée en cours de partie : on lui donne une équipe
     }
@@ -763,7 +799,7 @@ io.on('connection', (socket) => {
     } else if (room.state.startsWith('sd-') && room.sd) {
       socket.emit('sondage', sdPublic(room));
     } else if (room.state === 'over') {
-      socket.emit('gameOver', { players: publicPlayers(room), teamScores: room.sd ? room.sd.scores : null });
+      socket.emit('gameOver', { players: rankedPlayers(room), endMode: endMode(room), teamScores: room.sd ? room.sd.scores : null });
     }
     if (room.pause) socket.emit('paused', pauseInfo(room));
   }
@@ -787,6 +823,11 @@ io.on('connection', (socket) => {
     const t = parseInt(settings.target, 10);
     if (Number.isFinite(t) && t >= 10 && t <= 100000) s.target = t;
     if (typeof settings.hints === 'boolean') s.hints = settings.hints;
+    if (['score', 'questions', 'vies'].includes(settings.end)) s.end = settings.end;
+    if ([10, 20, 30].includes(+settings.nbQuestions)) s.nbQuestions = +settings.nbQuestions;
+    if ([1, 3, 5].includes(+settings.lives)) s.lives = +settings.lives;
+    if (typeof settings.turbo === 'boolean') s.turbo = settings.turbo;
+    if (typeof settings.serie === 'boolean') s.serie = settings.serie;
     if (['quiz', 'sondage'].includes(settings.game) && settings.game !== s.game) {
       s.game = settings.game;
       if (s.game === 'sondage') {
@@ -860,7 +901,13 @@ io.on('connection', (socket) => {
     if (!room || socket.id !== room.hostId) return;
     if (room.state !== 'lobby' && room.state !== 'over') return;
     if (isSondage(room) ? !SONDAGES.length : !room.settings.themes.length) return;
-    for (const p of room.players.values()) p.score = 0;
+    for (const p of room.players.values()) {
+      p.score = 0; p.streak = 0; p.out = false; p.outRound = null;
+      p.lives = endMode(room) === 'vies' ? room.settings.lives : null;
+    }
+    room.qIndex = 0;
+    room.turbo = false;
+    room.startCount = room.players.size;
     fillTeams(room);
     room.sd = isSondage(room) ? {
       deck: shuffle(SONDAGES), round: 0, rounds: room.settings.sdRounds, rot: [0, 0], scores: [0, 0],
@@ -885,7 +932,7 @@ io.on('connection', (socket) => {
     }
     if (!room || room.state !== 'question' || room.pause) return;
     const player = room.players.get(socket.id);
-    if (!player || player.found) return;
+    if (!player || player.found || player.out) return; // éliminé (mort subite) : spectateur
 
     // Point 6 : on retire les caractères spéciaux (garde lettres/chiffres/accents,
     // espaces, tirets et apostrophes). Évite les envois parasites (Entrée seul, etc.).
@@ -897,7 +944,11 @@ io.on('connection', (socket) => {
     const elapsed = (Date.now() - room.roundStart) / 1000; // secondes, ex. 4.271
 
     if (isCorrect(cleaned, [room.current.a, ...(room.current.accept || [])])) {
-      const pts = computePoints(room, player);
+      let pts = computePoints(room, player);
+      if (room.turbo) pts *= 2;
+      player.streak = (player.streak || 0) + 1;
+      const bonus = soloRules(room) && room.settings.serie && player.streak >= 3 ? 2 : 0;
+      pts += bonus;
       const wasFirst = !room.firstFound;
       room.firstFound = true;
       player.found = true;
@@ -907,7 +958,7 @@ io.on('connection', (socket) => {
       // Point 4+5 : on enregistre la réponse (correcte) avec le temps précis
       room.guesses.push({ id: socket.id, name: player.name, text: cleaned, correct: true, time: elapsed, pts });
       io.to(room.code).emit('found', {
-        id: socket.id, name: player.name, pts, first: wasFirst, time: elapsed,
+        id: socket.id, name: player.name, pts, first: wasFirst, time: elapsed, bonus, turbo: !!room.turbo, streak: player.streak,
         players: publicPlayers(room),
         scoring: { n: activeCount(room), next: nextPoints(room) },
       });

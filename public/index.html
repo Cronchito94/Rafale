@@ -176,6 +176,13 @@
     .sd-slot { min-height: 40px; padding: 6px 8px; gap: 6px; font-size: .85rem; }
     .sd-slot .n { width: 1.1em; }
   }
+  /* règles solo */
+  .turbo-badge { font-family: 'Bungee', cursive; color: #1a1300; background: var(--gold); padding: 6px 16px; border-radius: 999px; animation: turboPulse 1s ease-in-out infinite; }
+  @keyframes turboPulse { 50% { transform: scale(1.06); box-shadow: 0 0 22px var(--gold); } }
+  .stage.turbo { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+  .score-item .extra { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+  .score-item.out { opacity: .5; }
+  .score-item.out .sname { text-decoration: line-through; }
   .net-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: none; justify-content: center; padding: 8px 12px;
     background: var(--buzzer); color: #fff; font-weight: 800; font-size: .9rem; }
   .net-banner.show { display: flex; }
@@ -354,6 +361,35 @@
         </div>
       </div>
     </div>
+    <div id="soloRules" hidden>
+      <div style="height:16px"></div>
+      <h3>Règles</h3>
+      <div class="opts-row">
+        <div class="opt" style="flex:2;min-width:260px">
+          <label>Fin de partie</label>
+          <div class="seg" id="segEnd"><button data-v="score" class="on">🎯 Score</button><button data-v="questions">🔢 Questions</button><button data-v="vies">💀 Mort subite</button></div>
+        </div>
+        <div class="opt" id="optNbQ" hidden>
+          <label>Nombre de questions</label>
+          <div class="seg" id="segNbQ"><button data-v="10">10</button><button data-v="20" class="on">20</button><button data-v="30">30</button></div>
+        </div>
+        <div class="opt" id="optLives" hidden>
+          <label>Vies</label>
+          <div class="seg" id="segLives"><button data-v="1">1</button><button data-v="3" class="on">3</button><button data-v="5">5</button></div>
+        </div>
+      </div>
+      <div class="opts-row" style="margin-top:12px">
+        <div class="opt">
+          <label>⚡ Manche Turbo</label>
+          <div class="seg" id="segTurbo"><button data-v="1">Oui</button><button data-v="0" class="on">Non</button></div>
+        </div>
+        <div class="opt">
+          <label>🔥 Série</label>
+          <div class="seg" id="segSerie"><button data-v="1">Oui</button><button data-v="0" class="on">Non</button></div>
+        </div>
+      </div>
+      <p class="team-rule-help" id="rulesHelp"></p>
+    </div>
   </div>
   <button id="startBtn">Lancer la partie</button>
   <p class="wait-msg" id="waitMsg" style="display:none">En attente que l'hôte lance la partie…</p>
@@ -370,6 +406,7 @@
     <aside class="score-side" id="scoreSide"></aside>
     <div class="game-center">
       <div class="stage">
+    <div class="turbo-badge" id="turboBadge" hidden>⚡ TURBO · points ×2</div>
     <div class="visual" id="visual"></div>
     <div class="prompt" id="prompt"></div>
     <div class="hint-line" id="hintLine"></div>
@@ -562,6 +599,11 @@ function bindSeg(segId, key, cast) {
 bindSeg('segDuration', 'duration', Number);
 bindSeg('segHints', 'hints', v => v === '1');
 bindSeg('segGame', 'game', String);
+bindSeg('segEnd', 'end', String);
+bindSeg('segNbQ', 'nbQuestions', Number);
+bindSeg('segLives', 'lives', Number);
+bindSeg('segTurbo', 'turbo', v => v === '1');
+bindSeg('segSerie', 'serie', v => v === '1');
 bindSeg('segSdRounds', 'sdRounds', Number);
 
 function sendTarget(v) {
@@ -574,7 +616,8 @@ $('targetInput').addEventListener('change', () => { if (state.isHost) sendTarget
 
 function syncSeg(segId, value) {
   $(segId).querySelectorAll('button').forEach(b => {
-    const v = segId === 'segHints' ? (b.dataset.v === '1') : (segId === 'segTeamRule' || segId === 'segGame') ? b.dataset.v : Number(b.dataset.v);
+    const v = ['segHints', 'segTurbo', 'segSerie'].includes(segId) ? (b.dataset.v === '1')
+      : ['segTeamRule', 'segGame', 'segEnd'].includes(segId) ? b.dataset.v : Number(b.dataset.v);
     b.classList.toggle('on', v === value);
     b.disabled = !state.isHost;
   });
@@ -615,7 +658,22 @@ socket.on('lobby', (data) => {
   $('segMode').hidden = sondage;          // le sondage se joue toujours en équipes…
   $('teamOptsRow').hidden = sondage;      // …et toujours à 2 équipes
   $('themesBlock').hidden = sondage;
-  $('optTarget').hidden = sondage;
+  // règles solo : Rafale + « Chacun pour soi » uniquement
+  const solo = !sondage && !data.settings.teams.on;
+  const st = data.settings;
+  $('soloRules').hidden = !solo;
+  $('optTarget').hidden = sondage || (solo && st.end !== 'score');
+  $('optNbQ').hidden = st.end !== 'questions';
+  $('optLives').hidden = st.end !== 'vies';
+  syncSeg('segEnd', st.end); syncSeg('segNbQ', st.nbQuestions); syncSeg('segLives', st.lives);
+  syncSeg('segTurbo', !!st.turbo); syncSeg('segSerie', !!st.serie);
+  $('rulesHelp').textContent = [
+    st.end === 'score' ? `🎯 Le premier à ${st.target} points gagne.`
+      : st.end === 'questions' ? `🔢 ${st.nbQuestions} questions, puis podium.`
+      : `💀 Mort subite : ${st.lives} vie${st.lives > 1 ? 's' : ''} chacun, une question non trouvée = une vie en moins. Le dernier survivant gagne.`,
+    st.turbo ? '⚡ Une question sur cinq compte double.' : '',
+    st.serie ? '🔥 +2 points dès 3 bonnes réponses d\'affilée.' : '',
+  ].filter(Boolean).join(' ');
   $('optHints').hidden = sondage;
   $('durationLabel').textContent = sondage ? 'Temps par réponse' : 'Temps par question';
   $('startBtn').disabled = !sondage && !data.settings.themes.length;
@@ -709,7 +767,10 @@ socket.on('round', (r) => {
   state.duration = r.duration;
   state.scoring = r.scoring || { n: 1, next: null };
   $('revealBanner').classList.remove('show');
-  $('themeTag').textContent = `${r.themeEmoji || ''} ${r.theme}`;
+  $('themeTag').textContent = `${r.themeEmoji || ''} ${r.theme}` + (r.qTotal ? ` · ${r.qIndex}/${r.qTotal}` : '');
+  state.turbo = !!r.turbo;
+  $('turboBadge').hidden = !r.turbo;
+  document.querySelector('#game .stage').classList.toggle('turbo', !!r.turbo);
   const vis = $('visual');
   const flag = r.visual ? flagUrl(r.visual) : null;
   if (flag) {
@@ -731,6 +792,9 @@ socket.on('round', (r) => {
   $('hintLine').textContent = '';
   const inp = $('answerInput');
   inp.value = ''; inp.classList.remove('locked'); inp.disabled = false; inp.focus();
+  inp.placeholder = 'Ta réponse… (Entrée pour valider)';
+  const me = (r.players || []).find((p) => p.id === socket.id);
+  if (me && me.out) { inp.disabled = true; inp.placeholder = '💀 Éliminé : tu regardes la fin de la partie'; }
   state.guesses = [];  // nouvelle question → on repart d'un panneau vierge
   renderScores(r.players);
   startGauge();
@@ -738,7 +802,7 @@ socket.on('round', (r) => {
 
 function startGauge() {
   clearInterval(state.gaugeTimer);
-  state.gaugeTimer = setInterval(() => {
+  const tick = () => {
     const total = state.duration * 1000;
     const remaining = Math.max(0, state.roundEndsAt - Date.now());
     const frac = remaining / total;
@@ -751,9 +815,12 @@ function startGauge() {
       const maxPts = sc.n === 2 ? 5 : 10; // duo (2e) : 5→1 | solo : 10→1
       pts = Math.max(1, Math.round(maxPts * frac));
     }
+    if (state.turbo) pts *= 2; // ⚡ question turbo
     $('gaugeValue').textContent = state.myTeamDone ? 'équipe ✓' : pts + ' pt' + (pts > 1 ? 's' : '');
     if (remaining <= 0) clearInterval(state.gaugeTimer);
-  }, 150);
+  };
+  tick(); // affichage immédiat (sinon la valeur de la question précédente reste visible un instant)
+  state.gaugeTimer = setInterval(tick, 150);
 }
 
 /* ---------- ÉQUIPES ---------- */
@@ -1026,9 +1093,11 @@ function renderScores(players) {
   state.myTeamDone = false;
   players.forEach((p, i) => {
     const c = document.createElement('div');
-    c.className = 'score-item' + (p.found ? ' found' : '') + (p.id === socket.id ? ' me' : '') + (p.away ? ' away' : '');
+    c.className = 'score-item' + (p.found ? ' found' : '') + (p.id === socket.id ? ' me' : '') + (p.away ? ' away' : '') + (p.out ? ' out' : '');
     const medal = ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
-    c.innerHTML = `<span class="rank">${medal}</span><span class="sname">${p.found ? '✅ ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</span><span class="pts">${p.score}</span>`;
+    const extra = (p.out ? '💀' : p.lives != null ? '❤️'.repeat(p.lives) : '') + (state.settings && state.settings.serie && p.streak >= 2 ? ` 🔥${p.streak}` : '');
+    c.innerHTML = `<span class="rank">${medal}</span><span class="sname">${p.found ? '✅ ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</span>` +
+      (extra ? `<span class="extra">${extra}</span>` : '') + `<span class="pts">${p.score}</span>`;
     side.appendChild(c);
   });
   renderSidePlayers();
@@ -1069,7 +1138,9 @@ socket.on('found', (f) => {
     const inp = $('answerInput');
     inp.classList.add('locked');
     inp.disabled = true;
-    inp.value = f.pts > 0 ? `+${f.pts} pt${f.pts>1?'s':''} !` : '✓ Trouvé ! (ton équipe avait déjà marqué)';
+    inp.value = f.pts > 0
+      ? `+${f.pts} pt${f.pts > 1 ? 's' : ''} !` + (f.turbo ? ' ⚡×2' : '') + (f.bonus ? ` 🔥 série ×${f.streak} (+${f.bonus})` : '')
+      : '✓ Trouvé ! (ton équipe avait déjà marqué)';
   }
   renderScores(f.players);
 });
@@ -1135,7 +1206,8 @@ function fmtTime(t) { return `${t.toFixed(3)}<span class="unit">s</span>`; }
 socket.on('reveal', (r) => {
   clearInterval(state.gaugeTimer);
   $('revealAnswer').textContent = r.answer;
-  $('revealDetail').textContent = r.detail || '';
+  $('revealDetail').textContent = (r.detail || '') +
+    (r.lostLife && r.lostLife.length ? `${r.detail ? ' · ' : ''}💔 Une vie en moins : ${r.lostLife.join(', ')}` : '');
   const rv = $('revealVisual');
   if (r.fullVisual) { rv.src = r.fullVisual; rv.style.display = 'block'; }
   else { rv.removeAttribute('src'); rv.style.display = 'none'; }
@@ -1162,7 +1234,7 @@ socket.on('reveal', (r) => {
   renderScores(r.players);
 });
 
-socket.on('gameOver', ({ players, teamScores }) => {
+socket.on('gameOver', ({ players, teamScores, endMode }) => {
   setPaused(false);
   clearInterval(state.sdTimer);
   state.teamScores = teamScores || null; // Grand Sondage : les points sont gagnés par équipe
@@ -1182,7 +1254,10 @@ socket.on('gameOver', ({ players, teamScores }) => {
   } else players.forEach((p, i) => {
     const row = document.createElement('div');
     row.className = 'podium-row';
-    row.innerHTML = `<span><span class="rank">${medals[i] || (i + 1) + '.'}</span>${esc(p.name)}</span><span class="score">${p.score}</span>`;
+    const sub = endMode === 'vies' ? (p.out ? `💀 éliminé à la question ${p.outRound}` : '🏆 survivant') : '';
+    row.innerHTML = `<span><span class="rank">${medals[i] || (i + 1) + '.'}</span>${esc(p.name)}` +
+      (sub ? `<span style="display:block;font-size:.8rem;font-weight:400;color:var(--muted);margin-left:2.2em">${sub}</span>` : '') +
+      `</span><span class="score">${p.score}</span>`;
     list.appendChild(row);
   });
   $('replayBtn').style.display = state.isHost ? '' : 'none';
