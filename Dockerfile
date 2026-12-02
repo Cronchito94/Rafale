@@ -1,5 +1,5 @@
-# Node 22 : SQLite intégré (node:sqlite) pour les comptes et les stats, sans module natif à compiler
-FROM node:22-alpine
+# Node 24 (≥ 22 requis) : SQLite intégré (node:sqlite) pour les comptes et les stats, sans module natif à compiler
+FROM node:24-alpine
 WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev

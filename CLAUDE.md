@@ -14,7 +14,7 @@ accents tolérés.
   build, pas de framework. Socket.IO servi par `/socket.io/socket.io.js`.
 - **Données** : les thèmes sont des fichiers JSON dans `questions/`. L'état des parties
   (rooms) vit **en mémoire** et disparaît au restart. Seuls les **comptes joueurs et
-  leurs stats** sont en base : SQLite (`node:sqlite`, intégré à Node 22) dans
+  leurs stats** sont en base : SQLite (`node:sqlite`, intégré à Node ≥ 22, image Docker en Node 24) dans
   `data/rafale.db` (volume Docker, exclu de git — à sauvegarder).
 - **Déploiement** : Docker Compose. Image buildée localement depuis le `Dockerfile`
   (pas de registre distant → pas de `docker push/pull`).
