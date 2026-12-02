@@ -1364,5 +1364,7 @@ $('replayBtn').onclick = () => socket.emit('backToLobby');
 // « Quitter » : on oublie le salon, sinon la reconnexion automatique y ramènerait aussitôt
 $('homeBtn').onclick = () => { store(ROOM_KEY, null); location.reload(); };
 </script>
+<!-- Sons du jeu (module autonome) : supprimer cette ligne et public/sons.js pour les retirer -->
+<script src="/sons.js"></script>
 </body>
 </html>

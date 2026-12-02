@@ -48,6 +48,7 @@ npm install && npm start   # → http://localhost:8091
 | `public/admin.html` | Éditeur de questions (`/admin`, protégé par mot de passe). |
 | `public/preview.html` | Prévisualisation (`/preview`). |
 | `public/skin.css`, `public/skin.js` | Habillage Noël / classique, partagé par les 3 pages. |
+| `public/sons.js` | Sons du jeu, module autonome (voir « Sons ») — retirable en 1 ligne. |
 | `public/img/` | Images locales des questions (volume Docker, persistant). |
 | `questions/*.json` | Un fichier = un thème. Volume Docker, éditable à chaud. |
 | `sondages/*.json` | Questions du mode « Grand Sondage ». Volume Docker, éditable à chaud (restart). |
@@ -228,6 +229,19 @@ guirlande, neige et bouton de bascule (bas à droite, masqué pendant les questi
 `body.in-game`). Choix mémorisé par navigateur (`localStorage`, clé `rafale_skin`),
 commun aux 3 pages. Pour revenir au classique par défaut après les fêtes :
 `SKIN_DEFAUT = 'classique'` dans `public/skin.js`, puis rebuild.
+
+## Sons (`public/sons.js`) — module autonome, en test
+
+Sons synthétisés par le navigateur (Web Audio : aucun fichier audio, aucun droit). Le
+module ne fait qu'**écouter** les événements Socket.IO déjà émis (`countdown`, `round`,
+`found`, `wrong`, `reveal`, `gameOver`, `paused`, `sondage`) via les globales `socket` et
+`state` de index.html ; il ne modifie pas le jeu.
+- **Couper pour tous** : `SONS_ACTIFS = false` en haut de `sons.js`.
+- **Retirer** : supprimer la ligne `<script src="/sons.js">` en bas d'index.html et le
+  fichier. Rien d'autre n'en dépend (vérifié : le jeu tourne sans).
+- Bouton 🔊/🔇 par joueur (bas-gauche hors partie, dans l'en-tête en partie), mémorisé
+  dans `localStorage` (`rafale_son`). `RafaleSons.journal` liste les derniers sons
+  (tests / console). Ne jamais faire dépendre le jeu de ce module.
 
 ## API admin (`/api/*`)
 
