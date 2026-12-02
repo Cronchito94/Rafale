@@ -852,6 +852,9 @@ function applyZoom(img, z, endsAt, duration) {
 }
 
 socket.on('round', (r) => {
+  // la question est arrivée : on arrête le décompte, sinon un « GO ! » en retard
+  // (navigateur un peu lent) viendrait écraser l'image de la question
+  clearInterval(state.countdownTimer);
   show('game');
   document.body.classList.remove('mode-sondage');
   state.zoom = null;
@@ -1039,6 +1042,7 @@ $('segTeamRule').querySelectorAll('button').forEach((b) => {
    Le serveur envoie l'état complet à chaque changement (événement 'sondage') :
    on redessine tout à partir de lui (simple, et robuste aux reconnexions). */
 socket.on('sondage', (d) => {
+  clearInterval(state.countdownTimer); // idem : pas de « GO ! » en retard
   state.sd = d;
   state.found = false;
   state.teamScores = d.scores;
