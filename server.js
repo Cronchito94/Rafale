@@ -158,6 +158,7 @@ function st(p) {
 function saveStats(room) {
   if (room.recorded) return;
   room.recorded = true;
+  if (isSondage(room) && isPlateau(room)) return; // plateau : 1 appareil par équipe, joueurs non identifiés
   const entries = [...room.players.entries()];
   if (!entries.some(([, p]) => p.userId)) return; // que des invités : rien à garder
   const nPlayers = entries.length;
@@ -221,7 +222,6 @@ function rekeyPlayer(room, oldId, newId) {
   for (const g of room.guesses || []) if (g.id === oldId) g.id = newId;
   if (room.sd) {
     room.sd.face = room.sd.face.map((id) => (id === oldId ? newId : id));
-    if (room.sd.faceLocked.delete(oldId)) room.sd.faceLocked.add(newId);
     if (room.sd.turn === oldId) room.sd.turn = newId;
   }
   return p;
@@ -302,7 +302,7 @@ function setTimer(room, key, fn, ms) {
    L'hôte peut figer la partie (décompte, question ou reveal), par exemple le temps
    qu'un joueur déconnecté revienne. Les minuteurs sont suspendus, les réponses
    refusées ; à la reprise, chrono et points repartent exactement où ils étaient. */
-const PAUSABLE = ['countdown', 'question', 'reveal', 'sd-faceoff', 'sd-play', 'sd-steal', 'sd-reveal'];
+const PAUSABLE = ['countdown', 'question', 'reveal', 'sd-buzz', 'sd-faceoff', 'sd-play', 'sd-steal', 'sd-reveal'];
 
 function pauseRoom(room) {
   if (room.pause || !PAUSABLE.includes(room.state)) return;
@@ -568,17 +568,40 @@ function endRound(room) {
    ============================================================ */
 const isSondage = (room) => room.settings.game === 'sondage';
 const SD_REVEAL_MS = 7000;
+/* Deux installations (settings.sdSetup) :
+   - 'perso'   : chacun son téléphone ; « qui parle » = un joueur connecté (id de socket)
+   - 'plateau' : écran télé + 1 appareil par équipe ; « qui parle » = un nom de la liste
+                 de l'équipe (settings.teams.roster), l'appareil de l'équipe tape la réponse
+   Dans les deux cas : jeton de parole (id ou nom) → sdSpeakerName / sdAnswerers. */
+const isPlateau = (room) => room.settings.sdSetup === 'plateau';
 
 function sdTeamIds(room, team) {
   return [...room.players.entries()].filter(([, p]) => p.team === team && p.connected).map(([id]) => id);
 }
-// joueur suivant de l'équipe, en tournant (tout le monde joue)
+// liste de ceux qui parlent à tour de rôle dans l'équipe
+function sdSpeakers(room, team) {
+  if (isPlateau(room)) {
+    const roster = (room.settings.teams.roster || [])[team] || [];
+    if (roster.length) return roster;
+    return sdTeamIds(room, team).map((id) => sdName(room, id)); // liste vide : les appareils eux-mêmes
+  }
+  return sdTeamIds(room, team);
+}
+// prochain qui parle dans l'équipe, en tournant (tout le monde joue)
 function sdNextMember(room, team) {
-  const ids = sdTeamIds(room, team);
-  if (!ids.length) return null;
-  const id = ids[room.sd.rot[team] % ids.length];
+  const list = sdSpeakers(room, team);
+  if (!list.length || !sdTeamIds(room, team).length) return null;
+  const tok = list[room.sd.rot[team] % list.length];
   room.sd.rot[team]++;
-  return id;
+  return tok;
+}
+function sdSpeakerName(room, tok) {
+  return isPlateau(room) ? String(tok ?? '—') : sdName(room, tok);
+}
+// sockets autorisées à taper pour l'équipe : l'appareil d'équipe (plateau) ou le joueur qui parle (perso)
+function sdAnswerers(room, team, tok) {
+  if (isPlateau(room)) return sdTeamIds(room, team);
+  return tok && room.players.get(tok)?.connected ? [tok] : [];
 }
 function sdTimer(room, ms, fn) {
   room.roundStart = Date.now();
@@ -612,21 +635,25 @@ function sdReveal(room, idx, player) {
   return ans;
 }
 
-// ce que voient les joueurs (les réponses cachées ne sont jamais envoyées)
+// ce que voient les joueurs et l'écran télé (les réponses cachées ne sont jamais envoyées)
 function sdPublic(room) {
   const sd = room.sd;
   const over = room.state === 'sd-reveal';
-  const canAnswer = room.state === 'sd-faceoff' ? sd.face.filter((id) => id && !sd.faceLocked.has(id))
-    : room.state === 'sd-play' ? [sd.turn]
+  const canAnswer = room.state === 'sd-faceoff' ? sdAnswerers(room, sd.faceTeam, sd.face[sd.faceTeam])
+    : room.state === 'sd-play' ? sdAnswerers(room, sd.control, sd.turn)
     : room.state === 'sd-steal' ? sdTeamIds(room, 1 - sd.control)
     : [];
+  const canBuzz = room.state === 'sd-buzz'
+    ? [0, 1].filter((t) => !sd.faceTried.has(t)).flatMap((t) => sdAnswerers(room, t, sd.face[t])) : [];
   return {
-    phase: room.state,
+    phase: room.state, plateau: isPlateau(room),
     round: sd.round, rounds: sd.rounds, mult: sd.mult,
     prompt: sd.q.q,
     board: sd.board.map((b, i) => (b.shown || over ? { n: i + 1, a: b.a, pts: b.pts, shown: b.shown, by: b.by } : { n: i + 1 })),
-    strikes: sd.strikes, bank: sd.bank, control: sd.control,
-    face: sd.face, turn: sd.turn, canAnswer,
+    strikes: sd.strikes, bank: sd.bank, control: sd.control, faceTeam: sd.faceTeam,
+    face: sd.face, faceNames: sd.face.map((tok) => (tok == null ? null : sdSpeakerName(room, tok))),
+    turn: sd.turn, turnName: sd.turn == null ? null : sdSpeakerName(room, sd.turn),
+    canAnswer, canBuzz,
     scores: sd.scores, msg: sd.msg,
     endsAt: room.roundEndsAt, turnMs: sd.turnMs,
     players: publicPlayers(room),
@@ -650,11 +677,47 @@ function sdStartRound(room) {
   sd.control = null;
   sd.turn = null;
   sd.face = [sdNextMember(room, 0), sdNextMember(room, 1)];
-  sd.faceLocked = new Set();
-  room.state = 'sd-faceoff';
-  sd.msg = `Face-à-face : ${sd.face.map((id) => (id ? sdName(room, id) : '—')).join(' 🆚 ')}`;
-  sdTimer(room, room.settings.duration * 1000, () => sdFaceFail(room, '⏱ Personne n\'a trouvé'));
+  sdOpenBuzzer(room, `🔔 Face-à-face : ${sd.face.map((t) => (t == null ? '—' : sdSpeakerName(room, t))).join(' 🆚 ')} — prenez la main !`);
+}
+
+/* ---------- Face-à-face au buzzer ----------
+   sd-buzz : chaque équipe peut appuyer sur « Prendre la main » ; la première répond (sd-faceoff).
+   Bonne réponse → son équipe prend la main. Mauvaise → l'autre équipe répond.
+   Les deux se trompent → le buzzer se rouvre. Personne n'appuie → la main alterne. */
+function sdOpenBuzzer(room, msg) {
+  const sd = room.sd;
+  sd.faceTeam = null;
+  sd.faceTried = new Set();
+  room.state = 'sd-buzz';
+  sd.msg = msg;
+  sdTimer(room, room.settings.duration * 2000, () => sdFaceFail(room, '⏱ Personne n\'a pris la main'));
   sdEmit(room);
+}
+
+function sdBuzz(room, socket, player) {
+  const sd = room.sd;
+  if (room.state !== 'sd-buzz' || player.team == null || sd.faceTried.has(player.team)) return;
+  if (!sdAnswerers(room, player.team, sd.face[player.team]).includes(socket.id)) return;
+  sdFaceTurn(room, player.team, `🔔 Les ${sdTeamName(room, player.team)} prennent la main`);
+}
+
+function sdFaceTurn(room, team, msg) {
+  const sd = room.sd;
+  sd.faceTeam = team;
+  room.state = 'sd-faceoff';
+  sd.msg = `${msg} — à ${sdSpeakerName(room, sd.face[team])} de répondre`;
+  sdTimer(room, room.settings.duration * 1000, () => sdFaceWrong(room, `⏱ Trop tard pour les ${sdTeamName(room, team)}`));
+  sdEmit(room);
+}
+
+function sdFaceWrong(room, why) {
+  const sd = room.sd;
+  sd.faceTried.add(sd.faceTeam);
+  const other = 1 - sd.faceTeam;
+  if (!sd.faceTried.has(other) && sdAnswerers(room, other, sd.face[other]).length) {
+    return sdFaceTurn(room, other, `${why} ❌ Aux ${sdTeamName(room, other)} de tenter leur chance`);
+  }
+  sdOpenBuzzer(room, `${why} ❌ Aucune des deux équipes n'a trouvé : on reprend le buzzer !`);
 }
 
 // face-à-face sans gagnant : la main alterne d'une manche à l'autre
@@ -666,6 +729,7 @@ function sdFaceFail(room, why) {
 function sdStartPlay(room, team, msg) {
   const sd = room.sd;
   sd.control = team;
+  sd.faceTeam = null;
   if (!sdTeamIds(room, team).length) return sdStartSteal(room, `${msg}… mais personne n'est là`);
   room.state = 'sd-play';
   sd.msg = msg;
@@ -676,10 +740,10 @@ function sdNextTurn(room, extra) {
   const sd = room.sd;
   if (sd.board.every((b) => b.shown)) return sdEndRound(room, sd.control, `🎉 Tableau complet pour les ${sdTeamName(room, sd.control)} !`);
   sd.turn = sdNextMember(room, sd.control);
-  if (!sd.turn) return sdStartSteal(room, 'Plus personne dans l\'équipe');
+  if (sd.turn == null) return sdStartSteal(room, 'Plus personne dans l\'équipe');
   if (extra) sd.msg = extra;
-  sd.msg += ` — à ${sdName(room, sd.turn)} de répondre`;
-  sdTimer(room, room.settings.duration * 1000, () => sdStrike(room, `⏱ Temps écoulé pour ${sdName(room, sd.turn)}`));
+  sd.msg += ` — à ${sdSpeakerName(room, sd.turn)} de répondre`;
+  sdTimer(room, room.settings.duration * 1000, () => sdStrike(room, `⏱ Temps écoulé pour ${sdSpeakerName(room, sd.turn)}`));
   sdEmit(room);
 }
 
@@ -709,6 +773,7 @@ function sdEndRound(room, winner, msg) {
   sd.scores[winner] += gain;
   room.state = 'sd-reveal';
   sd.turn = null;
+  sd.faceTeam = null;
   sd.msg = `${msg} → +${gain} pts pour les ${sdTeamName(room, winner)}`;
   sdEmit(room);
   setTimer(room, 'next', () => sdStartRound(room), SD_REVEAL_MS);
@@ -724,27 +789,26 @@ function sdAnswer(room, socket, player, text) {
   const sd = room.sd;
   const m = sdMatch(room, text);
   if (room.state === 'sd-faceoff') {
-    if (!sd.face.includes(socket.id) || sd.faceLocked.has(socket.id)) return;
+    if (player.team !== sd.faceTeam || !sdAnswerers(room, sd.faceTeam, sd.face[sd.faceTeam]).includes(socket.id)) return;
+    const who = sdSpeakerName(room, sd.face[sd.faceTeam]);
     if (m && !m.shown) {
       const ans = sdReveal(room, m.idx, player);
-      return sdStartPlay(room, player.team, `✅ ${player.name} trouve « ${ans.a} » (${ans.pts}) : la main est aux ${sdTeamName(room, player.team)}`);
+      return sdStartPlay(room, player.team, `✅ ${who} trouve « ${ans.a} » (${ans.pts}) : la main est aux ${sdTeamName(room, player.team)}`);
     }
-    sd.faceLocked.add(socket.id);
     socket.emit('wrong');
-    sd.msg = `❌ ${player.name} : « ${text} » n'est pas au tableau`;
-    if (sd.face.filter(Boolean).every((id) => sd.faceLocked.has(id))) return sdFaceFail(room, '❌ Aucun des deux');
-    return sdEmit(room);
+    return sdFaceWrong(room, `${who} : « ${text} » n'est pas au tableau`);
   }
   if (room.state === 'sd-play') {
-    if (socket.id !== sd.turn) return;
-    if (m && m.shown) { sd.msg = `« ${text} » est déjà au tableau, essaie autre chose — à ${player.name} de répondre`; return sdEmit(room); }
+    if (player.team !== sd.control || !sdAnswerers(room, sd.control, sd.turn).includes(socket.id)) return;
+    const who = sdSpeakerName(room, sd.turn);
+    if (m && m.shown) { sd.msg = `« ${text} » est déjà au tableau, essaie autre chose — à ${who} de répondre`; return sdEmit(room); }
     clearTimers(room);
     if (m) {
       const ans = sdReveal(room, m.idx, player);
       return sdNextTurn(room, `✅ « ${ans.a} » (${ans.pts})`);
     }
     socket.emit('wrong');
-    return sdStrike(room, `${player.name} : « ${text} »`);
+    return sdStrike(room, `${who} : « ${text} »`);
   }
   if (room.state === 'sd-steal') {
     if (player.team !== 1 - sd.control) return;
@@ -752,26 +816,27 @@ function sdAnswer(room, socket, player, text) {
     if (m && !m.shown) {
       const ans = sdReveal(room, m.idx, player);
       st(player).sdSteals++;
-      return sdEndRound(room, player.team, `🦹 Vol réussi ! ${player.name} trouve « ${ans.a} »`);
+      return sdEndRound(room, player.team, `🦹 Vol réussi ! Les ${sdTeamName(room, player.team)} trouvent « ${ans.a} »`);
     }
     socket.emit('wrong');
     return sdEndRound(room, sd.control, `❌ Vol raté (« ${text} ») : les ${sdTeamName(room, sd.control)} gardent les points`);
   }
 }
 
-// joueur parti en plein sondage : on ne pénalise pas son équipe
+// joueur (ou appareil) parti en plein sondage : on ne pénalise pas son équipe
+// (appelé AVANT de le retirer, avec player.connected déjà à false)
 function sdOnLeave(room, id) {
   const sd = room.sd;
   if (!sd) return;
-  if (room.state === 'sd-faceoff' && sd.face.includes(id)) {
-    sd.faceLocked.add(id);
-    if (sd.face.filter(Boolean).every((f) => sd.faceLocked.has(f))) { clearTimers(room); return sdFaceFail(room, '💤 Face-à-face interrompu'); }
-    return sdEmit(room);
-  }
-  if (room.state === 'sd-play' && sd.turn === id) {
+  if (room.state === 'sd-faceoff' && !sdAnswerers(room, sd.faceTeam, sd.face[sd.faceTeam]).length) {
     clearTimers(room);
-    return sdNextTurn(room, `💤 ${sdName(room, id)} est parti`);
+    return sdFaceWrong(room, `💤 Les ${sdTeamName(room, sd.faceTeam)} ne peuvent plus répondre`);
   }
+  if (room.state === 'sd-play' && !sdAnswerers(room, sd.control, sd.turn).length) {
+    clearTimers(room);
+    return sdNextTurn(room, `💤 ${sdSpeakerName(room, id)} est parti`);
+  }
+  if (room.state === 'sd-buzz') sdEmit(room); // met à jour qui peut buzzer
 }
 
 /* ---------- Comptes : session lue dans le cookie ---------- */
@@ -815,8 +880,8 @@ io.on('connection', (socket) => {
       players: new Map(),
       // thème Noël coché par défaut s'il existe (soirée de Noël), sinon le premier thème
       settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true,
-        teams: { on: false, count: 2, rule: 'equipe', names: [...TEAM_NAMES], icons: [...TEAM_ICONS_DEFAUT] },
-        game: 'quiz', sdRounds: 5,
+        teams: { on: false, count: 2, rule: 'equipe', names: [...TEAM_NAMES], icons: [...TEAM_ICONS_DEFAUT], roster: [[], [], [], []] },
+        game: 'quiz', sdRounds: 5, sdSetup: 'perso',
         end: 'score', nbQuestions: 20, lives: 3, turbo: false, serie: false },
       deck: [],
       current: null,
@@ -941,6 +1006,7 @@ io.on('connection', (socket) => {
       }
     }
     if ([3, 5, 7].includes(+settings.sdRounds)) s.sdRounds = +settings.sdRounds;
+    if (['perso', 'plateau'].includes(settings.sdSetup)) s.sdSetup = settings.sdSetup;
     const tm = isSondage(room) ? null : settings.teams; // en sondage, équipes verrouillées (2)
     if (tm && typeof tm === 'object') {
       if (typeof tm.on === 'boolean') s.teams.on = tm.on;
@@ -987,6 +1053,40 @@ io.on('connection', (socket) => {
     syncLobby(room);
   });
 
+  // liste des joueurs d'une équipe (mode plateau) : l'hôte, ou l'appareil de cette équipe
+  socket.on('setRoster', ({ team, names } = {}) => {
+    const room = rooms.get(socket.data.room);
+    const player = room && room.players.get(socket.id);
+    if (!player || room.state !== 'lobby' || !Array.isArray(names)) return;
+    const t = parseInt(team, 10);
+    if (!(t >= 0 && t < TEAM_MAX)) return;
+    if (socket.id !== room.hostId && player.team !== t) return;
+    room.settings.teams.roster[t] = names
+      .map((n) => String(n || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16))
+      .filter(Boolean).slice(0, 10);
+    syncLobby(room);
+  });
+
+  // buzzer du face-à-face (Grand Sondage)
+  socket.on('sdBuzz', () => {
+    const room = rooms.get(socket.data.room);
+    const player = room && room.players.get(socket.id);
+    if (!player || !room.sd || room.pause) return;
+    sdBuzz(room, socket, player);
+  });
+
+  // écran télé : suit le salon sans être un joueur (pas dans room.players)
+  socket.on('watchRoom', ({ code } = {}, cb) => {
+    const room = rooms.get(String(code || '').toUpperCase().trim());
+    if (!room) return cb && cb({ ok: false, error: 'Salon introuvable. Vérifie le code.' });
+    socket.join(room.code);
+    socket.data.room = room.code;
+    socket.data.spectator = true;
+    cb && cb({ ok: true, code: room.code });
+    socket.emit('lobby', { code: room.code, hostId: room.hostId, players: publicPlayers(room), settings: room.settings, state: room.state });
+    sendCurrentState(socket, room, {});
+  });
+
   socket.on('shuffleTeams', () => {
     const room = rooms.get(socket.data.room);
     if (!room || socket.id !== room.hostId || room.state !== 'lobby' || !teamsOn(room)) return;
@@ -1011,7 +1111,7 @@ io.on('connection', (socket) => {
     fillTeams(room);
     room.sd = isSondage(room) ? {
       deck: shuffle(SONDAGES), round: 0, rounds: room.settings.sdRounds, rot: [0, 0], scores: [0, 0],
-      q: null, board: [], face: [], faceLocked: new Set(), turn: null, control: null, strikes: 0, bank: 0, mult: 1, msg: '', turnMs: 0,
+      q: null, board: [], face: [], faceTried: new Set(), faceTeam: null, turn: null, control: null, strikes: 0, bank: 0, mult: 1, msg: '', turnMs: 0,
     } : null;
     buildDeck(room);
     io.to(room.code).emit('gameStart');

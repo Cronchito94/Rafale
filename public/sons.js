@@ -90,6 +90,7 @@ const SONS_ACTIFS = true;
     case: () => { tone(988, 0, 0.1, 'triangle'); tone(1319, 0.07, 0.3, 'triangle'); },
     croix: () => { tone(110, 0, 0.45, 'sawtooth', 0.45); tone(116, 0, 0.45, 'sawtooth', 0.45); },
     vol: () => [660, 554, 660, 554].forEach((f, i) => tone(f, i * 0.14, 0.12, 'square', 0.3)),
+    buzzer: () => { tone(587, 0, 0.35, 'square', 0.4); tone(880, 0, 0.35, 'square', 0.25); },
   };
 
   // journal des derniers sons demandés (tests / console : RafaleSons.journal)
@@ -149,6 +150,7 @@ const SONS_ACTIFS = true;
   socket.on('sondage', (d) => {
     const shown = d.board.filter((b) => b.shown).length;
     if (prev && prev.round === d.round) {
+      if (prev.phase === 'sd-buzz' && d.phase === 'sd-faceoff') S.buzzer(); // une équipe a pris la main
       if (d.strikes > prev.strikes) S.croix();
       else if (shown > prev.shown) S.case();
       if (d.phase === 'sd-steal' && prev.phase !== 'sd-steal') setTimeout(S.vol, 500);

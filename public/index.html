@@ -203,6 +203,50 @@
   .auth-panel[hidden] { display: none; }
   .auth-panel input { background: var(--panel); }
   .auth-note { font-size: .8rem; color: var(--muted); }
+  /* plateau télé, buzzer, secondes */
+  .plateau-help { margin-top: 10px; font-size: .85rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+  .plateau-help b { color: var(--ink); }
+  .tv-link { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tv-link code { color: var(--gold); overflow-wrap: anywhere; }
+  .roster { border-top: 1px dashed var(--line); padding-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .roster-title { width: 100%; font-size: .75rem; color: var(--muted); }
+  .roster-chip { background: var(--panel); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 2px; }
+  .roster-del { background: transparent; color: var(--muted); padding: 0 6px; font-size: .9rem; }
+  .roster-add { display: flex; gap: 4px; width: 100%; }
+  .roster-add input { padding: 6px 10px !important; font-size: .9rem !important; }
+  .roster-add button { padding: 6px 12px; background: var(--tc); }
+  .sd-buzz { font-family: 'Bungee', cursive; font-size: clamp(1.2rem, 5vw, 1.8rem); padding: 18px; border-radius: 18px;
+    background: var(--buzzer); color: #fff; box-shadow: 0 6px 0 #8f1c24; animation: buzzPulse 1s ease-in-out infinite; }
+  .sd-buzz:active { transform: translateY(4px); box-shadow: 0 2px 0 #8f1c24; }
+  @keyframes buzzPulse { 50% { filter: brightness(1.15); } }
+  .sd-timer { display: flex; align-items: center; gap: 10px; }
+  .sd-timer .gauge { flex: 1; }
+  .secs { font-family: 'Bungee', cursive; color: var(--gold); white-space: nowrap; }
+  .secs.urgent { color: var(--buzzer); }
+  .sd-timer .secs { font-size: 1.3rem; min-width: 3.2em; text-align: right; }
+  /* ===== ÉCRAN TÉLÉ ===== */
+  .tv-join { display: none; }
+  body.tv .no-tv { display: none; }
+  body.tv .tv-join { display: block; text-align: center; color: var(--muted); font-size: 1.3rem; margin-bottom: 6px; }
+  body.tv .tv-join b { color: var(--gold); }
+  body.tv .answer-row, body.tv .chat-panel, body.tv .side-panel, body.tv .top-actions,
+  body.tv #leaveLobbyBtn, body.tv #startBtn, body.tv #waitMsg, body.tv #settingsPanel, body.tv .profile-btn,
+  body.tv #segGame, body.tv #sdOpts, body.tv #segMode, body.tv #teamOptsRow, body.tv #teamRuleHelp, body.tv #shuffleBtn,
+  body.tv .join, body.tv .roster-add, body.tv .roster-del, body.tv .team-edit, body.tv #homeBtn, body.tv #replayBtn,
+  body.tv #podiumWait, body.tv #podiumStats, body.tv .home-card, body.tv .sd-buzz, body.tv .skin-toggle { display: none !important; }
+  body.tv .screen { max-width: 1500px; }
+  body.tv #game { max-width: 1600px; }
+  body.tv .room-code { font-size: clamp(4rem, 12vw, 9rem); }
+  body.tv .team-col { font-size: 1.15rem; }
+  body.tv .prompt, body.tv .sd-prompt { font-size: clamp(1.8rem, 3.6vw, 3rem); max-width: none; }
+  body.tv .visual { font-size: clamp(6rem, 14vw, 11rem); }
+  body.tv .visual img, body.tv .zoom-frame img { max-height: 46vh !important; }
+  body.tv .sd-slot { min-height: 76px; font-size: clamp(1.2rem, 2.2vw, 2rem); padding: 10px 18px; }
+  body.tv .sd-msg { font-size: clamp(1.2rem, 2vw, 1.8rem); }
+  body.tv .sd-strikes { font-size: 2.6rem; }
+  body.tv .sd-timer .secs { font-size: 2.4rem; }
+  body.tv .score-item, body.tv .team-block { font-size: 1.2rem; }
+  body.tv .game-grid { grid-template-columns: 320px minmax(0, 1fr); }
   .net-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: none; justify-content: center; padding: 8px 12px;
     background: var(--buzzer); color: #fff; font-weight: 800; font-size: .9rem; }
   .net-banner.show { display: flex; }
@@ -324,8 +368,9 @@
 <section id="lobby" class="screen">
   <!-- profil (joueur connecté) : nouvel onglet pour garder sa place dans le salon -->
   <a class="profile-btn" id="lobbyProfile" href="/profil" target="_blank" rel="noopener" title="Mon profil" aria-label="Mon profil" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c0-4.4 3.8-7.6 8.5-7.6s8.5 3.2 8.5 7.6" fill="currentColor"/></svg></a>
+  <div class="tv-join" id="tvJoin">📱 Pour jouer : allez sur <b id="tvJoinUrl"></b> et entrez le code</div>
   <div class="room-code-box">
-    <div class="room-code-label">Code du salon — clique pour copier</div>
+    <div class="room-code-label">Code du salon<span class="no-tv"> — clique pour copier</span></div>
     <div class="room-code" id="roomCode" title="Copier">····</div>
   </div>
   <div class="panel" id="playersPanel">
@@ -337,11 +382,24 @@
     <div class="seg" id="segGame"><button data-v="quiz" class="on">⚡ Rafale</button><button data-v="sondage">📊 Grand Sondage</button></div>
     <div id="sdOpts" hidden>
       <p class="team-rule-help">📊 <b>Grand Sondage</b>, 2 équipes : devinez les réponses les plus populaires d'un sondage.
-        Face-à-face pour gagner la main, puis chacun répond à son tour ; 3 croix ❌ et l'équipe adverse peut voler les points
+        Face-à-face au buzzer 🔔 pour prendre la main, puis chacun répond à son tour ; 3 croix ❌ et l'équipe adverse peut voler les points
         avec une seule réponse. Dernières manches ×2 et ×3. <i>Les scores des réponses sont des estimations.</i></p>
-      <div class="opt" style="margin-top:10px;max-width:260px">
-        <label>Nombre de manches</label>
-        <div class="seg" id="segSdRounds"><button data-v="3">3</button><button data-v="5" class="on">5</button><button data-v="7">7</button></div>
+      <div class="opts-row" style="margin-top:10px">
+        <div class="opt" style="flex:2;min-width:260px">
+          <label>Installation</label>
+          <div class="seg" id="segSdSetup"><button data-v="perso" class="on">📱 Chacun son téléphone</button><button data-v="plateau">📺 Plateau télé</button></div>
+        </div>
+        <div class="opt">
+          <label>Nombre de manches</label>
+          <div class="seg" id="segSdRounds"><button data-v="3">3</button><button data-v="5" class="on">5</button><button data-v="7">7</button></div>
+        </div>
+      </div>
+      <div class="plateau-help" id="plateauHelp" hidden>
+        <b>📺 Plateau télé :</b> la télé affiche le jeu, et <b>un seul appareil par équipe</b> (téléphone ou ordi) rejoint le salon
+        avec le code, choisit son équipe et y saisit la liste des joueurs. Au buzzer, l'appareil appuie sur « Prendre la main » ;
+        ensuite la télé indique qui doit répondre, et l'appareil tape la réponse.
+        <div class="tv-link">Sur la télé, ouvrez : <code id="tvUrl"></code>
+          <a class="acc-link" id="tvOpen" href="#" target="_blank" rel="noopener">📺 Ouvrir l'écran télé</a></div>
       </div>
     </div>
     <div style="height:14px"></div>
@@ -449,7 +507,7 @@
     <div class="prompt" id="prompt"></div>
     <div class="hint-line" id="hintLine"></div>
     <div class="gauge-wrap">
-      <div class="gauge-head"><span>En jeu pour le prochain</span><span class="gauge-value" id="gaugeValue">100</span></div>
+      <div class="gauge-head"><span><span class="secs" id="gaugeSecs"></span> En jeu pour le prochain</span><span class="gauge-value" id="gaugeValue">100</span></div>
       <div class="gauge"><div class="gauge-fill" id="gaugeFill"></div></div>
     </div>
     <div class="pause-overlay" id="pauseOverlay" role="status">
@@ -470,7 +528,8 @@
         <div class="sd-board" id="sdBoard"></div>
         <div class="sd-bar"><span class="sd-strikes" id="sdStrikes"></span><span class="sd-bank" id="sdBank"></span></div>
         <div class="sd-msg" id="sdMsg"></div>
-        <div class="gauge"><div class="gauge-fill" id="sdGauge"></div></div>
+        <button class="sd-buzz" id="sdBuzzBtn" hidden>🔔 Prendre la main</button>
+        <div class="sd-timer"><div class="gauge"><div class="gauge-fill" id="sdGauge"></div></div><span class="secs" id="sdSecs"></span></div>
         <div class="pause-overlay" role="status">
           <div class="pause-icon">⏸</div>
           <div class="pause-title">Partie en pause</div>
@@ -529,9 +588,27 @@ const PID = stored(PID_KEY) || (() => {
   return id;
 })();
 
+/* ---------- ÉCRAN TÉLÉ (/?ecran=CODE) ----------
+   La page suit le salon en spectatrice (watchRoom) : pas un joueur, pas de saisie,
+   plateau en grand. Les sons (sons.js) passent par la télé. */
+const TV_CODE = new URLSearchParams(location.search).get('ecran');
+if (TV_CODE) {
+  document.body.classList.add('tv');
+  $('tvJoinUrl').textContent = location.host;
+}
+
 socket.on('connect', () => {
   state.myId = socket.id;
   $('netBanner').classList.remove('show');
+  if (TV_CODE) {
+    socket.emit('watchRoom', { code: TV_CODE }, (res) => {
+      if (!res || !res.ok) {
+        show('home');
+        $('homeErr').textContent = `📺 Salon « ${TV_CODE.toUpperCase()} » introuvable : vérifiez le code dans l'adresse (…/?ecran=CODE).`;
+      }
+    });
+    return;
+  }
   const code = stored(ROOM_KEY);
   if (code) socket.emit('rejoinRoom', { code, pid: PID }, (res) => {
     if (!res || !res.ok) { store(ROOM_KEY, null); show('home'); } // salon fermé entre-temps
@@ -708,6 +785,7 @@ bindSeg('segLives', 'lives', Number);
 bindSeg('segTurbo', 'turbo', v => v === '1');
 bindSeg('segSerie', 'serie', v => v === '1');
 bindSeg('segSdRounds', 'sdRounds', Number);
+bindSeg('segSdSetup', 'sdSetup', String);
 
 function sendTarget(v) {
   const t = Math.max(10, Math.min(100000, parseInt(v, 10) || 100));
@@ -720,7 +798,7 @@ $('targetInput').addEventListener('change', () => { if (state.isHost) sendTarget
 function syncSeg(segId, value) {
   $(segId).querySelectorAll('button').forEach(b => {
     const v = ['segHints', 'segTurbo', 'segSerie'].includes(segId) ? (b.dataset.v === '1')
-      : ['segTeamRule', 'segGame', 'segEnd'].includes(segId) ? b.dataset.v : Number(b.dataset.v);
+      : ['segTeamRule', 'segGame', 'segEnd', 'segSdSetup'].includes(segId) ? b.dataset.v : Number(b.dataset.v);
     b.classList.toggle('on', v === value);
     b.disabled = !state.isHost;
   });
@@ -757,6 +835,12 @@ socket.on('lobby', (data) => {
   const sondage = data.settings.game === 'sondage';
   syncSeg('segGame', data.settings.game || 'quiz');
   syncSeg('segSdRounds', data.settings.sdRounds);
+  syncSeg('segSdSetup', data.settings.sdSetup || 'perso');
+  const plateau = sondage && data.settings.sdSetup === 'plateau';
+  $('plateauHelp').hidden = !plateau;
+  const tvUrl = `${location.origin}/?ecran=${data.code}`;
+  $('tvUrl').textContent = tvUrl;
+  $('tvOpen').href = tvUrl;
   $('sdOpts').hidden = !sondage;
   $('segMode').hidden = sondage;          // le sondage se joue toujours en équipes…
   $('teamOptsRow').hidden = sondage;      // …et toujours à 2 équipes
@@ -913,6 +997,8 @@ function startGauge() {
     const remaining = Math.max(0, state.roundEndsAt - Date.now());
     const frac = remaining / total;
     $('gaugeFill').style.width = (frac * 100) + '%';
+    $('gaugeSecs').textContent = '⏱ ' + Math.ceil(remaining / 1000) + ' s ·';
+    $('gaugeSecs').classList.toggle('urgent', remaining <= 5000);
     const sc = state.scoring || { n: 1, next: null };
     let pts;
     if (sc.next !== null && sc.next !== undefined) {
@@ -1005,13 +1091,39 @@ function renderTeamsLobby(players) {
     const picker = state.isHost && state.iconPick === i
       ? `<div class="icon-picker">${TEAM_ICONS.map((ic) => `<button data-t="${i}" data-ic="${ic}"${taken.includes(ic) ? ' disabled' : ''}${ic === teamIcon(i) ? ' class="cur"' : ''}>${ic}</button>`).join('')}</div>`
       : '';
+    // plateau télé : l'appareil de l'équipe (ou l'hôte) saisit la liste des joueurs qui répondront à tour de rôle
+    const plateau = state.settings.game === 'sondage' && state.settings.sdSetup === 'plateau';
+    const roster = ((state.settings.teams.roster || [])[i]) || [];
+    const rosterHtml = !plateau ? '' : `<div class="roster"><div class="roster-title">Joueurs (ordre de passage)</div>` +
+      (roster.length ? roster.map((n, k) => `<span class="roster-chip">${k + 1}. ${esc(n)}${canEdit ? `<button class="roster-del" data-t="${i}" data-k="${k}" title="Retirer">×</button>` : ''}</span>`).join('')
+        : '<div class="empty">Ajoutez les joueurs de l\'équipe</div>') +
+      (canEdit ? `<form class="roster-add" data-t="${i}"><input type="text" maxlength="16" placeholder="Prénom"><button type="submit">+</button></form>` : '') + `</div>`;
     col.innerHTML = `<h4>${head}<span class="team-count">${members.length}</span></h4>` + picker +
-      (members.length ? members.map((p) => `<div class="mem${p.away ? ' away' : ''}">${p.id === state.hostId ? '👑 ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</div>`).join('') : '<div class="empty">Personne pour l\'instant</div>') +
+      (members.length ? members.map((p) => `<div class="mem${p.away ? ' away' : ''}">${plateau ? '📱 ' : ''}${p.id === state.hostId ? '👑 ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</div>`).join('') : '<div class="empty">Personne pour l\'instant</div>') +
+      rosterHtml +
       (mine ? '' : `<button class="join" data-t="${i}">Rejoindre</button>`);
     grid.appendChild(col);
   }
   grid.querySelectorAll('.join').forEach((b) => { b.onclick = () => socket.emit('chooseTeam', +b.dataset.t); });
   grid.querySelectorAll('.team-edit').forEach((b) => { b.onclick = () => startTeamEdit(+b.dataset.t); });
+  const rosterOf = (i) => [...(((state.settings.teams.roster || [])[i]) || [])];
+  grid.querySelectorAll('.roster-add').forEach((f) => {
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const inp = f.querySelector('input'), n = inp.value.trim();
+      if (!n) return;
+      socket.emit('setRoster', { team: +f.dataset.t, names: [...rosterOf(+f.dataset.t), n] });
+      state.rosterFocus = +f.dataset.t; // on garde le curseur dans le champ pour enchaîner les prénoms
+    };
+  });
+  grid.querySelectorAll('.roster-del').forEach((b) => {
+    b.onclick = () => { const r = rosterOf(+b.dataset.t); r.splice(+b.dataset.k, 1); socket.emit('setRoster', { team: +b.dataset.t, names: r }); };
+  });
+  if (state.rosterFocus != null) {
+    const f = grid.querySelector(`.roster-add[data-t="${state.rosterFocus}"] input`);
+    if (f) f.focus();
+    state.rosterFocus = null;
+  }
   grid.querySelectorAll('.team-icon').forEach((b) => {
     b.onclick = () => { state.iconPick = state.iconPick === +b.dataset.t ? null : +b.dataset.t; renderTeamsLobby(state.lobbyPlayers); };
   });
@@ -1087,8 +1199,12 @@ socket.on('sondage', (d) => {
   $('sdBank').innerHTML = `En jeu : <b>${d.bank}</b>` + (d.mult > 1 ? ` ×${d.mult}` : '');
 
   const mine = d.canAnswer.includes(socket.id);
+  const buzz = d.phase === 'sd-buzz' && (d.canBuzz || []).includes(socket.id);
+  $('sdBuzzBtn').hidden = !buzz;
+  $('sdBuzzBtn').disabled = !!state.paused;
+  if (buzz) $('sdBuzzBtn').focus();
   const msg = $('sdMsg');
-  msg.textContent = d.msg + (mine ? ' — 👉 à\u00a0toi\u00a0!' : '');
+  msg.textContent = d.msg + (mine ? (d.plateau ? ' — 👉 tapez la réponse' : ' — 👉 à\u00a0toi\u00a0!') : '');
   msg.classList.toggle('me', mine);
 
   const inp = $('answerInput');
@@ -1103,10 +1219,12 @@ socket.on('sondage', (d) => {
   // chrono du tour
   clearInterval(state.sdTimer);
   const gauge = $('sdGauge');
-  if (d.phase === 'sd-reveal') { gauge.style.width = '0%'; return; }
+  if (d.phase === 'sd-reveal') { gauge.style.width = '0%'; $('sdSecs').textContent = ''; return; }
   const tick = () => {
     const left = Math.max(0, d.endsAt - Date.now());
     gauge.style.width = (left / (d.turnMs || 1) * 100) + '%';
+    $('sdSecs').textContent = Math.ceil(left / 1000) + ' s';
+    $('sdSecs').classList.toggle('urgent', left <= 5000);
     if (!left) clearInterval(state.sdTimer);
   };
   tick();
@@ -1124,12 +1242,22 @@ function renderSdTeams(d) {
     el.className = 'team-block';
     el.style.setProperty('--tc', TEAMS[t.i].color);
     const ctrl = d.control === t.i ? ' 🎯' : '';
-    el.innerHTML = `<div class="th"><span>${teamLabel(t.i)}${ctrl}</span><span class="pts">${t.score}</span></div>` +
-      t.members.map((p) => `<div class="tm${p.id === socket.id ? ' me' : ''}${active.has(p.id) ? ' turn' : ''}${p.away ? ' away' : ''}">` +
+    const head = `<div class="th"><span>${teamLabel(t.i)}${ctrl}</span><span class="pts">${t.score}</span></div>`;
+    const roster = ((state.settings.teams.roster || [])[t.i]) || [];
+    if (d.plateau && roster.length) {
+      // plateau télé : la liste des joueurs de l'équipe, ▶ devant celui qui doit répondre
+      const speaker = d.phase === 'sd-play' && d.control === t.i ? d.turnName
+        : (d.phase === 'sd-buzz' || (d.phase === 'sd-faceoff' && d.faceTeam === t.i)) ? d.faceNames[t.i] : null;
+      el.innerHTML = head + roster.map((n) => `<div class="tm${n === speaker ? ' turn' : ''}"><span>${n === speaker ? '▶ ' : ''}${esc(n)}</span></div>`).join('');
+    } else {
+      el.innerHTML = head + t.members.map((p) => `<div class="tm${p.id === socket.id ? ' me' : ''}${active.has(p.id) ? ' turn' : ''}${p.away ? ' away' : ''}">` +
         `<span>${active.has(p.id) ? '▶ ' : ''}${p.away ? '💤 ' : ''}${esc(p.name)}</span><span>${p.score}</span></div>`).join('');
+    }
     side.appendChild(el);
   });
 }
+
+$('sdBuzzBtn').onclick = () => { $('sdBuzzBtn').hidden = true; socket.emit('sdBuzz'); };
 
 /* ---------- PAUSE ---------- */
 $('pauseBtn').onclick = () => socket.emit('togglePause');

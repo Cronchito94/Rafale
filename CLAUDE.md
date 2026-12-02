@@ -117,8 +117,19 @@ l'habillage d'une émission : garder notre nom et le look Rafale.
 - Format `sondages/*.json` : `{ id, name, emoji, questions: [{ q, answers: [{ a, pts,
   accept? }] }] }`. `pts` = popularité **estimée** sur 100 (pas un vrai sondage) ;
   8 réponses max affichées, 3 min. `SONDAGES_DIR` (env) pour les tests.
+- **Installation** `settings.sdSetup` : `perso` (chacun son téléphone) ou `plateau`
+  (écran télé + **1 appareil par équipe**). En plateau, chaque équipe a une liste de joueurs
+  `settings.teams.roster[t]` (saisie dans le salon par l'appareil de l'équipe ou l'hôte,
+  `setRoster`) ; « qui parle » est un nom de cette liste et l'appareil de l'équipe tape la
+  réponse. Abstractions : `sdSpeakers` / `sdNextMember` (jetons = id de socket en perso,
+  nom en plateau), `sdSpeakerName`, `sdAnswerers`. Pas de stats en plateau.
+- **Écran télé** : `/?ecran=CODE` → `watchRoom` (spectateur : rejoint le canal du salon
+  mais pas `room.players`), `body.tv` masque saisie/chat/commandes et agrandit le plateau.
+  Marche aussi pour le quiz Rafale.
 - Déroulé (section « MODE GRAND SONDAGE » de server.js, état dans `room.sd`) :
-  `sd-faceoff` (un joueur par équipe, à tour de rôle ; 1re bonne réponse = la main) →
+  `sd-buzz` (buzzer : « Prendre la main », `sdBuzz` ; personne en 2×durée → la main
+  alterne) → `sd-faceoff` (l'équipe qui a buzzé répond ; faux → l'autre équipe tente ;
+  les deux faux → buzzer rouvert ; bonne réponse = la main) →
   `sd-play` (l'équipe répond chacun son tour, `sdNextMember` ; absent du tableau ou temps
   écoulé = croix ; « déjà au tableau » = pas de croix) → 3 croix → `sd-steal` (l'autre
   équipe a UNE réponse pour voler la banque) → `sd-reveal` (tableau révélé, points ×
@@ -219,7 +230,7 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   Icônes : `settings.teams.icons`, choisies par l'hôte seul (`setTeamIcon`) dans la
   palette `TEAM_ICONS` (même liste dans server.js et index.html — les garder
   synchronisées) ; une icône déjà prise par une autre équipe est refusée.
-- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `renameTeam`, `setTeamIcon`, `shuffleTeams`, `updateSettings` (hôte),
+- Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `renameTeam`, `setTeamIcon`, `setRoster`, `shuffleTeams`, `sdBuzz`, `watchRoom`, `updateSettings` (hôte),
   `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte, aussi « Arrêter »), `leaveRoom`.
 - Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`, `sondage`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
