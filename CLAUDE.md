@@ -114,6 +114,11 @@ ou « 📊 Grand Sondage » (`settings.game = 'quiz' | 'sondage'`, manches :
 (deviner les réponses les plus populaires) mais **pas** le nom, le générique ni
 l'habillage d'une émission : garder notre nom et le look Rafale.
 
+- **Admin** : onglet « 📊 Sondages » de `/admin` (API `/api/sondages`, `cleanSdQuestion`) :
+  consulter, créer des jeux de questions, ajouter / modifier / supprimer des sondages.
+  Un fichier = un jeu de questions (`SD_BANKS`) ; l'hôte choisit le jeu dans le salon
+  (`settings.sdBank` : `all` ou un id, `sdPool`). **Seul `sondages/sondages.json` est dans
+  git** (`.gitignore`) : les jeux créés sur le serveur (ex. Aliecom, internes) n'en sortent pas.
 - Format `sondages/*.json` : `{ id, name, emoji, questions: [{ q, answers: [{ a, pts,
   accept? }] }] }`. `pts` = popularité **estimée** sur 100 (pas un vrai sondage) ;
   8 réponses max affichées, 3 min. `SONDAGES_DIR` (env) pour les tests.

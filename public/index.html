@@ -204,6 +204,8 @@
   .auth-panel input { background: var(--panel); }
   .auth-note { font-size: .8rem; color: var(--muted); }
   /* plateau télé, buzzer, secondes */
+  .sd-bank-sel { width: 100%; font-family: 'Outfit', sans-serif; font-size: .9rem; font-weight: 600; background: var(--bg2); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
   .plateau-help { margin-top: 10px; font-size: .85rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
   .plateau-help b { color: var(--ink); }
   .tv-link { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -388,6 +390,10 @@
         <div class="opt" style="flex:2;min-width:260px">
           <label>Installation</label>
           <div class="seg" id="segSdSetup"><button data-v="perso" class="on">📱 Chacun son téléphone</button><button data-v="plateau">📺 Plateau télé</button></div>
+        </div>
+        <div class="opt">
+          <label>Questions</label>
+          <select id="sdBankSel" class="sd-bank-sel"></select>
         </div>
         <div class="opt">
           <label>Nombre de manches</label>
@@ -786,6 +792,18 @@ bindSeg('segTurbo', 'turbo', v => v === '1');
 bindSeg('segSerie', 'serie', v => v === '1');
 bindSeg('segSdRounds', 'sdRounds', Number);
 bindSeg('segSdSetup', 'sdSetup', String);
+// jeux de questions du Grand Sondage (envoyés par le serveur, mis à jour quand l'admin en ajoute)
+state.sdBanks = [];
+function renderSdBanks() {
+  const sel = $('sdBankSel');
+  const total = state.sdBanks.reduce((t, b) => t + b.count, 0);
+  sel.innerHTML = `<option value="all">📚 Toutes (${total})</option>` +
+    state.sdBanks.map((b) => `<option value="${esc(b.id)}">${esc(b.emoji)} ${esc(b.name)} (${b.count})</option>`).join('');
+  sel.value = (state.settings && state.settings.sdBank) || 'all';
+  sel.disabled = !state.isHost;
+}
+socket.on('sdBanks', (list) => { state.sdBanks = list || []; renderSdBanks(); });
+$('sdBankSel').onchange = () => { if (state.isHost) socket.emit('updateSettings', { sdBank: $('sdBankSel').value }); };
 
 function sendTarget(v) {
   const t = Math.max(10, Math.min(100000, parseInt(v, 10) || 100));
@@ -836,6 +854,7 @@ socket.on('lobby', (data) => {
   syncSeg('segGame', data.settings.game || 'quiz');
   syncSeg('segSdRounds', data.settings.sdRounds);
   syncSeg('segSdSetup', data.settings.sdSetup || 'perso');
+  renderSdBanks();
   const plateau = sondage && data.settings.sdSetup === 'plateau';
   $('plateauHelp').hidden = !plateau;
   const tvUrl = `${location.origin}/?ecran=${data.code}`;

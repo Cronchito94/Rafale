@@ -18,18 +18,32 @@ app.get('/preview', (req, res) => res.sendFile(path.join(__dirname, 'public', 'p
    Format : { id, name, emoji, questions: [{ q, answers: [{ a, pts, accept? }] }] }
    pts = part estimée des « sondés » qui donnent cette réponse (sur 100). */
 const SDIR = process.env.SONDAGES_DIR || path.join(__dirname, 'sondages'); // réglable pour les tests
-const SONDAGES = [];
+// Un fichier = un « jeu de questions » (ex. Noël & quotidien, Aliecom). Modifiables dans /admin.
+const SD_BANKS = {}; // id → { id, name, emoji, file, questions }
 if (fs.existsSync(SDIR)) {
   for (const f of fs.readdirSync(SDIR).filter((f) => f.endsWith('.json'))) {
     try {
       const data = JSON.parse(fs.readFileSync(path.join(SDIR, f), 'utf8'));
+      const id = data.id || f.replace(/\.json$/, '');
       const qs = (data.questions || []).filter((q) => q.q && Array.isArray(q.answers) && q.answers.length >= 3);
-      SONDAGES.push(...qs);
+      SD_BANKS[id] = { ...data, id, name: data.name || id, emoji: data.emoji || '📊', file: f, questions: qs };
       console.log(`Sondages chargés : ${data.emoji || ''} ${data.name || f} (${qs.length} questions)`);
     } catch (e) {
       console.error(`⚠️ Sondage illisible : ${f} — ${e.message}`);
     }
   }
+}
+function saveSdBank(id) {
+  const { file, ...data } = SD_BANKS[id];
+  fs.writeFileSync(path.join(SDIR, file), JSON.stringify(data, null, 2) + '\n');
+}
+// questions jouables pour le réglage du salon : 'all' ou l'id d'un jeu de questions
+function sdPool(bank) {
+  if (bank && bank !== 'all' && SD_BANKS[bank]) return SD_BANKS[bank].questions;
+  return Object.values(SD_BANKS).flatMap((b) => b.questions);
+}
+function sdBankList() {
+  return Object.values(SD_BANKS).map((b) => ({ id: b.id, name: b.name, emoji: b.emoji, count: b.questions.length }));
 }
 
 /* ---------- Chargement des thèmes (tout .json dans /questions) ---------- */
@@ -667,7 +681,7 @@ function sdStartRound(room) {
   const sd = room.sd;
   sd.round++;
   if (sd.round > sd.rounds) return sdGameOver(room);
-  if (!sd.deck.length) sd.deck = shuffle(SONDAGES);
+  if (!sd.deck.length) sd.deck = shuffle(sdPool(room.settings.sdBank));
   sd.q = sd.deck.pop();
   // dernières manches : ×2 puis ×3 (à partir de 3 manches)
   sd.mult = sd.rounds >= 3 && sd.round === sd.rounds ? 3 : sd.rounds >= 3 && sd.round === sd.rounds - 1 ? 2 : 1;
@@ -867,6 +881,7 @@ io.on('connection', (socket) => {
   socket.data.room = null;
 
   socket.emit('themes', themeList());
+  socket.emit('sdBanks', sdBankList());
 
   socket.on('createRoom', ({ name, pid }, cb) => {
     const who = resolveName(socket, name);
@@ -881,7 +896,7 @@ io.on('connection', (socket) => {
       // thème Noël coché par défaut s'il existe (soirée de Noël), sinon le premier thème
       settings: { themes: THEMES.noel ? ['noel'] : Object.keys(THEMES).slice(0, 1), duration: 15, target: 100, hints: true,
         teams: { on: false, count: 2, rule: 'equipe', names: [...TEAM_NAMES], icons: [...TEAM_ICONS_DEFAUT], roster: [[], [], [], []] },
-        game: 'quiz', sdRounds: 5, sdSetup: 'perso',
+        game: 'quiz', sdRounds: 5, sdSetup: 'perso', sdBank: 'all',
         end: 'score', nbQuestions: 20, lives: 3, turbo: false, serie: false },
       deck: [],
       current: null,
@@ -1007,6 +1022,7 @@ io.on('connection', (socket) => {
     }
     if ([3, 5, 7].includes(+settings.sdRounds)) s.sdRounds = +settings.sdRounds;
     if (['perso', 'plateau'].includes(settings.sdSetup)) s.sdSetup = settings.sdSetup;
+    if (settings.sdBank === 'all' || SD_BANKS[settings.sdBank]) s.sdBank = settings.sdBank;
     const tm = isSondage(room) ? null : settings.teams; // en sondage, équipes verrouillées (2)
     if (tm && typeof tm === 'object') {
       if (typeof tm.on === 'boolean') s.teams.on = tm.on;
@@ -1098,7 +1114,7 @@ io.on('connection', (socket) => {
     const room = rooms.get(socket.data.room);
     if (!room || socket.id !== room.hostId) return;
     if (room.state !== 'lobby' && room.state !== 'over') return;
-    if (isSondage(room) ? !SONDAGES.length : !room.settings.themes.length) return;
+    if (isSondage(room) ? !sdPool(room.settings.sdBank).length : !room.settings.themes.length) return;
     for (const p of room.players.values()) {
       p.score = 0; p.streak = 0; p.out = false; p.outRound = null;
       p.lives = endMode(room) === 'vies' ? room.settings.lives : null;
@@ -1110,7 +1126,7 @@ io.on('connection', (socket) => {
     for (const p of room.players.values()) p.st = null;
     fillTeams(room);
     room.sd = isSondage(room) ? {
-      deck: shuffle(SONDAGES), round: 0, rounds: room.settings.sdRounds, rot: [0, 0], scores: [0, 0],
+      deck: shuffle(sdPool(room.settings.sdBank)), round: 0, rounds: room.settings.sdRounds, rot: [0, 0], scores: [0, 0],
       q: null, board: [], face: [], faceTried: new Set(), faceTeam: null, turn: null, control: null, strikes: 0, bank: 0, mult: 1, msg: '', turnMs: 0,
     } : null;
     buildDeck(room);
@@ -1444,6 +1460,70 @@ app.delete('/api/themes/:id/questions/:idx', (req, res) => {
   t.questions.splice(idx, 1);
   saveTheme(t.id);
   res.json({ ok: true, count: t.questions.length });
+});
+
+/* ---------- Sondages (mode Grand Sondage) ----------
+   Une question = { q, answers: [{ a, pts, accept? }] } : 3 à 8 réponses, pts de 1 à 100. */
+function cleanSdQuestion(body) {
+  const q = String((body || {}).q || '').trim().slice(0, 200);
+  if (!q) return { error: 'La question est obligatoire.' };
+  const answers = (Array.isArray(body.answers) ? body.answers : []).map((a) => {
+    let accept = a && a.accept;
+    if (typeof accept === 'string') accept = accept.split(',');
+    accept = (Array.isArray(accept) ? accept : []).map((x) => String(x).trim()).filter(Boolean).slice(0, 15);
+    const pts = Math.round(Number(a && a.pts));
+    return { a: String((a && a.a) || '').trim().slice(0, 40), pts, ...(accept.length ? { accept } : {}) };
+  }).filter((a) => a.a);
+  if (answers.length < 3 || answers.length > 8) return { error: 'Il faut entre 3 et 8 réponses.' };
+  if (answers.some((a) => !(a.pts >= 1 && a.pts <= 100))) return { error: 'Chaque réponse doit valoir entre 1 et 100 points.' };
+  answers.sort((x, y) => y.pts - x.pts);
+  return { question: { q, answers } };
+}
+const sdBroadcast = () => io.emit('sdBanks', sdBankList()); // les salons voient le nouveau nombre de questions
+
+app.get('/api/sondages', (req, res) => res.json(Object.values(SD_BANKS).map(({ file, ...b }) => b)));
+
+app.post('/api/sondages', (req, res) => {
+  const { id, name, emoji } = req.body || {};
+  if (!validId(id)) return res.status(400).json({ error: 'Identifiant invalide (lettres minuscules, chiffres et tirets).' });
+  if (SD_BANKS[id] || fs.existsSync(path.join(SDIR, id + '.json'))) return res.status(409).json({ error: 'Ce jeu de questions existe déjà.' });
+  fs.mkdirSync(SDIR, { recursive: true });
+  SD_BANKS[id] = { id, name: String(name || id).trim().slice(0, 60), emoji: String(emoji || '📊').trim().slice(0, 8), file: id + '.json', questions: [] };
+  saveSdBank(id);
+  sdBroadcast();
+  res.json({ ok: true });
+});
+
+app.post('/api/sondages/:id/questions', (req, res) => {
+  const b = SD_BANKS[req.params.id];
+  if (!b) return res.status(404).json({ error: 'Jeu de questions introuvable.' });
+  const r = cleanSdQuestion(req.body);
+  if (r.error) return res.status(400).json({ error: r.error });
+  b.questions.push(r.question);
+  saveSdBank(b.id);
+  sdBroadcast();
+  res.json({ ok: true, count: b.questions.length });
+});
+
+app.put('/api/sondages/:id/questions/:idx', (req, res) => {
+  const b = SD_BANKS[req.params.id];
+  const idx = parseInt(req.params.idx, 10);
+  if (!b || !(idx >= 0 && idx < b.questions.length)) return res.status(404).json({ error: 'Question introuvable.' });
+  const r = cleanSdQuestion(req.body);
+  if (r.error) return res.status(400).json({ error: r.error });
+  b.questions[idx] = r.question;
+  saveSdBank(b.id);
+  res.json({ ok: true });
+});
+
+app.delete('/api/sondages/:id/questions/:idx', (req, res) => {
+  const b = SD_BANKS[req.params.id];
+  const idx = parseInt(req.params.idx, 10);
+  if (!b || !(idx >= 0 && idx < b.questions.length)) return res.status(404).json({ error: 'Question introuvable.' });
+  b.questions.splice(idx, 1);
+  saveSdBank(b.id);
+  sdBroadcast();
+  res.json({ ok: true, count: b.questions.length });
 });
 
 // upload d'une image → renvoie le chemin /img/...

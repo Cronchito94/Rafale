@@ -3,3 +3,6 @@ node_modules/
 data/
 # cache local des images (images sous droits : jamais dans le dépôt public)
 public/img/cache/
+# jeux de sondages créés sur le serveur (ex. Aliecom, internes) : jamais dans le dépôt public
+sondages/*
+!sondages/sondages.json

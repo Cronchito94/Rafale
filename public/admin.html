@@ -21,7 +21,7 @@
   .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
   .panel h2 { font-size:.85rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:12px; }
   label { display:block; font-size:.85rem; color:var(--muted); margin:10px 0 4px; }
-  input[type=text], input[type=password], textarea, select {
+  input[type=text], input[type=password], input[type=number], textarea, select {
     font-family:'Outfit',sans-serif; font-size:1rem; width:100%;
     background:var(--bg2); color:var(--ink); border:2px solid var(--line);
     border-radius:10px; padding:11px 13px;
@@ -37,6 +37,25 @@
   .row > div { flex:1; min-width:150px; }
   .theme-picker { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   .theme-picker select { flex:1; min-width:200px; }
+  .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .tabs button { background:transparent; border:2px solid var(--line); color:var(--muted); border-radius:999px; }
+  .tabs button.on { border-color:var(--gold); color:var(--ink); background:var(--panel); }
+  [hidden] { display:none !important; }
+  .sd-rows-head, .sd-row { display:grid; grid-template-columns:minmax(0,1.3fr) 80px minmax(0,2fr) 36px; gap:6px; align-items:center; }
+  .sd-rows-head { font-size:.75rem; color:var(--muted); margin-bottom:4px; }
+  .sd-row { margin-bottom:6px; }
+  .sd-row input { padding:8px 10px; font-size:.95rem; }
+  .sd-row .del { padding:6px 0; background:transparent; color:var(--muted); border:2px solid var(--line); }
+  .sd-rows-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap; }
+  .sd-edit-ind { margin-bottom:8px; color:var(--gold); }
+  .sd-item { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:var(--bg2); }
+  .sd-item .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .sd-item .qq { font-weight:800; }
+  .sd-item .acts { display:flex; gap:6px; flex:none; }
+  .sd-item .ans { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .sd-item .ans span { background:var(--panel); border-radius:999px; padding:3px 10px; font-size:.85rem; }
+  .sd-item .ans b { color:var(--gold); }
+  @media (max-width:600px) { .sd-rows-head { display:none; } .sd-row { grid-template-columns:minmax(0,1fr) 70px 36px; } .sd-row .acc { grid-column:1 / -1; } }
   .count-badge { background:var(--bg2); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:600; font-size:.9rem; white-space:nowrap; }
   .visual-modes { display:flex; gap:8px; margin-bottom:8px; }
   .visual-modes button { flex:1; background:var(--bg2); border:2px solid var(--line); color:var(--muted); }
@@ -91,6 +110,12 @@
 
   <div class="msg" id="msg"></div>
 
+  <div class="tabs">
+    <button data-tab="quiz" class="on">🎯 Thèmes du quiz</button>
+    <button data-tab="sd">📊 Sondages</button>
+  </div>
+
+  <div id="viewQuiz">
   <!-- Sélection / création de thème -->
   <div class="panel">
     <h2>Thème</h2>
@@ -160,6 +185,50 @@
     <h2>Questions du thème (<span id="listCount">0</span>)</h2>
     <div class="qlist" id="qlist"></div>
   </div>
+  </div><!-- /viewQuiz -->
+
+  <!-- ===================== SONDAGES (mode Grand Sondage) ===================== -->
+  <div id="viewSd" hidden>
+    <div class="panel">
+      <h2>Jeu de questions</h2>
+      <div class="theme-picker">
+        <select id="sdBankSelect"></select>
+        <span class="count-badge" id="sdBankCount">—</span>
+        <button class="ghost small" id="sdNewBankBtn">+ Nouveau jeu</button>
+      </div>
+      <div id="sdNewBankForm" style="display:none; margin-top:12px;">
+        <div class="row">
+          <div><label>Identifiant (technique)</label><input type="text" id="sbId" placeholder="aliecom"></div>
+          <div><label>Nom affiché</label><input type="text" id="sbName" placeholder="Spécial Aliecom"></div>
+          <div style="max-width:90px"><label>Emoji</label><input type="text" id="sbEmoji" placeholder="🏢"></div>
+          <div style="flex:0"><button class="mint" id="sbCreate">Créer</button></div>
+        </div>
+        <p class="hint">Un nouveau jeu de questions est créé <b>sur le serveur uniquement</b> (jamais publié sur GitHub) :
+          idéal pour des sondages internes. Dans le salon, l'hôte choisit le jeu de questions à jouer.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="sdFormTitle">Ajouter un sondage</h2>
+      <div class="sd-edit-ind" id="sdEditInd" hidden>✏️ Modification en cours — <a href="#" id="sdCancel" style="color:var(--mint)">annuler</a></div>
+      <label>Question du sondage</label>
+      <textarea id="sdQ" placeholder="Citez un plat qu'on mange au réveillon de Noël."></textarea>
+      <label>Réponses <span style="color:var(--muted)">(3 à 8, triées automatiquement par points ; points = sur 100 sondés)</span></label>
+      <div class="sd-rows-head"><span>Réponse</span><span>Points</span><span>Variantes acceptées (virgules)</span><span></span></div>
+      <div id="sdRows"></div>
+      <div class="sd-rows-foot">
+        <button class="ghost small" id="sdAddRow">+ Ajouter une réponse</button>
+        <span class="hint" id="sdTotal"></span>
+      </div>
+      <div class="divider"></div>
+      <button class="mint" id="sdSave">Ajouter le sondage</button>
+    </div>
+
+    <div class="panel">
+      <h2>Sondages de ce jeu (<span id="sdListCount">0</span>)</h2>
+      <div id="sdList"></div>
+    </div>
+  </div><!-- /viewSd -->
 </div>
 
 <script>
@@ -438,6 +507,149 @@ $('ntCreate').onclick = async () => {
 
 $('themeSelect').onchange = onThemeChange;
 // le chargement se fait après login (tryLogin)
+
+/* ===================== ONGLETS ===================== */
+document.querySelectorAll('.tabs button').forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    $('viewQuiz').hidden = b.dataset.tab !== 'quiz';
+    $('viewSd').hidden = b.dataset.tab !== 'sd';
+    if (b.dataset.tab === 'sd') loadSd();
+  };
+});
+
+/* ===================== SONDAGES ===================== */
+let sdBanks = [];
+let sdBank = null;      // jeu de questions affiché
+let sdEditIndex = null; // null = ajout
+
+async function loadSd(selectId) {
+  try {
+    const res = await api('/api/sondages');
+    sdBanks = await res.json();
+  } catch (e) { return; }
+  const sel = $('sdBankSelect');
+  const keep = selectId || (sdBank && sdBank.id);
+  sel.innerHTML = sdBanks.map((b) => `<option value="${esc(b.id)}">${esc(b.emoji)} ${esc(b.name)}</option>`).join('');
+  if (keep && sdBanks.some((b) => b.id === keep)) sel.value = keep;
+  sdBank = sdBanks.find((b) => b.id === sel.value) || null;
+  renderSdList();
+}
+$('sdBankSelect').onchange = () => { sdBank = sdBanks.find((b) => b.id === $('sdBankSelect').value) || null; sdReset(); renderSdList(); };
+
+$('sdNewBankBtn').onclick = () => { const f = $('sdNewBankForm'); f.style.display = f.style.display === 'none' ? '' : 'none'; };
+$('sbCreate').onclick = async () => {
+  const body = { id: $('sbId').value.trim(), name: $('sbName').value.trim(), emoji: $('sbEmoji').value.trim() };
+  try {
+    const res = await api('/api/sondages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!data.ok) return msg(data.error || 'Erreur', false);
+    msg('Jeu de questions créé ✓', true);
+    $('sdNewBankForm').style.display = 'none';
+    $('sbId').value = $('sbName').value = $('sbEmoji').value = '';
+    await loadSd(body.id);
+  } catch (e) { msg('Erreur réseau', false); }
+};
+
+// --- lignes de réponses ---
+function sdRow(a = {}) {
+  const row = document.createElement('div');
+  row.className = 'sd-row';
+  row.innerHTML = `<input type="text" class="ans" maxlength="40" placeholder="Réponse">
+    <input type="number" class="pts" min="1" max="100" placeholder="pts">
+    <input type="text" class="acc" placeholder="variante 1, variante 2">
+    <button class="del" title="Retirer">×</button>`;
+  row.querySelector('.ans').value = a.a || '';
+  row.querySelector('.pts').value = a.pts || '';
+  row.querySelector('.acc').value = (a.accept || []).join(', ');
+  row.querySelector('.del').onclick = () => { row.remove(); sdTotal(); };
+  row.querySelector('.pts').oninput = sdTotal;
+  $('sdRows').appendChild(row);
+}
+function sdTotal() {
+  const rows = [...$('sdRows').children];
+  const tot = rows.reduce((t, r) => t + (Number(r.querySelector('.pts').value) || 0), 0);
+  $('sdTotal').textContent = `${rows.length} réponse${rows.length > 1 ? 's' : ''} · total ${tot} / 100`;
+  $('sdAddRow').disabled = rows.length >= 8;
+}
+$('sdAddRow').onclick = () => { sdRow(); sdTotal(); };
+
+function sdReset() {
+  sdEditIndex = null;
+  $('sdQ').value = '';
+  $('sdRows').innerHTML = '';
+  for (let i = 0; i < 5; i++) sdRow();
+  sdTotal();
+  $('sdSave').textContent = 'Ajouter le sondage';
+  $('sdFormTitle').textContent = 'Ajouter un sondage';
+  $('sdEditInd').hidden = true;
+}
+$('sdCancel').onclick = (e) => { e.preventDefault(); sdReset(); };
+
+function sdStartEdit(i) {
+  const q = sdBank.questions[i];
+  sdEditIndex = i;
+  $('sdQ').value = q.q;
+  $('sdRows').innerHTML = '';
+  q.answers.forEach((a) => sdRow(a));
+  sdTotal();
+  $('sdSave').textContent = 'Enregistrer les modifications';
+  $('sdFormTitle').textContent = 'Modifier le sondage';
+  $('sdEditInd').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('sdSave').onclick = async () => {
+  if (!sdBank) return msg('Choisis (ou crée) un jeu de questions.', false);
+  const answers = [...$('sdRows').children].map((r) => ({
+    a: r.querySelector('.ans').value.trim(),
+    pts: Number(r.querySelector('.pts').value),
+    accept: r.querySelector('.acc').value,
+  })).filter((a) => a.a);
+  const payload = { q: $('sdQ').value.trim(), answers };
+  if (!payload.q) return msg('La question est obligatoire.', false);
+  if (answers.length < 3) return msg('Il faut au moins 3 réponses.', false);
+  const base = `/api/sondages/${encodeURIComponent(sdBank.id)}/questions`;
+  const url = sdEditIndex === null ? base : `${base}/${sdEditIndex}`;
+  try {
+    const res = await api(url, { method: sdEditIndex === null ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (!data.ok) return msg(data.error || 'Erreur', false);
+    msg(sdEditIndex === null ? 'Sondage ajouté ✓' : 'Sondage modifié ✓', true);
+    sdReset();
+    await loadSd(sdBank.id);
+  } catch (e) { msg('Erreur réseau', false); }
+};
+
+async function sdDelete(i) {
+  if (!confirm('Supprimer ce sondage ?')) return;
+  try {
+    const res = await api(`/api/sondages/${encodeURIComponent(sdBank.id)}/questions/${i}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (!data.ok) return msg(data.error || 'Erreur', false);
+    msg('Sondage supprimé', true);
+    if (sdEditIndex === i) sdReset();
+    await loadSd(sdBank.id);
+  } catch (e) { msg('Erreur réseau', false); }
+}
+
+function renderSdList() {
+  const list = $('sdList');
+  const qs = sdBank ? sdBank.questions : [];
+  $('sdBankCount').textContent = `${qs.length} sondage${qs.length > 1 ? 's' : ''}`;
+  $('sdListCount').textContent = qs.length;
+  if (!qs.length) { list.innerHTML = '<p class="hint">Aucun sondage pour l\'instant.</p>'; return; }
+  list.innerHTML = qs.map((q, i) => {
+    const tot = q.answers.reduce((t, a) => t + a.pts, 0);
+    return `<div class="sd-item"><div class="top"><span class="qq">${i + 1}. ${esc(q.q)}</span>
+      <span class="acts"><button class="ghost small" data-edit="${i}">✏️</button><button class="ghost small" data-del="${i}">🗑</button></span></div>
+      <div class="ans">${q.answers.map((a) => `<span title="${esc((a.accept || []).join(', '))}">${esc(a.a)} <b>${a.pts}</b></span>`).join('')}
+      <span style="background:transparent;color:var(--muted)">total ${tot}</span></div></div>`;
+  }).join('');
+  list.querySelectorAll('[data-edit]').forEach((b) => { b.onclick = () => sdStartEdit(+b.dataset.edit); });
+  list.querySelectorAll('[data-del]').forEach((b) => { b.onclick = () => sdDelete(+b.dataset.del); });
+}
+sdReset();
 </script>
 </body>
 </html>
