@@ -198,6 +198,11 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   temps restant et décale `roundStart` / `roundEndsAt` / `countdownEndsAt`. Réponses
   refusées pendant la pause. Ne jamais créer de minuteur de jeu avec un `setTimeout`
   direct, sinon la pause ne le figera pas.
+- **Quitter / Arrêter** : bouton 🚪 (tous, en partie et au salon) → `leaveRoom` : départ
+  immédiat (pas de délai de reconnexion), passage de main si c'était l'hôte, tour suivant
+  au Grand Sondage (`sdOnLeave`), salon supprimé s'il est vide ; le client oublie le salon
+  (`rafale_room`) puis recharge. Bouton ⏹ Arrêter (hôte, en partie) → `backToLobby` :
+  tout le monde revient au salon, partie non enregistrée dans les stats.
 - **Mode équipe** : `settings.teams = { on, count (2-4), rule }`, réglé par l'hôte dans
   le salon. Chaque joueur porte `team` (index) ; il choisit son équipe (`chooseTeam`),
   l'hôte peut mélanger (`shuffleTeams`), et `fillTeams` place les sans-équipe (activation,
@@ -215,7 +220,7 @@ script). Les images sont des liens externes « live » (peuvent casser si un wik
   palette `TEAM_ICONS` (même liste dans server.js et index.html — les garder
   synchronisées) ; une icône déjà prise par une autre équipe est refusée.
 - Events client→serveur : `createRoom`, `joinRoom`, `rejoinRoom`, `togglePause`, `chooseTeam`, `renameTeam`, `setTeamIcon`, `shuffleTeams`, `updateSettings` (hôte),
-  `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte).
+  `startGame` (hôte), `answer`, `chat`, `backToLobby` (hôte, aussi « Arrêter »), `leaveRoom`.
 - Events serveur→client : `themes`, `lobby`, `gameStart`, `countdown`, `paused`, `round`, `sondage`,
   `hint`, `found`, `wrong`, `guesses`, `reveal`, `gameOver`, `chat`.
 

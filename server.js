@@ -1127,8 +1127,32 @@ io.on('connection', (socket) => {
     clearTimers(room);
     room.sd = null;
     room.state = 'lobby';
-    for (const p of room.players.values()) { p.score = 0; p.found = false; }
+    for (const p of room.players.values()) { p.score = 0; p.found = false; p.out = false; p.lives = null; p.streak = 0; }
     syncLobby(room);
+  });
+
+  // départ volontaire (bouton « Quitter ») : retiré tout de suite, sans délai de reconnexion
+  socket.on('leaveRoom', (cb) => {
+    const room = rooms.get(socket.data.room);
+    socket.data.room = null;
+    if (!room) return cb && cb({ ok: true });
+    socket.leave(room.code);
+    const player = room.players.get(socket.id);
+    if (player) {
+      clearTimeout(player.purge);
+      player.connected = false;
+      // Grand Sondage : si c'était son tour, on passe au suivant (avant de le retirer)
+      if (room.sd && room.state.startsWith('sd-') && !room.pause) sdOnLeave(room, socket.id);
+      room.players.delete(socket.id);
+    }
+    if (!room.players.size) { deleteRoom(room); return cb && cb({ ok: true }); }
+    if (socket.id === room.hostId) {
+      const connected = [...room.players.entries()].filter(([, p]) => p.connected);
+      room.hostId = (connected[0] || [...room.players.entries()][0])[0]; // l'hôte part : on passe la main
+    }
+    if (room.state === 'question' && everyoneFound(room)) endRound(room);
+    syncLobby(room);
+    cb && cb({ ok: true });
   });
 
   socket.on('disconnect', () => {

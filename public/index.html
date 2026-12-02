@@ -113,6 +113,10 @@
   .score-item.away, .chip.away { opacity: .45; }
   .pause-btn { display: none; margin-left: auto; padding: 6px 14px; font-size: .85rem; background: var(--bg2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; }
   .pause-btn.show { display: inline-block; }
+  .game-top { justify-content: flex-start; }
+  .top-actions { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+  .top-actions .pause-btn { margin-left: 0; }
+  @media (max-width: 600px) { .btn-txt { display: none; } .game-top { gap: 6px; } .mini-code { display: none; } }
   .pause-btn.on { background: var(--mint); color: #0d2b24; border-color: var(--mint); }
   .pause-overlay { position: absolute; inset: 0; z-index: 3; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     background: rgba(10,10,20,.82); backdrop-filter: blur(6px); border-radius: 20px; text-align: center; padding: 16px; }
@@ -422,13 +426,18 @@
   </div>
   <button id="startBtn">Lancer la partie</button>
   <p class="wait-msg" id="waitMsg" style="display:none">En attente que l'hôte lance la partie…</p>
+  <button class="ghost" id="leaveLobbyBtn" style="margin-top:4px">🚪 Quitter le salon</button>
 </section>
 
 <!-- ========== JEU ========== -->
 <section id="game" class="screen">
   <div class="game-top">
     <span class="theme-tag" id="themeTag">—</span>
-    <button class="pause-btn" id="pauseBtn" title="Réservé à l'hôte">⏸ Pause</button>
+    <div class="top-actions">
+      <button class="pause-btn" id="pauseBtn" title="Réservé à l'hôte">⏸ Pause</button>
+      <button class="pause-btn" id="stopBtn" title="Arrêter la partie pour tout le monde (retour au salon)">⏹<span class="btn-txt"> Arrêter</span></button>
+      <button class="pause-btn show" id="quitGameBtn" title="Quitter la partie" aria-label="Quitter la partie">🚪</button>
+    </div>
     <span class="mini-code" id="miniCode"></span>
   </div>
   <div class="game-grid">
@@ -1127,6 +1136,7 @@ $('pauseBtn').onclick = () => socket.emit('togglePause');
 function refreshPauseBtn() {
   const b = $('pauseBtn');
   b.classList.toggle('show', !!state.isHost);
+  $('stopBtn').classList.toggle('show', !!state.isHost);
   b.classList.toggle('on', !!state.paused);
   b.textContent = state.paused ? '▶ Reprendre' : '⏸ Pause';
   document.querySelectorAll('.pause-sub').forEach((el) => {
@@ -1366,7 +1376,26 @@ socket.on('gameOver', ({ players, teamScores, endMode }) => {
 
 $('replayBtn').onclick = () => socket.emit('backToLobby');
 // « Quitter » : on oublie le salon, sinon la reconnexion automatique y ramènerait aussitôt
-$('homeBtn').onclick = () => { store(ROOM_KEY, null); location.reload(); };
+/* ---------- QUITTER / ARRÊTER ----------
+   Quitter : on prévient le serveur (départ immédiat, pas de délai de reconnexion),
+   on oublie le salon, puis on recharge la page (retour à l'accueil, état propre). */
+function leaveRoom(ask) {
+  if (ask && !confirm(ask)) return;
+  store(ROOM_KEY, null);
+  let gone = false;
+  const go = () => { if (!gone) { gone = true; location.reload(); } };
+  socket.emit('leaveRoom', go);
+  setTimeout(go, 800); // au cas où le serveur ne répondrait pas
+}
+$('homeBtn').onclick = () => leaveRoom();
+$('leaveLobbyBtn').onclick = () => leaveRoom('Quitter le salon ?');
+$('quitGameBtn').onclick = () => leaveRoom(state.isHost
+  ? 'Quitter la partie ? Elle continuera sans toi (un autre joueur deviendra hôte).'
+  : 'Quitter la partie ? Tu ne pourras pas reprendre tes points.');
+// Arrêter (hôte) : fin de la partie pour tout le monde, retour au salon, rien n'est enregistré
+$('stopBtn').onclick = () => {
+  if (confirm('Arrêter la partie pour tout le monde ?\nTout le monde revient au salon, les scores de cette partie ne sont pas gardés.')) socket.emit('backToLobby');
+};
 </script>
 <!-- Sons du jeu (module autonome) : supprimer cette ligne et public/sons.js pour les retirer -->
 <script src="/sons.js"></script>
