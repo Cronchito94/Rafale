@@ -38,10 +38,16 @@ function saveSdBank(id) {
   fs.writeFileSync(path.join(SDIR, file), JSON.stringify(data, null, 2) + '\n');
 }
 // questions jouables pour le réglage du salon : 'all' ou l'id d'un jeu de questions
+// Chaque question garde l'unité de son jeu : un jeu « personnes » (vrai sondage interne,
+// champ "unite": "personnes" + "sondes": nombre de répondants) affiche « 7 pers. » et non « 7 » sur 100.
 function sdPool(bank) {
-  if (bank && bank !== 'all' && SD_BANKS[bank]) return SD_BANKS[bank].questions;
-  return Object.values(SD_BANKS).flatMap((b) => b.questions);
+  const banks = bank && bank !== 'all' && SD_BANKS[bank] ? [SD_BANKS[bank]] : Object.values(SD_BANKS);
+  return banks.flatMap((b) => (b.unite === 'personnes'
+    ? b.questions.map((q) => ({ ...q, unite: 'personnes', sondes: Number(b.sondes) || null }))
+    : b.questions));
 }
+// « (7) » pour un score estimé sur 100, « (7 pers.) » pour un sondage interne
+const sdPtsLabel = (room, ans) => (room.sd.q.unite === 'personnes' ? `${ans.pts} pers.` : `${ans.pts}`);
 function sdBankList() {
   return Object.values(SD_BANKS).map((b) => ({ id: b.id, name: b.name, emoji: b.emoji, count: b.questions.length }));
 }
@@ -663,6 +669,7 @@ function sdPublic(room) {
     phase: room.state, plateau: isPlateau(room),
     round: sd.round, rounds: sd.rounds, mult: sd.mult,
     prompt: sd.q.q,
+    unite: sd.q.unite || null, sondes: sd.q.sondes || null,
     board: sd.board.map((b, i) => (b.shown || over ? { n: i + 1, a: b.a, pts: b.pts, shown: b.shown, by: b.by } : { n: i + 1 })),
     strikes: sd.strikes, bank: sd.bank, control: sd.control, faceTeam: sd.faceTeam,
     face: sd.face, faceNames: sd.face.map((tok) => (tok == null ? null : sdSpeakerName(room, tok))),
@@ -807,7 +814,7 @@ function sdAnswer(room, socket, player, text) {
     const who = sdSpeakerName(room, sd.face[sd.faceTeam]);
     if (m && !m.shown) {
       const ans = sdReveal(room, m.idx, player);
-      return sdStartPlay(room, player.team, `✅ ${who} trouve « ${ans.a} » (${ans.pts}) : la main est aux ${sdTeamName(room, player.team)}`);
+      return sdStartPlay(room, player.team, `✅ ${who} trouve « ${ans.a} » (${sdPtsLabel(room, ans)}) : la main est aux ${sdTeamName(room, player.team)}`);
     }
     socket.emit('wrong');
     return sdFaceWrong(room, `${who} : « ${text} » n'est pas au tableau`);
@@ -819,7 +826,7 @@ function sdAnswer(room, socket, player, text) {
     clearTimers(room);
     if (m) {
       const ans = sdReveal(room, m.idx, player);
-      return sdNextTurn(room, `✅ « ${ans.a} » (${ans.pts})`);
+      return sdNextTurn(room, `✅ « ${ans.a} » (${sdPtsLabel(room, ans)})`);
     }
     socket.emit('wrong');
     return sdStrike(room, `${who} : « ${text} »`);

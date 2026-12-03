@@ -1190,7 +1190,9 @@ socket.on('sondage', (d) => {
   document.body.classList.add('mode-sondage');
   $('revealBanner').classList.remove('show');
   clearInterval(state.gaugeTimer);
-  $('themeTag').textContent = `📊 Manche ${d.round}/${d.rounds}` + (d.mult > 1 ? ` · points ×${d.mult}` : '');
+  const perso = d.unite === 'personnes'; // vrai sondage interne : on affiche le nombre de personnes
+  $('themeTag').textContent = `📊 Manche ${d.round}/${d.rounds}` + (d.mult > 1 ? ` · points ×${d.mult}` : '')
+    + (perso ? ` · 👥 ${d.sondes ? d.sondes + " personnes sondées" : "sondage réel"}` : "");
   $('sdPrompt').textContent = d.prompt;
 
   // tableau : colonne de gauche = meilleures réponses (comme un vrai tableau)
@@ -1202,7 +1204,8 @@ socket.on('sondage', (d) => {
     if (b.a) {
       el.className = 'sd-slot ' + (b.shown ? 'shown' : 'missed');
       if (b.shown && b.by != null) el.style.setProperty('--tc', TEAMS[b.by].color);
-      el.innerHTML = `<span class="n">${b.n}</span><span class="a"></span><span class="p">${b.pts}</span>`;
+      el.innerHTML = `<span class="n">${b.n}</span><span class="a"></span><span class="p">${b.pts}${perso ? ' 👤' : ''}</span>`;
+      if (perso) el.title = `${b.pts} personne${b.pts > 1 ? 's' : ''} ${b.pts > 1 ? 'ont' : 'a'} répondu ça`;
       el.querySelector('.a').textContent = b.a;
       if (prev.includes(`|${b.n}|`)) el.style.animation = 'none'; // ne rejouer l'animation que sur la nouvelle case
     } else {

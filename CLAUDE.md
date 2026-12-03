@@ -122,6 +122,11 @@ l'habillage d'une émission : garder notre nom et le look Rafale.
 - Format `sondages/*.json` : `{ id, name, emoji, questions: [{ q, answers: [{ a, pts,
   accept? }] }] }`. `pts` = popularité **estimée** sur 100 (pas un vrai sondage) ;
   8 réponses max affichées, 3 min. `SONDAGES_DIR` (env) pour les tests.
+  **Jeu « personnes »** (vrai sondage interne, ex. Aliecom via Microsoft Forms) : champs de
+  jeu `"unite": "personnes"` et `"sondes": 10` → `pts` = nombre de personnes ayant donné la
+  réponse (gardée si citée ≥ 2 fois), affiché « 7 👤 » / « (7 pers.) » au lieu d'un score
+  sur 100, et 1 point par personne. `sdPool` recopie l'unité sur chaque question
+  (`sdPtsLabel`) ; `/admin` affiche « citations » au lieu de « total / 100 ».
 - **Installation** `settings.sdSetup` : `perso` (chacun son téléphone) ou `plateau`
   (écran télé + **1 appareil par équipe**). En plateau, chaque équipe a une liste de joueurs
   `settings.teams.roster[t]` (saisie dans le salon par l'appareil de l'équipe ou l'hôte,

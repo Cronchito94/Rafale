@@ -556,7 +556,7 @@ function sdRow(a = {}) {
   const row = document.createElement('div');
   row.className = 'sd-row';
   row.innerHTML = `<input type="text" class="ans" maxlength="40" placeholder="Réponse">
-    <input type="number" class="pts" min="1" max="100" placeholder="pts">
+    <input type="number" class="pts" min="1" max="100" placeholder="${sdPerso() ? 'pers.' : 'pts'}" title="${sdPerso() ? 'Nombre de personnes qui ont donné cette réponse' : 'Popularité estimée sur 100'}">
     <input type="text" class="acc" placeholder="variante 1, variante 2">
     <button class="del" title="Retirer">×</button>`;
   row.querySelector('.ans').value = a.a || '';
@@ -566,10 +566,14 @@ function sdRow(a = {}) {
   row.querySelector('.pts').oninput = sdTotal;
   $('sdRows').appendChild(row);
 }
+// jeu « personnes » (vrai sondage interne) : on saisit le nombre de personnes, pas des points sur 100
+function sdPerso() { return !!(typeof sdBank !== 'undefined' && sdBank && sdBank.unite === 'personnes'); }
 function sdTotal() {
   const rows = [...$('sdRows').children];
   const tot = rows.reduce((t, r) => t + (Number(r.querySelector('.pts').value) || 0), 0);
-  $('sdTotal').textContent = `${rows.length} réponse${rows.length > 1 ? 's' : ''} · total ${tot} / 100`;
+  $('sdTotal').textContent = `${rows.length} réponse${rows.length > 1 ? 's' : ''} · ` + (sdPerso()
+    ? `${tot} citation${tot > 1 ? 's' : ''}${sdBank.sondes ? ` (${sdBank.sondes} personnes sondées)` : ''}`
+    : `total ${tot} / 100`);
   $('sdAddRow').disabled = rows.length >= 8;
 }
 $('sdAddRow').onclick = () => { sdRow(); sdTotal(); };
@@ -643,8 +647,8 @@ function renderSdList() {
     const tot = q.answers.reduce((t, a) => t + a.pts, 0);
     return `<div class="sd-item"><div class="top"><span class="qq">${i + 1}. ${esc(q.q)}</span>
       <span class="acts"><button class="ghost small" data-edit="${i}">✏️</button><button class="ghost small" data-del="${i}">🗑</button></span></div>
-      <div class="ans">${q.answers.map((a) => `<span title="${esc((a.accept || []).join(', '))}">${esc(a.a)} <b>${a.pts}</b></span>`).join('')}
-      <span style="background:transparent;color:var(--muted)">total ${tot}</span></div></div>`;
+      <div class="ans">${q.answers.map((a) => `<span title="${esc((a.accept || []).join(', '))}">${esc(a.a)} <b>${a.pts}${sdPerso() ? ' 👤' : ''}</b></span>`).join('')}
+      <span style="background:transparent;color:var(--muted)">${sdPerso() ? `${tot} citations` : `total ${tot}`}</span></div></div>`;
   }).join('');
   list.querySelectorAll('[data-edit]').forEach((b) => { b.onclick = () => sdStartEdit(+b.dataset.edit); });
   list.querySelectorAll('[data-del]').forEach((b) => { b.onclick = () => sdDelete(+b.dataset.del); });
