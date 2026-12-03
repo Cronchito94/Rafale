@@ -37,6 +37,21 @@
     { "q": "Quel écrivain américain a écrit « Ne tirez pas sur l'oiseau moqueur » ?", "a": "Harper Lee", "accept": ["Lee"] },
     { "q": "Quel capitaine commande le sous-marin Nautilus dans « Vingt mille lieues sous les mers » ?", "a": "Nemo", "accept": ["capitaine Nemo"] },
     { "q": "Quel roman de Herman Melville raconte la chasse à une baleine blanche ?", "a": "Moby Dick", "accept": ["Moby-Dick"] },
-    { "q": "Quel écrivain irlandais a écrit « Ulysse », roman réputé difficile ?", "a": "Joyce", "accept": ["James Joyce"] }
+    { "q": "Quel écrivain irlandais a écrit « Ulysse », roman réputé difficile ?", "a": "Joyce", "accept": ["James Joyce"] },
+    { "q": "Qui a écrit « Les Misérables » ?", "a": "Victor Hugo", "accept": ["Hugo"] },
+    { "q": "Quel écrivain a créé le détective Hercule Poirot ?", "a": "Agatha Christie", "accept": ["Christie"] },
+    { "q": "Quel auteur a créé le détective Sherlock Holmes ?", "a": "Arthur Conan Doyle", "accept": ["Conan Doyle", "Doyle"] },
+    { "q": "Qui a écrit « Le Petit Prince » ?", "a": "Saint-Exupéry", "accept": ["Antoine de Saint-Exupéry"] },
+    { "q": "Quel auteur a écrit « Les Trois Mousquetaires » et « Le Comte de Monte-Cristo » ?", "a": "Alexandre Dumas", "accept": ["Dumas"] },
+    { "q": "Quel dramaturge a écrit « Roméo et Juliette » et « Hamlet » ?", "a": "Shakespeare", "accept": ["William Shakespeare"] },
+    { "q": "Quel auteur français de théâtre a écrit « L'Avare » et « Le Malade imaginaire » ?", "a": "Molière", "accept": ["Jean-Baptiste Poquelin"] },
+    { "q": "Quel poète a écrit le recueil « Les Fleurs du mal » ?", "a": "Baudelaire", "accept": ["Charles Baudelaire"] },
+    { "q": "Quelle autrice britannique a écrit la saga « Harry Potter » ?", "a": "J.K. Rowling", "accept": ["Rowling"] },
+    { "q": "Quel fabuliste a écrit « Le Corbeau et le Renard » ?", "a": "La Fontaine", "accept": ["Jean de La Fontaine"] },
+    { "q": "Quel auteur américain spécialiste de l'horreur a écrit « Ça » et « Shining » ?", "a": "Stephen King", "accept": ["King"] },
+    { "q": "Quel roman de Bram Stoker met en scène un comte vampire de Transylvanie ?", "a": "Dracula" },
+    { "q": "Quel écrivain a créé le gentleman cambrioleur Arsène Lupin ?", "a": "Maurice Leblanc", "accept": ["Leblanc"] },
+    { "q": "Quel personnage de Cervantes, chevalier un peu fou, se bat contre des moulins à vent ?", "a": "Don Quichotte", "accept": ["Don Quijote", "Quichotte"] },
+    { "q": "Quel roman de Victor Hugo a pour héros le sonneur bossu Quasimodo ?", "a": "Notre-Dame de Paris" }
   ]
 }

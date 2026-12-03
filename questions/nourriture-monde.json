@@ -37,6 +37,21 @@
     { "q": "Quel poivron rouge séché et moulu est l'épice emblématique de la cuisine hongroise ?", "a": "paprika", "accept": ["le paprika"] },
     { "q": "Quelle spécialité japonaise consiste en des boulettes de riz vinaigré garnies de poisson cru ?", "a": "sushi", "accept": ["les sushis", "le sushi", "sushis"] },
     { "q": "Quel plat italien de riz crémeux cuit lentement dans un bouillon se nomme ?", "a": "risotto", "accept": ["le risotto"] },
-    { "q": "Quelle boisson chaude fermentée à base de thé sucré et de champignon (SCOBY) est tendance ?", "a": "kombucha", "accept": ["le kombucha"] }
+    { "q": "Quelle boisson chaude fermentée à base de thé sucré et de champignon (SCOBY) est tendance ?", "a": "kombucha", "accept": ["le kombucha"] },
+    { "q": "De quel pays vient la paella ?", "a": "Espagne", "accept": ["l'Espagne"] },
+    { "q": "Quelle ville italienne a donné son nom à la sauce bolognaise ?", "a": "Bologne", "accept": ["Bologna"] },
+    { "q": "De quel pays est originaire le plat « poutine » (frites, fromage en grains et sauce brune) ?", "a": "Canada", "accept": ["Québec", "Quebec"] },
+    { "q": "Quelle sauce mexicaine à base d'avocat écrasé accompagne les nachos ?", "a": "guacamole", "accept": ["guaca"] },
+    { "q": "De quel pays viennent les gaufres de Liège et les frites à la mayonnaise servies en cornet ?", "a": "Belgique", "accept": ["la Belgique"] },
+    { "q": "Quelle viande grillée sur une broche verticale, servie en pain, s'appelle aussi « döner » ?", "a": "kebab", "accept": ["döner kebab", "doner"] },
+    { "q": "De quel pays est originaire la pizza Margherita ?", "a": "Italie", "accept": ["l'Italie"] },
+    { "q": "Quelle boisson chaude à base de feuilles de thé vert en poudre est typique du Japon ?", "a": "matcha", "accept": ["thé matcha"] },
+    { "q": "Quel gâteau autrichien au chocolat et à la confiture d'abricot vient de l'hôtel Sacher de Vienne ?", "a": "Sachertorte", "accept": ["Sacher", "gâteau Sacher"] },
+    { "q": "Quelles boulettes frites de pois chiches sont typiques du Proche-Orient ?", "a": "falafel", "accept": ["falafels"] },
+    { "q": "Quel pays est célèbre pour ses « pierogi », raviolis farcis à la pomme de terre ou au fromage ?", "a": "Pologne", "accept": ["la Pologne"] },
+    { "q": "De quel pays vient le « bortsch », soupe rouge à la betterave ?", "a": "Ukraine", "accept": ["Russie"] },
+    { "q": "Quel petit gâteau portugais à la crème cuit en pâte feuilletée se nomme « pastel de… » ?", "a": "nata", "accept": ["pastel de nata", "pasteis de nata"] },
+    { "q": "Quels raviolis chinois cuits à la vapeur sont servis dans des paniers en bambou (dim sum) ?", "a": "dim sum", "accept": ["raviolis vapeur", "har gow", "dumplings"] },
+    { "q": "Quel pays a pour plat national le « haggis », panse de brebis farcie ?", "a": "Écosse", "accept": ["l'Écosse"] }
   ]
 }

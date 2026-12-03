@@ -242,6 +242,115 @@
       "accept": [
         "Michael Schumacher"
       ]
+    },
+    {
+      "q": "Combien de joueurs compte une équipe de football sur le terrain ?",
+      "a": "11",
+      "accept": [
+        "onze"
+      ]
+    },
+    {
+      "q": "Quel pays a remporté la Coupe du monde 2022 au Qatar ?",
+      "a": "Argentine",
+      "accept": [
+        "l'Argentine"
+      ]
+    },
+    {
+      "q": "Combien de Ballons d'or Lionel Messi a-t-il remportés (record, en 2023) ?",
+      "a": "8",
+      "accept": [
+        "huit"
+      ]
+    },
+    {
+      "q": "Quel joueur portugais célèbre ses buts au cri de « Siuuu » ?",
+      "a": "Cristiano Ronaldo",
+      "accept": [
+        "Ronaldo",
+        "CR7",
+        "Cristiano"
+      ]
+    },
+    {
+      "q": "Quelle course cycliste française se termine traditionnellement sur les Champs-Élysées ?",
+      "a": "Tour de France",
+      "accept": [
+        "le Tour",
+        "le Tour de France"
+      ]
+    },
+    {
+      "q": "Quel maillot porte le leader du classement général du Tour de France ?",
+      "a": "maillot jaune",
+      "accept": [
+        "jaune",
+        "le maillot jaune"
+      ]
+    },
+    {
+      "q": "Quel tournoi de tennis du Grand Chelem se joue sur gazon à Londres ?",
+      "a": "Wimbledon"
+    },
+    {
+      "q": "Quel tournoi de tennis du Grand Chelem se joue sur terre battue à Paris ?",
+      "a": "Roland-Garros"
+    },
+    {
+      "q": "Quel sprinteur jamaïcain détient le record du monde du 100 m en 9,58 s ?",
+      "a": "Usain Bolt",
+      "accept": [
+        "Bolt"
+      ]
+    },
+    {
+      "q": "Quel nageur français a remporté quatre médailles d'or individuelles aux JO de Paris 2024 ?",
+      "a": "Léon Marchand",
+      "accept": [
+        "Marchand"
+      ]
+    },
+    {
+      "q": "Quel basketteur français de plus de 2,20 m joue en NBA chez les San Antonio Spurs ?",
+      "a": "Victor Wembanyama",
+      "accept": [
+        "Wembanyama",
+        "Wemby"
+      ]
+    },
+    {
+      "q": "Combien de points vaut un essai au rugby à XV ?",
+      "a": "5",
+      "accept": [
+        "cinq"
+      ]
+    },
+    {
+      "q": "Quel tournoi de rugby oppose chaque année six nations européennes ?",
+      "a": "Tournoi des Six Nations",
+      "accept": [
+        "Six Nations",
+        "6 nations",
+        "Tournoi des 6 nations"
+      ]
+    },
+    {
+      "q": "Comment appelle-t-on trois buts marqués par le même joueur dans un match ?",
+      "a": "triplé",
+      "accept": [
+        "coup du chapeau",
+        "hat-trick",
+        "hat trick"
+      ]
+    },
+    {
+      "q": "Quel est l'autre nom, en France, du match de football PSG – OM ?",
+      "a": "Le Classique",
+      "accept": [
+        "Classique",
+        "le Clasico français"
+      ]
     }
   ]
 }

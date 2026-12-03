@@ -36,6 +36,22 @@
     { "q": "Quel film de Luc Besson de 1994 met en scène un tueur à gages et une fillette nommée Mathilda ?", "a": "Léon", "accept": ["Leon", "Leon the Professional"] },
     { "q": "Quel jeu vidéo de survie-horreur de 1996 se déroule dans un manoir infesté de zombies ?", "a": "Resident Evil" },
     { "q": "Quel groupe de grunge de Seattle a chanté « Black » et « Alive » (rival de Nirvana) ?", "a": "Pearl Jam" },
-    { "q": "Quel film de James Cameron de 1997 sur un naufrage a battu des records au box-office ?", "a": "Titanic", "accept": ["le Titanic"] }
+    { "q": "Quel film de James Cameron de 1997 sur un naufrage a battu des records au box-office ?", "a": "Titanic", "accept": ["le Titanic"] },
+    { "q": "Quel tunnel sous la Manche a été inauguré en 1994 entre la France et l'Angleterre ?", "a": "tunnel sous la Manche", "accept": ["Eurotunnel", "le tunnel sous la Manche", "Channel Tunnel"] },
+    { "q": "Quel pays a remporté la Coupe du monde de football 1998, à domicile ?", "a": "France", "accept": ["la France", "les Bleus"] },
+    { "q": "Quel dessin animé américain suit une famille jaune de Springfield (en France dès 1990) ?", "a": "Les Simpson", "accept": ["Simpson", "The Simpsons", "Simpsons"] },
+    { "q": "Quel jeu vidéo de Nintendo de 1996 a lancé la chasse aux petits monstres à collectionner ?", "a": "Pokémon", "accept": ["Pokémon Rouge", "Pokémon Bleu"] },
+    { "q": "Quelle princesse est morte dans un accident de voiture à Paris en 1997 ?", "a": "Diana", "accept": ["Lady Di", "Princesse Diana", "Lady Diana"] },
+    { "q": "Quel homme politique sud-africain a été libéré en 1990 après 27 ans de prison ?", "a": "Nelson Mandela", "accept": ["Mandela"] },
+    { "q": "Quel film de 1994 avec Tom Hanks dit que « la vie, c'est comme une boîte de chocolats » ?", "a": "Forrest Gump", "accept": ["Forrest"] },
+    { "q": "Quel duo français de musique électronique a sorti l'album « Homework » en 1997 ?", "a": "Daft Punk" },
+    { "q": "Quel groupe de Seattle, mené par Kurt Cobain, a chanté « Smells Like Teen Spirit » ?", "a": "Nirvana" },
+    { "q": "Quelle console de Nintendo de 1996 avait une manette à trois poignées ?", "a": "Nintendo 64", "accept": ["N64"] },
+    { "q": "Quel film de 1993 met en scène une nounou écossaise qui est en fait Robin Williams déguisé ?", "a": "Madame Doubtfire", "accept": ["Mrs Doubtfire", "Mme Doubtfire"] },
+    { "q": "Quel est le premier film entièrement en images de synthèse, sorti par Pixar en 1995 ?", "a": "Toy Story" },
+    { "q": "Quel groupe français a sorti « J't'emmène au vent » en 1997 ?", "a": "Louise Attaque", "accept": ["Louise attack"] },
+    { "q": "Quelle sitcom française d'AB Productions (1992) suit les étudiants Hélène, Nicolas et Cri-Cri ?", "a": "Hélène et les Garçons" },
+    { "q": "Quel film de Mathieu Kassovitz de 1995 suit trois jeunes de banlieue le temps d'une journée ?", "a": "La Haine", "accept": ["Haine"] },
+    { "q": "Quelle comédie française de 1993 envoie un chevalier et son écuyer Jacquouille en l'an 1993 ?", "a": "Les Visiteurs", "accept": ["Visiteurs"] }
   ]
 }

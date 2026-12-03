@@ -36,6 +36,22 @@
     { "q": "Quelle escroquerie par faux message ou faux site vise à voler vos identifiants ?", "a": "phishing", "accept": ["le phishing", "hameçonnage", "hameconnage"] },
     { "q": "Comment appelle-t-on le fait de suivre quelqu'un obsessionnellement en ligne (traquer son profil) ?", "a": "stalking", "accept": ["stalker", "traque"] },
     { "q": "Quel mème montre un homme se retournant sur une passante devant sa petite amie agacée ?", "a": "petit ami distrait", "accept": ["Distracted Boyfriend", "le petit ami distrait", "distracted boyfriend"] },
-    { "q": "Comment appelle-t-on la version numérique du bouche-à-oreille quand une info se répand seule ?", "a": "buzz", "accept": ["le buzz"] }
+    { "q": "Comment appelle-t-on la version numérique du bouche-à-oreille quand une info se répand seule ?", "a": "buzz", "accept": ["le buzz"] },
+    { "q": "Quel réseau social à l'oiseau bleu a été renommé X en 2023 ?", "a": "Twitter" },
+    { "q": "Quel symbole précède un mot-clé pour le rendre cliquable sur les réseaux sociaux ?", "a": "hashtag", "accept": ["dièse", "croisillon", "mot-dièse"] },
+    { "q": "Quel acronyme anglais exprime le fou rire dans un message (« laughing out loud ») ?", "a": "LOL", "accept": ["mdr"] },
+    { "q": "Quel chatbot d'OpenAI, lancé fin 2022, a popularisé l'intelligence artificielle générative ?", "a": "ChatGPT", "accept": ["GPT"] },
+    { "q": "Comment appelle-t-on une personne payée par des marques pour promouvoir des produits sur les réseaux ?", "a": "influenceur", "accept": ["influenceuse", "influencer", "influenceurs"] },
+    { "q": "Quel mot désigne le fait de regarder plusieurs épisodes d'une série d'affilée ?", "a": "binge-watching", "accept": ["binge"] },
+    { "q": "Quelle plateforme de streaming au N rouge a lancé « Stranger Things » ?", "a": "Netflix" },
+    { "q": "Quel petit fichier enregistré par un site sur ton navigateur porte le nom d'un biscuit ?", "a": "cookie", "accept": ["cookies"] },
+    { "q": "Quel défi viral de 2014 consistait à se renverser un seau d'eau glacée sur la tête ?", "a": "Ice Bucket Challenge", "accept": ["Ice bucket", "seau d'eau glacée"] },
+    { "q": "Quel jeu mobile de 2016 faisait chasser des créatures dans les rues en réalité augmentée ?", "a": "Pokémon Go" },
+    { "q": "Comment appelle-t-on la peur de rater quelque chose, souvent liée aux réseaux sociaux (sigle anglais) ?", "a": "FOMO", "accept": ["fear of missing out"] },
+    { "q": "Quel site de partage d'images à épingler sur des tableaux d'inspiration a une icône rouge en P ?", "a": "Pinterest" },
+    { "q": "Quelle messagerie au logo vert appartient à Meta depuis 2014 ?", "a": "WhatsApp" },
+    { "q": "Quelle robe de 2015 a divisé internet : bleu et noir, ou blanc et or ?", "a": "The Dress", "accept": ["la robe", "Dress", "la robe bleue"] },
+    { "q": "Quel mot désigne un contenu exclusif publié pendant 24 h sur Instagram ou Snapchat ?", "a": "story", "accept": ["stories", "une story"] },
+    { "q": "Quel réseau social professionnel sert à publier son CV et chercher un emploi ?", "a": "LinkedIn" }
   ]
 }

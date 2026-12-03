@@ -36,6 +36,22 @@
     { "q": "Quel jeu vidéo de 1985 met en scène un plombier sauvant la princesse Peach ?", "a": "Super Mario Bros", "accept": ["Super Mario Bros.", "Super Mario"] },
     { "q": "Quel film d'horreur de 1984 met en scène le tueur des rêves Freddy Krueger ?", "a": "Les Griffes de la nuit", "accept": ["A Nightmare on Elm Street", "Freddy", "Nightmare on Elm Street"] },
     { "q": "Quel groupe britannique a chanté « Sweet Dreams » avec Annie Lennox ?", "a": "Eurythmics", "accept": ["les Eurythmics"] },
-    { "q": "Quelle poupée articulée musclée 'Musclor' est le héros du dessin animé « Les Maîtres de l'univers » ?", "a": "Musclor", "accept": ["He-Man", "He Man"] }
+    { "q": "Quelle poupée articulée musclée 'Musclor' est le héros du dessin animé « Les Maîtres de l'univers » ?", "a": "Musclor", "accept": ["He-Man", "He Man"] },
+    { "q": "Quel film de Spielberg de 1982 raconte l'amitié d'un garçon et d'un extraterrestre ?", "a": "E.T.", "accept": ["E.T. l'extra-terrestre", "E.T. l'extraterrestre"] },
+    { "q": "Quel jeu d'arcade de 1980 met en scène une boule jaune qui mange des pastilles ?", "a": "Pac-Man" },
+    { "q": "Quelle console portable de Nintendo sortie en 1989 a popularisé Tetris ?", "a": "Game Boy" },
+    { "q": "Quel chanteur a dansé le « moonwalk » pour la première fois à la télé en 1983 ?", "a": "Michael Jackson", "accept": ["Jackson", "MJ"] },
+    { "q": "Quel archéologue au fouet et au chapeau est apparu au cinéma en 1981 ?", "a": "Indiana Jones", "accept": ["Indy", "Indiana"] },
+    { "q": "Quel film de 1984 de James Cameron met en scène un cyborg venu du futur ?", "a": "Terminator", "accept": ["The Terminator"] },
+    { "q": "Quelle Première ministre britannique, surnommée la Dame de fer, a gouverné tout au long des années 80 ?", "a": "Margaret Thatcher", "accept": ["Thatcher"] },
+    { "q": "Quel président socialiste a été élu en France en 1981 ?", "a": "François Mitterrand", "accept": ["Mitterrand", "Tonton"] },
+    { "q": "Quel concert géant de 1985, organisé à Londres et Philadelphie, luttait contre la famine en Éthiopie ?", "a": "Live Aid" },
+    { "q": "Quelle chaîne de télévision française privée et cryptée a été lancée en 1984 ?", "a": "Canal+", "accept": ["Canal plus"] },
+    { "q": "Quel terminal télématique français permettait d'accéder au 3615 avant internet ?", "a": "Minitel", "accept": ["le Minitel"] },
+    { "q": "Quelle série d'animation franco-japonaise suit Esteban et Zia à la recherche des cités d'or ?", "a": "Les Mystérieuses Cités d'or", "accept": ["Mysterieuses Cites d'or", "Les cités d'or", "Cités d'or"] },
+    { "q": "Quel petit personnage bleu vivant dans un champignon est un dessin animé star des années 80 ?", "a": "Schtroumpfs", "accept": ["Les Schtroumpfs", "Schtroumpf", "Smurfs"] },
+    { "q": "Quel humoriste a fondé les Restos du Cœur en 1985 ?", "a": "Coluche" },
+    { "q": "Quel film de 1987 avec Patrick Swayze se termine par le célèbre porté sur « The Time of My Life » ?", "a": "Dirty Dancing" },
+    { "q": "Quel chanteur britannique au look androgyne était le leader de Culture Club (« Karma Chameleon ») ?", "a": "Boy George", "accept": ["George O'Dowd"] }
   ]
 }

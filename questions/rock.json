@@ -232,6 +232,75 @@
       "accept": [
         "Noir"
       ]
+    },
+    {
+      "q": "Quel groupe de Liverpool a enregistré « Hey Jude » et « Let It Be » ?",
+      "a": "The Beatles",
+      "accept": [
+        "Beatles",
+        "les Beatles"
+      ]
+    },
+    {
+      "q": "Quel est le surnom d'Elvis Presley ?",
+      "a": "le King",
+      "accept": [
+        "King",
+        "The King",
+        "le roi",
+        "le roi du rock"
+      ]
+    },
+    {
+      "q": "Quel groupe australien a chanté « Highway to Hell » ?",
+      "a": "AC/DC"
+    },
+    {
+      "q": "Quel groupe a chanté « Hotel California » en 1977 ?",
+      "a": "Eagles",
+      "accept": [
+        "The Eagles",
+        "les Eagles"
+      ]
+    },
+    {
+      "q": "Quel guitariste de Guns N' Roses porte un haut-de-forme et des boucles noires ?",
+      "a": "Slash"
+    },
+    {
+      "q": "Quel groupe britannique a sorti l'album-concept « The Wall » en 1979 ?",
+      "a": "Pink Floyd",
+      "accept": [
+        "Pink Floy"
+      ]
+    },
+    {
+      "q": "Quel groupe punk de Joe Strummer a sorti « London Calling » ?",
+      "a": "The Clash",
+      "accept": [
+        "Clash",
+        "les Clash"
+      ]
+    },
+    {
+      "q": "Quel groupe punk de Johnny Rotten a chanté « God Save the Queen » en 1977 ?",
+      "a": "Sex Pistols",
+      "accept": [
+        "The Sex Pistols",
+        "les Sex Pistols"
+      ]
+    },
+    {
+      "q": "Quel groupe de hard rock américain se produit maquillé en noir et blanc, langue tirée ?",
+      "a": "Kiss"
+    },
+    {
+      "q": "Quel rockeur américain surnommé « The Boss » a chanté « Born in the U.S.A. » ?",
+      "a": "Bruce Springsteen",
+      "accept": [
+        "Springsteen",
+        "The Boss"
+      ]
     }
   ]
 }

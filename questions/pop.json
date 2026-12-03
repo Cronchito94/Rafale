@@ -248,6 +248,74 @@
     {
       "q": "Complète ce titre de Wham! : « Last ___ »",
       "a": "Christmas"
+    },
+    {
+      "q": "Quelle chanteuse colombienne a chanté « Waka Waka » pour la Coupe du monde 2010 ?",
+      "a": "Shakira"
+    },
+    {
+      "q": "Quel ancien membre des One Direction a chanté « As It Was » ?",
+      "a": "Harry Styles",
+      "accept": [
+        "Styles",
+        "Harry"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse, ex-Hannah Montana, a chanté « Flowers » en 2023 ?",
+      "a": "Miley Cyrus",
+      "accept": [
+        "Miley"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse a percé en 2021 avec « drivers license » ?",
+      "a": "Olivia Rodrigo",
+      "accept": [
+        "Rodrigo",
+        "Olivia"
+      ]
+    },
+    {
+      "q": "Quel chanteur britannique, ex-Take That, a chanté « Angels » ?",
+      "a": "Robbie Williams",
+      "accept": [
+        "Robbie"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse australienne a chanté « Can't Get You Out of My Head » ?",
+      "a": "Kylie Minogue",
+      "accept": [
+        "Kylie",
+        "Minogue"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse a repris « I Will Always Love You » pour le film « Bodyguard » ?",
+      "a": "Whitney Houston",
+      "accept": [
+        "Whitney",
+        "Houston"
+      ]
+    },
+    {
+      "q": "Quel duo de George Michael a chanté « Last Christmas » en 1984 ?",
+      "a": "Wham!",
+      "accept": [
+        "George Michael"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse belge a chanté « Balance ton quoi » et « Tout oublier » ?",
+      "a": "Angèle"
+    },
+    {
+      "q": "Quelle chanteuse américaine aux cheveux courts a chanté « So What » et « Just Give Me a Reason » ?",
+      "a": "Pink",
+      "accept": [
+        "P!nk"
+      ]
     }
   ]
 }

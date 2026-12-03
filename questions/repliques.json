@@ -295,6 +295,45 @@
     {
       "q": "De quel film vient la devise de Maximus : « Force et honneur » ?",
       "a": "Gladiator"
+    },
+    {
+      "q": "Dans quel film Jacquouille lance-t-il « Okayyy ! » à tout bout de champ ?",
+      "a": "Les Visiteurs",
+      "accept": [
+        "Visiteurs"
+      ]
+    },
+    {
+      "q": "Dans quel film Depardieu dit-il « On n'est pas bien là ? Paisibles, à la fraîche, décontractés du gland » ?",
+      "a": "Les Valseuses",
+      "accept": [
+        "Valseuses"
+      ]
+    },
+    {
+      "q": "Dans quel film des Nuls entend-on « Il faut pas respirer la compote, ça fait tousser » ?",
+      "a": "La Cité de la peur",
+      "accept": [
+        "Cité de la peur"
+      ]
+    },
+    {
+      "q": "Dans quel film De Niro demande-t-il face au miroir « C'est à moi que tu parles ? » ?",
+      "a": "Taxi Driver"
+    },
+    {
+      "q": "Dans quel film entend-on « J'ai glissé, chef ! » ?",
+      "a": "On a retrouvé la 7e compagnie",
+      "accept": [
+        "La 7e compagnie",
+        "La septième compagnie",
+        "7e compagnie",
+        "On a retrouvé la septième compagnie"
+      ]
+    },
+    {
+      "q": "Quel Gaulois répète « Ils sont fous ces Romains » ?",
+      "a": "Obélix"
     }
   ]
 }

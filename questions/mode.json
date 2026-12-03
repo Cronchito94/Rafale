@@ -35,6 +35,22 @@
     { "q": "Quel couturier français a fondé sa maison en 1952 et habillé Audrey Hepburn ?", "a": "Givenchy", "accept": ["Hubert de Givenchy"] },
     { "q": "Comment appelle-t-on un mannequin vedette au cachet très élevé, star des podiums (années 90) ?", "a": "top model", "accept": ["top-modèle", "top modele", "supermodel"] },
     { "q": "Quel créateur français est célèbre pour ses chaussures à la semelle rouge laquée ?", "a": "Louboutin", "accept": ["Christian Louboutin"] },
-    { "q": "Quel foulard carré de soie est une pièce signature de la maison Hermès ?", "a": "carré Hermès", "accept": ["carre", "le carre Hermes", "foulard Hermes"] }
+    { "q": "Quel foulard carré de soie est une pièce signature de la maison Hermès ?", "a": "carré Hermès", "accept": ["carre", "le carre Hermes", "foulard Hermes"] },
+    { "q": "Quelle marque de luxe française au monogramme LV a commencé par fabriquer des malles ?", "a": "Louis Vuitton", "accept": ["Vuitton", "LV"] },
+    { "q": "Quelle marque de sport allemande aux trois bandes a été fondée par Adi Dassler ?", "a": "Adidas" },
+    { "q": "Quelle marque de sport américaine porte le nom de la déesse grecque de la victoire ?", "a": "Nike" },
+    { "q": "Quelle marque de jeans américaine, fondée par Levi Strauss, a créé le modèle 501 ?", "a": "Levi's", "accept": ["Levi Strauss"] },
+    { "q": "Quelle chaîne espagnole de fast fashion appartient au groupe Inditex ?", "a": "Zara" },
+    { "q": "Quel accessoire masculin noué autour du cou se porte avec un costume ?", "a": "cravate", "accept": ["la cravate"] },
+    { "q": "Comment appelle-t-on le tee-shirt rayé bleu et blanc des marins bretons ?", "a": "marinière", "accept": ["tricot rayé"] },
+    { "q": "Quel chapeau de paille souple est en réalité fabriqué en Équateur, malgré son nom ?", "a": "panama", "accept": ["chapeau panama"] },
+    { "q": "Quel imprimé à motifs de taches, inspiré d'un félin, est un grand classique ?", "a": "léopard", "accept": ["imprimé léopard", "panthère"] },
+    { "q": "Quelle célèbre maison de joaillerie de New York est associée à une boîte bleu turquoise ?", "a": "Tiffany", "accept": ["Tiffany & Co", "Tiffany and Co"] },
+    { "q": "Quelle actrice a porté la petite robe noire Givenchy dans « Diamants sur canapé » ?", "a": "Audrey Hepburn", "accept": ["Hepburn"] },
+    { "q": "Quelle marque de chaussures australienne est connue pour ses bottes fourrées en peau de mouton ?", "a": "UGG", "accept": ["Uggs"] },
+    { "q": "Quel vêtement d'hiver long en laine se porte par-dessus la veste ?", "a": "manteau", "accept": ["le manteau", "pardessus"] },
+    { "q": "Quelle marque française, fondée par un champion de tennis, a pour logo un crocodile vert ?", "a": "Lacoste", "accept": ["René Lacoste"] },
+    { "q": "Quelle marque de luxe italienne à la double F a longtemps eu Karl Lagerfeld comme directeur artistique ?", "a": "Fendi" },
+    { "q": "Quel tissu léger et très chaud est obtenu à partir du duvet de chèvre d'Asie ?", "a": "cachemire", "accept": ["cashmere", "cachemir"] }
   ]
 }

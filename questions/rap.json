@@ -265,6 +265,67 @@
     {
       "q": "Quel rappeur britannique a fait connaître le grime avec « Shutdown » et l'album « Gang Signs & Prayer » ?",
       "a": "Stormzy"
+    },
+    {
+      "q": "Quel rappeur marseillais aux albums à la chaîne a sorti le tube « Tchikita » ?",
+      "a": "Jul"
+    },
+    {
+      "q": "Quel rappeur a formé le groupe Suprême NTM avec Kool Shen ?",
+      "a": "JoeyStarr"
+    },
+    {
+      "q": "Quel rappeur de Vitry, de son vrai nom Housni, a sorti « Qui est l'exemple ? » ?",
+      "a": "Rohff"
+    },
+    {
+      "q": "Quel rappeur de Trappes a sorti « Ma meilleure » ?",
+      "a": "La Fouine",
+      "accept": [
+        "Fouine"
+      ]
+    },
+    {
+      "q": "Quel rappeur a sorti le tube « Khapta » avec Sofiane en 2019 ?",
+      "a": "Heuss l'Enfoiré",
+      "accept": [
+        "Heuss"
+      ]
+    },
+    {
+      "q": "Quel rappeur marseillais, membre des Psy 4 de la Rime avec Soprano, a fait carrière solo ?",
+      "a": "Alonzo"
+    },
+    {
+      "q": "Quel rappeur new-yorkais a explosé en 2003 avec « In Da Club » ?",
+      "a": "50 Cent",
+      "accept": [
+        "Fifty Cent"
+      ]
+    },
+    {
+      "q": "Quel rappeur de Brooklyn, surnommé Biggie, a sorti « Juicy » ?",
+      "a": "Notorious B.I.G.",
+      "accept": [
+        "Biggie",
+        "Biggie Smalls",
+        "The Notorious B.I.G."
+      ]
+    },
+    {
+      "q": "Quelle rappeuse américaine a sorti « Get Ur Freak On » et « Work It » ?",
+      "a": "Missy Elliott",
+      "accept": [
+        "Missy",
+        "Missy Elliot"
+      ]
+    },
+    {
+      "q": "Quel rappeur et chanteur américain tatoué au visage a sorti « Rockstar » et « Circles » ?",
+      "a": "Post Malone",
+      "accept": [
+        "Posty"
+      ]
     }
   ]
 }

@@ -36,6 +36,22 @@
     { "q": "Quel homme politique élu en 2008 est devenu le premier président afro-américain des États-Unis ?", "a": "Obama", "accept": ["Barack Obama"] },
     { "q": "Quel film de Christopher Nolan de 2008 met en scène Heath Ledger en Joker ?", "a": "The Dark Knight", "accept": ["Dark Knight", "Le Chevalier noir"] },
     { "q": "Quelle messagerie instantanée de Microsoft était incontournable chez les jeunes des années 2000 ?", "a": "MSN Messenger", "accept": ["MSN", "Windows Live Messenger"] },
-    { "q": "Quel jeu vidéo de Rockstar de 2004, dans la ville fictive de Los Santos, suit CJ ?", "a": "GTA San Andreas", "accept": ["Grand Theft Auto San Andreas", "San Andreas", "GTA"] }
+    { "q": "Quel jeu vidéo de Rockstar de 2004, dans la ville fictive de Los Santos, suit CJ ?", "a": "GTA San Andreas", "accept": ["Grand Theft Auto San Andreas", "San Andreas", "GTA"] },
+    { "q": "Quel réseau social créé par Mark Zuckerberg en 2004 était d'abord réservé aux étudiants de Harvard ?", "a": "Facebook" },
+    { "q": "Quel site de partage de vidéos a été racheté par Google en 2006 ?", "a": "YouTube" },
+    { "q": "Quelle saga de films débute en 2001 avec un sorcier à lunettes et une cicatrice en forme d'éclair ?", "a": "Harry Potter", "accept": ["Harry"] },
+    { "q": "Quel film d'animation de DreamWorks de 2001 met en scène un ogre vert et un âne bavard ?", "a": "Shrek" },
+    { "q": "Quel film d'animation de Pixar de 2003 suit un poisson-clown à la recherche de son fils ?", "a": "Le Monde de Nemo", "accept": ["Nemo", "Finding Nemo", "Monde de Nemo"] },
+    { "q": "Quelle console de Microsoft est sortie en 2001, la première de la marque ?", "a": "Xbox" },
+    { "q": "Quel film de 2006 suit un faux journaliste kazakh joué par Sacha Baron Cohen aux États-Unis ?", "a": "Borat" },
+    { "q": "Quel chanteur belge a explosé en 2009 avec « Alors on danse » ?", "a": "Stromae" },
+    { "q": "Quelle émission de télé-réalité de M6 a enfermé des candidats dans un loft en 2001 ?", "a": "Loft Story", "accept": ["Le Loft", "Loft"] },
+    { "q": "Quel homme politique a été élu président de la République française en 2007 ?", "a": "Nicolas Sarkozy", "accept": ["Sarkozy", "Sarko"] },
+    { "q": "Quel candidat d'extrême droite s'est qualifié au second tour de la présidentielle française de 2002 ?", "a": "Jean-Marie Le Pen", "accept": ["Le Pen"] },
+    { "q": "Quel film français de 2008 de Dany Boon se passe chez les « Ch'tis » ?", "a": "Bienvenue chez les Ch'tis", "accept": ["Les Ch'tis", "Chtis"] },
+    { "q": "Quel jeu en ligne massivement multijoueur de Blizzard est sorti en 2004 ?", "a": "World of Warcraft", "accept": ["WoW", "Warcraft"] },
+    { "q": "Quel crash financier de 2008 a commencé avec la faillite de la banque Lehman Brothers ?", "a": "crise des subprimes", "accept": ["subprimes", "crise financière", "crise de 2008", "crise financière de 2008"] },
+    { "q": "Quel téléphone canadien à clavier complet était l'outil des cadres dans les années 2000 ?", "a": "BlackBerry" },
+    { "q": "Quelle chanteuse a sorti « Crazy in Love » en 2003 en solo, après Destiny's Child ?", "a": "Beyoncé" }
   ]
 }

@@ -250,6 +250,67 @@
     {
       "q": "Complète ce titre de Renaud : « Mistral ___ »",
       "a": "gagnant"
+    },
+    {
+      "q": "Quel chanteur a chanté « Casser la voix » et « Place des grands hommes » ?",
+      "a": "Patrick Bruel",
+      "accept": [
+        "Bruel"
+      ]
+    },
+    {
+      "q": "Quel chanteur a chanté « La Montagne » (« Pourtant que la montagne est belle ») ?",
+      "a": "Jean Ferrat",
+      "accept": [
+        "Ferrat"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse surnommée « la Môme » a chanté « La Vie en rose » ?",
+      "a": "Édith Piaf",
+      "accept": [
+        "Piaf"
+      ]
+    },
+    {
+      "q": "Quel chanteur a chanté « Ma préférence » et « Femmes… je vous aime » ?",
+      "a": "Julien Clerc",
+      "accept": [
+        "Clerc"
+      ]
+    },
+    {
+      "q": "Quel chanteur à lunettes blanches a chanté « On ira tous au paradis » ?",
+      "a": "Michel Polnareff",
+      "accept": [
+        "Polnareff"
+      ]
+    },
+    {
+      "q": "Quel animateur et chanteur a lancé la danse des « Sardines » ?",
+      "a": "Patrick Sébastien",
+      "accept": [
+        "Sébastien"
+      ]
+    },
+    {
+      "q": "Quelle chanteuse a chanté « Gigi l'amoroso » et « Laissez-moi danser » ?",
+      "a": "Dalida"
+    },
+    {
+      "q": "Quel chanteur a chanté « En apesanteur » et « Si seulement je pouvais lui manquer » ?",
+      "a": "Calogero"
+    },
+    {
+      "q": "Quel chanteur a chanté « Je m'en vais » et « Pas là » ?",
+      "a": "Vianney"
+    },
+    {
+      "q": "Quelle chanteuse a chanté « Amoureuse » et « Chanson sur ma drôle de vie » ?",
+      "a": "Véronique Sanson",
+      "accept": [
+        "Sanson"
+      ]
     }
   ]
 }

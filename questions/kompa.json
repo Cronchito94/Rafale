@@ -173,6 +173,38 @@
       "accept": [
         "konpa direk"
       ]
+    },
+    {
+      "q": "Quel groupe de kompa était mené par Gesner Henry, dit « Coupé Cloué » ?",
+      "a": "Trio Select",
+      "accept": [
+        "Coupé Cloué et le Trio Select",
+        "Ensemble Select",
+        "Select"
+      ]
+    },
+    {
+      "q": "Quel orchestre de kompa fondé en 1948 vient de la ville du Cap-Haïtien ?",
+      "a": "Septentrional",
+      "accept": [
+        "Orchestre Septentrional"
+      ]
+    },
+    {
+      "q": "Quel tube de Tabou Combo des années 70, au nom d'une grande ville américaine, a cartonné en France ?",
+      "a": "New York City",
+      "accept": [
+        "NYC",
+        "New York"
+      ]
+    },
+    {
+      "q": "Quel groupe de kompa new-yorkais fondé dans les années 70 porte le nom « Skah Shah » suivi d'un numéro ?",
+      "a": "Skah Shah",
+      "accept": [
+        "Skah Shah #1",
+        "Skah Shah 1"
+      ]
     }
   ]
 }
